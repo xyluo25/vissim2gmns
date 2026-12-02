@@ -27,91 +27,37 @@ from __future__ import print_function
 from __future__ import absolute_import
 
 import os
+import shutil
 import sys
 from xml.dom import minidom
 from copy import deepcopy
+from pathlib import Path
 
 import numpy as np
 if 'SUMO_HOME' in os.environ:
     sys.path.append(os.path.join(os.environ['SUMO_HOME'], 'tools'))
 import sumolib  # noqa
 
+if __package__:
+    from .convert_detectors2SUMO import (
+        get_conn_verb_rel,
+        get_sumo_data,
+        get_vissim_data,
+        map_vissim_lanes,
+    )
+else:
+    from convert_detectors2SUMO import (
+        get_conn_verb_rel,
+        get_sumo_data,
+        get_vissim_data,
+        map_vissim_lanes,
+    )
+
 
 def dict_from_node_attributes(node):
     """takes a xml node and returns a dictionary with its attributes"""
     return dict((attn, node.getAttribute(attn)) for attn in
                 node.attributes.keys())
-
-
-def nparr_from_dict_list(dicl_tab, col_ns, col_ts):
-    """converts a dictionary into an np array table structure"""
-    return np.array([tuple(rd.get(cn, '0') for cn in col_ns) for rd in
-                     dicl_tab], dtype=np.dtype(list(zip(col_ns, col_ts))))
-
-
-def get_conn_verb_rel(conn_tab, from_to_tab):
-    """
-    returns a dictionary to get the connection id for a
-    given verbinder id and vice versa
-    """
-    conn_link_d = {}  # key = verbinder.id, value = list<connection.id>
-    for conn in conn_tab:
-        if ':' not in conn['from']:
-            link = from_to_tab[
-                (from_to_tab['f_link'] == conn['from'].split("[")[0]) &
-                (from_to_tab['t_link'] == conn['to'].split("[")[0])]
-            if len(link) > 0:
-                if link["_link"][0] in conn_link_d:
-                    conn_link_d[link["_link"][0]].append(conn['via'])
-                else:
-                    conn_link_d[link["_link"][0]] = [conn['via']]
-            else:
-                print("from: " + conn['from'] + "to: " + conn['to'])
-    return conn_link_d
-
-
-def parse_vissim_net_data(inpxdoc):
-    link_tab = []
-    from_to_tab = []
-    for lin in inpxdoc.getElementsByTagName('link'):
-        link_d = dict_from_node_attributes(lin)
-        link_tab.append(link_d)
-        if lin.hasChildNodes():
-            lep_d = {}      # link end point dict
-            for ept in ('fromLinkEndPt', 'toLinkEndPt'):
-                lep_nd = lin.getElementsByTagName(ept)
-                ch0 = ept[0]    # identifier 'f'rom / 't'o
-                if len(lep_nd) > 0:
-                    dic = dict_from_node_attributes(lep_nd.item(0))
-                    dic['link'], dic['lane'] = dic['lane'].split(' ')
-                    lep_d.update(dict((ch0 + '_' + key, value)
-                                      for key, value in dic.items()))
-            lep_d.update({'_link': link_d['no'], })
-            from_to_tab.append(lep_d)
-    # which columns to pick ?
-    link_tab = nparr_from_dict_list(link_tab, 'no name'.split(), ('O',) * 2)
-    # lane_tab = just the number of lanes and width
-    from_to_tab = nparr_from_dict_list(
-        from_to_tab,
-        '_link f_link f_lane t_link t_lane'.split(),
-        'O O i O i'.split())
-    return link_tab, from_to_tab
-
-
-def parse_sumo_net_data(sumodoc):
-    junc_tab = []
-    conn_tab = []
-    junc_tab = [dict_from_node_attributes(nd) for
-                nd in sumodoc.getElementsByTagName('junction')]
-    col_n = ('id', 'type', 'x', 'y', 'incLanes', 'intLanes')
-    col_t = ('O', ) * 6
-    junc_tab = nparr_from_dict_list(junc_tab, col_n, col_t)
-    conn_tab = [dict_from_node_attributes(nd) for
-                nd in sumodoc.getElementsByTagName('connection')]
-    col_n = ('from', 'to', 'fromLane', 'toLane', 'via')
-    col_t = ('O', ) * 5
-    conn_tab = nparr_from_dict_list(conn_tab, col_n, col_t)
-    return junc_tab, conn_tab
 
 
 def compute_signal_tables(disp_name_id_d, signal_state_d, prog_list):
@@ -221,28 +167,20 @@ def compute_sumo_signal_tables(reference_time_d,
 
 
 def get_sigcon_junc_relation(sig_con_tab, sig_group_conn_d, junc_tab):
-    """
-    allocates the VISSIM signalcontrollers to SUMO junctions
-    """
-    sigCon_junc_d = {}
-    for sig_con in sig_con_tab:
-        conn_l = []
-        for sg in sig_con["_sgs"]:
-            if sg["_sg"] in sig_group_conn_d:
-                conn_l += sig_group_conn_d[sg["_sg"]]
-            else:
-                continue
-        # intersection
-        junction = [
-            junc for junc in junc_tab if len(
-                set(conn_l).intersection(
-                    junc['intLanes'].split(" "))) > 0]
-        if len(junction) > 0:
-            junction = junction[0]
-        else:
-            continue
-        sigCon_junc_d[sig_con["no"]] = junction["id"]
-    return sigCon_junc_d
+    """Find all SUMO junctions controlled by each Vissim signal controller."""
+    controller_junctions = {}
+    for controller in sig_con_tab:
+        controlled_lanes = {
+            lane for group in controller['_sgs'] for lane in sig_group_conn_d.get(group['_sg'], ())
+        }
+        junctions = [
+            junction['id'] for junction in junc_tab
+            if not junction['id'].startswith(':')
+            and controlled_lanes.intersection(junction['intLanes'].split())
+        ]
+        if junctions:
+            controller_junctions[controller['no']] = junctions
+    return controller_junctions
 
 
 def get_sigseq_id_list(sig_seq_tab, sig_disp_list):
@@ -258,60 +196,30 @@ def get_sigseq_id_list(sig_seq_tab, sig_disp_list):
     return disp_name_id_d
 
 
-def get_sg_connection_data(
-        conn_tab,
-        sig_con_tab,
-        sig_head_d,
-        edge_list,
-        conn_link_d):
-    # FIXME: doc
-    sig_group_conn_d = {}  # dic [sigCon ID] =  List <[conn via]>
-    for con in sig_con_tab:
-        for sg in con['_sgs']:
-            # check if a signalHead exists for the given signalGroup
-            if sg['_sg'] in sig_head_d:
-                for signal in sig_head_d[sg['_sg']]:
-                    link = signal['link']
-                    lane = str(int(signal['lane']) - 1)
-                    # tls on normal edge or verbinder?
-                    if is_verbinder_d[link] is False:
-                        if link in edge_list:
-                            connection = conn_tab[
-                                (conn_tab["from"] == link) & (
-                                    conn_tab["fromLane"] == lane)]
-                        else:
-                            check = True
-                            split_len = 0
-                            while check:
-                                if "".join(
-                                        [link, "[", str(split_len), "]"]) \
-                                        in edge_list:
-                                    split_len += 1
-                                else:
-                                    check = False
-                            print("".join([link, "[", str(split_len), "]"]))
-                            connection = conn_tab[(conn_tab["from"] == "".join(
-                                [link, "[", str(split_len), "]"])) &
-                                (conn_tab["fromLane"] == lane)][0]
-                    else:
-                        connection = conn_tab[
-                            (conn_tab["via"] ==
-                             [conn for conn in
-                              conn_link_d[link] if conn[-1] == lane])]
-                    if sg['_sg'] in sig_group_conn_d:
-                        for conn in connection:
-                            sig_group_conn_d[sg['_sg']].append(conn["via"])
-                    else:
-                        sig_group_conn_d[sg['_sg']] = []
-                        for conn in connection:
-                            sig_group_conn_d[sg['_sg']].append(conn["via"])
-            else:
-                print(sg['_sg'])
+def get_sg_connection_data(conn_tab, sig_con_tab, sig_head_d, conn_link_d):
+    """Map Vissim signal heads to SUMO connection lanes by signal group."""
+    sig_group_conn_d = {}
+    for controller in sig_con_tab:
+        for group in controller['_sgs']:
+            controlled_lanes = []
+            for signal in sig_head_d.get(group['_sg'], ()):
+                link = signal['link']
+                lane = str(int(signal['lane']) - 1)
+                if 'sumo_edge' not in signal and link in conn_link_d:
+                    controlled_lanes.extend(
+                        via for via in conn_link_d[link] if via.rsplit('_', 1)[-1] == lane
+                    )
+                else:
+                    edge = signal.get('sumo_edge', link)
+                    connections = conn_tab[(conn_tab['from'] == edge) & (conn_tab['fromLane'] == lane)]
+                    controlled_lanes.extend(via for via in connections['via'] if via != '-1')
+            if controlled_lanes:
+                sig_group_conn_d[group['_sg']] = list(dict.fromkeys(controlled_lanes))
     return sig_group_conn_d
 
 
 def parse_sig_file(sig_file):
-    xmldoc = minidom.parse(sig_file)
+    xmldoc = minidom.parse(str(sig_file))
     print('\n---\n\n* loading signal file:\n\t', sig_file)
 
     # just getting single head node
@@ -429,23 +337,13 @@ def edit_connections(conn_l, sumodoc, junc_id):
         i += 1
 
 
-def is_verbinder(xmldoc):
-    """checks if a given link is a verbinder"""
-    is_verbinder_d = dict()
-    for link in xmldoc.getElementsByTagName("link"):
-        if len(link.getElementsByTagName("fromLinkEndPt")) > 0:
-            is_verbinder_d[link.getAttribute("no")] = True
-        else:
-            is_verbinder_d[link.getAttribute("no")] = False
-    return is_verbinder_d
-
-
 def generate_xml_doc(
         sumo_tls_d, sigCon_junc_d,
         sig_con_tab, reference_time_d,
         sumodoc, prog_list_d, sig_group_conn_d):
     for tls_id, programs in sumo_tls_d.items():
-        junc_id = sigCon_junc_d[tls_id]
+        junction_ids = sigCon_junc_d[tls_id]
+        junc_id = junction_ids[0]
         default_prog_id = [
             sig for sig in sig_con_tab if sig["no"] == tls_id][0]["progNo"]
         for prog_id, program in programs.items():
@@ -453,6 +351,8 @@ def generate_xml_doc(
             for sg_id, sg in program.items():
                 if " ".join([tls_id, sg_id]) in sig_group_conn_d:
                     signal_table.append([sg_id, sg["sumo_signal_table"]])
+            if not signal_table:
+                raise ValueError(f"Signal controller {tls_id} program {prog_id} has no mapped groups.")
             signal_table = np.array(signal_table)
             signal_table = signal_table[
                 signal_table[:, 0].astype("int").argsort()]
@@ -475,9 +375,13 @@ def generate_xml_doc(
             duration_l = reference_time_d[tls_id][
                 prog_id]["duration"]
             # edit net file
-            junction = [junc for junc in sumodoc.getElementsByTagName(
-                "junction") if junc.getAttribute("id") == junc_id][0]
-            junction.setAttribute("type", "traffic_light")
+            junctions = [
+                junc for junc in sumodoc.getElementsByTagName("junction")
+                if junc.getAttribute("id") in junction_ids
+            ]
+            for junction in junctions:
+                junction.setAttribute("type", "traffic_light")
+            junction = junctions[0]
             net = sumodoc.getElementsByTagName("net")[0]
 
             edit_connections(conn_l, sumodoc, junc_id)
@@ -539,55 +443,93 @@ if __name__ == '__main__':
     print("\n", args, "\n")
     print('\n---\n\n* loading VISSIM net:\n\t', args.vissim_input)
     xmldoc = minidom.parse(args.vissim_input)
+    sig_con_tab, sig_head_d = parse_inpx_sig_data(xmldoc)
+
+    input_dir = Path(args.vissim_input).parent
+    output_network = Path(f"{args.output_file}.net.xml")
+    sig_files = set()
+    controllers_with_files = []
+    for controller in sig_con_tab:
+        if controller.get('active', 'true').lower() == 'false':
+            continue
+        references = [
+            value for attr, value in controller.items()
+            if attr.startswith('supplyFile') and value.lower().endswith('.sig')
+        ]
+        if not references:
+            print(f"Warning: Signal controller {controller['no']} has no .sig file.", file=sys.stderr)
+        controller_files = []
+        for reference in references:
+            signal_file = input_dir / reference.replace('\\', '/')
+            if not signal_file.is_file() and reference.startswith('#'):
+                # Vissim can save paths relative to its installation or examples directory.
+                signal_file = input_dir / Path(reference.split('#', 2)[-1].replace('\\', '/')).name
+            if signal_file.is_file():
+                controller_files.append(signal_file)
+            else:
+                print(
+                    f"Warning: Signal controller {controller['no']} references a missing .sig file: {reference}",
+                    file=sys.stderr,
+                )
+        if controller_files:
+            controllers_with_files.append(controller)
+            sig_files.update(controller_files)
+
+    if not sig_files:
+        if Path(args.SUMO_net).resolve() != output_network.resolve():
+            shutil.copyfile(args.SUMO_net, output_network)
+        sys.exit(0)
+
     print('\n---\n\n* loading SUMO net:\n\t', args.SUMO_net,)
     sumodoc = minidom.parse(args.SUMO_net)
 
-    edge_list = []
+    link_tab, from_to_tab = get_vissim_data(xmldoc)
+    junc_tab, conn_tab, edge_tab = get_sumo_data(sumodoc)
+    _, conn_link_d = get_conn_verb_rel(conn_tab, from_to_tab)
+
+    net_offset = sumodoc.getElementsByTagName('location')[0].getAttribute('netOffset').split(',')
+    end_positions = {}
     for edge in sumodoc.getElementsByTagName('edge'):
-        # is it a normal edge ?
-        if not edge.hasAttribute("function"):
-            edge_list.append(edge.getAttribute("id"))
+        edge_id = edge.getAttribute('id')
+        for param in edge.getElementsByTagName('param'):
+            if param.getAttribute('key') == 'vissim.endPos':
+                link_id = edge_id.split('[', 1)[0]
+                end_positions.setdefault(link_id, {})[edge_id] = float(param.getAttribute('value'))
+    split_edges = {}
+    for edge in edge_tab:
+        if '[' in edge['id'] and 'function' not in edge:
+            split_edges.setdefault(edge['id'].split('[', 1)[0], []).append(edge)
+    for heads in sig_head_d.values():
+        for head in heads:
+            link = head['link']
+            if link in end_positions:
+                positions = end_positions[link]
+                station = float(head['pos'])
+                head['sumo_edge'] = min(positions, key=lambda edge: abs(positions[edge] - station))
+            elif link in split_edges:
+                lanes = map_vissim_lanes(
+                    link, head['pos'], link_tab, split_edges[link], net_offset,
+                    lane_index=str(int(head['lane']) - 1),
+                )
+                if lanes:
+                    head['sumo_edge'] = lanes[0][0].rsplit('_', 1)[0]
 
-    # INPX read
-    sig_con_tab, sig_head_d = parse_inpx_sig_data(xmldoc)
-    link_tab, from_to_tab = parse_vissim_net_data(xmldoc)
-    is_verbinder_d = is_verbinder(xmldoc)
-
-    # SUMO NET read
-    junc_tab, conn_tab = parse_sumo_net_data(sumodoc)
-    conn_link_d = get_conn_verb_rel(conn_tab, from_to_tab)
-
-    # get the connections for every signal group
-    sig_group_conn_d = get_sg_connection_data(conn_tab,
-                                              sig_con_tab,
-                                              sig_head_d,
-                                              edge_list,
-                                              conn_link_d)
-    # related junction id for a given Signal Controller
-    sigCon_junc_d = get_sigcon_junc_relation(sig_con_tab,
-                                             sig_group_conn_d,
-                                             junc_tab)
-
-    # pick all the .sig files from the signalControllers
-    sig_files = set(sc[att] for sc in sig_con_tab for att in
-                    sc.keys() if 'supplyFile' in att and '.sig' in sc[att])
-    # sig_files = ['TestsiteGraz_v01301.sig']  # DEBUG, just 1 file
+    sig_group_conn_d = get_sg_connection_data(
+        conn_tab, controllers_with_files, sig_head_d, conn_link_d
+    )
+    sigCon_junc_d = get_sigcon_junc_relation(controllers_with_files, sig_group_conn_d, junc_tab)
 
     reference_time_d = {}
     sumo_tls_d = {}
     prog_list_d = {}
 
-    for sig_file in sig_files:
-        sig_file = os.path.join(os.path.dirname(args.vissim_input), sig_file)
-        sig_seq_tab = []
-        signal_state_d = {}
-        sig_disp_list = []
-        disp_name_id_d = {}
-
-        # parse .sig files
-        sig_seq_tab, signal_state_d, sig_disp_list, \
-            prog_list_d[sig_disp_list[0]["_sc_id"]] = parse_sig_file(sig_file)
+    for sig_file in sorted(sig_files):
+        sig_seq_tab, signal_state_d, sig_disp_list, programs = parse_sig_file(sig_file)
         tls_id = sig_disp_list[0]["_sc_id"]
+        if tls_id not in sigCon_junc_d:
+            print(f"Warning: Skipping signal controller {tls_id} with no mapped junction.", file=sys.stderr)
+            continue
+        prog_list_d[tls_id] = programs
         # returns a numpy array with the reference signal Sequence table
         # format: display_id || begin_time || duration
         disp_name_id_d = get_sigseq_id_list(sig_seq_tab, sig_disp_list)
@@ -612,6 +554,5 @@ if __name__ == '__main__':
         sumo_tls_d, sigCon_junc_d, sig_con_tab,
         reference_time_d, sumodoc, prog_list_d, sig_group_conn_d)
 
-    with open("%s.net.xml" % args.output_file, "w") as ofh:
+    with output_network.open("w", encoding="utf-8") as ofh:
         sumodoc.writexml(ofh, addindent='    ', newl='\n')
-        ofh.close()

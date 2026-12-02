@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-02 16:23:52 by Eclipse SUMO GUI Version 1.21.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\calibrated_turnsSA_behaviorTS_fin.net.xml"/>
+        <route-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\calibrated_turnsSA_behaviorTS_fin.rou.xml"/>
+        <additional-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\calibrated_turnsSA_behaviorTS_fin.add.xml"/>
+    </input>
+
+    <time>
+        <end value="3600"/>
+    </time>
+
+</sumoConfiguration>
+-->
+
+<e3Detector xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/det_e3_file.xsd">
+   <interval begin="0.00" end="33.00" id="1" meanTravelTime="-1.00" meanOverlapTravelTime="-1.00" meanSpeed="-1.00" meanHaltsPerVehicle="-1.00" meanTimeLoss="-1.00" vehicleSum="0" meanSpeedWithin="-1.00" meanHaltsPerVehicleWithin="-1.00" meanDurationWithin="-1.00" vehicleSumWithin="0" meanIntervalSpeedWithin="-1.00" meanIntervalHaltsPerVehicleWithin="-1.00" meanIntervalDurationWithin="-1.00" meanTimeLossWithin="-1.00"/>
+   <interval begin="0.00" end="33.00" id="2" meanTravelTime="-1.00" meanOverlapTravelTime="-1.00" meanSpeed="-1.00" meanHaltsPerVehicle="-1.00" meanTimeLoss="-1.00" vehicleSum="0" meanSpeedWithin="11.81" meanHaltsPerVehicleWithin="0.00" meanDurationWithin="15.85" vehicleSumWithin="5" meanIntervalSpeedWithin="11.81" meanIntervalHaltsPerVehicleWithin="0.00" meanIntervalDurationWithin="15.85" meanTimeLossWithin="1.14"/>
+</e3Detector>

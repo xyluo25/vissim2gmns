@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<routes>
+    <vTypeDistribution id="1">
+        <vType id="t100_D1" accel="3.500000" length="4.3688400000000005" probability="0.980000" maxSpeed="14.722222222222221"/>
+        <vType id="t200_D1" accel="7.300000" length="10.215" probability="0.020000" maxSpeed="14.722222222222221"/>
+    </vTypeDistribution>
+    <routeDistribution id="2_0.0">
+        <route id="1" edges="2 4" probability="0.5"/>
+        <route id="2" edges="2 5" probability="0.5"/>
+    </routeDistribution>
+    <routeDistribution id="1_0.0">
+        <route id="1" edges="1 6" probability="0.5"/>
+        <route id="2" edges="1 4" probability="0.5"/>
+    </routeDistribution>
+    <routeDistribution id="7_0.0">
+        <route id="1" edges="7 6" probability="0.5"/>
+        <route id="2" edges="7 5" probability="0.5"/>
+    </routeDistribution>
+    <flow id="fl2_st0.0" color="1,1,0" begin="0.0" end="3600" vehsPerHour="800.0" type="1" route="2_0.0"/>
+    <flow id="fl1_st0.0" color="1,1,0" begin="0.0" end="3600" vehsPerHour="800.0" type="1" route="1_0.0"/>
+    <flow id="fl7_st0.0" color="1,1,0" begin="0.0" end="3600" vehsPerHour="800.0" type="1" route="7_0.0"/>
+</routes>

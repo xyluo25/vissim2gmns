@@ -207,10 +207,8 @@ def extract_inpx_data(path_vissim_inpx: str, inc_fields: list = None) -> dict:
     """
 
     inpx_dict = {}
-    with open(path_vissim_inpx, "r") as f:
-        xmlstring = f.read()
-
-    root_dict = xmltodict.parse(xmlstring, encoding="utf-8", process_namespaces=True)
+    with open(path_vissim_inpx, "rb") as inpx_file:
+        root_dict = xmltodict.parse(inpx_file, process_namespaces=True)
     root_network = root_dict.get("network", {})
 
     if not root_network:

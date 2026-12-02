@@ -1,0 +1,85 @@
+<?xml version="1.0" ?>
+<additional>
+    <inductionLoop id="1_" lane="33[0]_0" pos="3.500200292169215" file="ind_out.xml" period="900"/>
+    <inductionLoop id="2_" lane="33[0]_1" pos="3.9677323421636967" file="ind_out.xml" period="900"/>
+    <inductionLoop id="3_" lane="33[0]_2" pos="3.6424144386601376" file="ind_out.xml" period="900"/>
+    <inductionLoop id="4_" lane="19[2]_0" pos="34.16086807505787" file="ind_out.xml" period="900"/>
+    <inductionLoop id="5_" lane="19[2]_1" pos="35.036947766115716" file="ind_out.xml" period="900"/>
+    <inductionLoop id="6_" lane="19[2]_2" pos="35.833120831161175" file="ind_out.xml" period="900"/>
+    <inductionLoop id="7_" lane="45[0]_0" pos="7.376172416111786" file="ind_out.xml" period="900"/>
+    <inductionLoop id="8_" lane="45[0]_1" pos="7.442481846420541" file="ind_out.xml" period="900"/>
+    <inductionLoop id="9_" lane="30[0]_0" pos="7.587311103360636" file="ind_out.xml" period="900"/>
+    <inductionLoop id="10_" lane="30[0]_1" pos="8.102058119047003" file="ind_out.xml" period="900"/>
+    <inductionLoop id="11_" lane="18[1]_0" pos="2.395856717184164" file="ind_out.xml" period="900"/>
+    <inductionLoop id="12_" lane="18[1]_1" pos="2.101127547597364" file="ind_out.xml" period="900"/>
+    <inductionLoop id="13_" lane="53[0]_0" pos="11.056458874256368" file="ind_out.xml" period="900"/>
+    <inductionLoop id="14_" lane="53[0]_1" pos="12.080748991909916" file="ind_out.xml" period="900"/>
+    <inductionLoop id="15_" lane="53[0]_2" pos="11.996616245192197" file="ind_out.xml" period="900"/>
+    <inductionLoop id="16_" lane="53[0]_3" pos="12.014180543559235" file="ind_out.xml" period="900"/>
+    <inductionLoop id="17_" lane="13[0]_0" pos="11.673827447495702" file="ind_out.xml" period="900"/>
+    <inductionLoop id="18_" lane="13[0]_1" pos="11.865541127413064" file="ind_out.xml" period="900"/>
+    <inductionLoop id="19_" lane="13[0]_2" pos="11.075358430510748" file="ind_out.xml" period="900"/>
+    <inductionLoop id="20_" lane="83[1]_0" pos="72.72665632031507" file="ind_out.xml" period="900"/>
+    <inductionLoop id="21_" lane="83[1]_1" pos="72.9562789075109" file="ind_out.xml" period="900"/>
+    <inductionLoop id="22_" lane="83[1]_2" pos="73.55045403315425" file="ind_out.xml" period="900"/>
+    <inductionLoop id="23_" lane="21[3]_0" pos="14.46707874826705" file="ind_out.xml" period="900"/>
+    <inductionLoop id="24_" lane="21[3]_1" pos="14.459285255907355" file="ind_out.xml" period="900"/>
+    <inductionLoop id="25_" lane="21[3]_2" pos="14.55995765677462" file="ind_out.xml" period="900"/>
+    <inductionLoop id="26_" lane="21[3]_3" pos="15.022631378099673" file="ind_out.xml" period="900"/>
+    <inductionLoop id="27_" lane="32[0]_2" pos="146.27129080596555" file="ind_out.xml" period="900"/>
+    <inductionLoop id="28_" lane="32[0]_0" pos="146.78772697621736" file="ind_out.xml" period="900"/>
+    <inductionLoop id="29_" lane="32[0]_1" pos="147.19412297107144" file="ind_out.xml" period="900"/>
+    <inductionLoop id="30_" lane="7[2]_0" pos="47.95486238181453" file="ind_out.xml" period="900"/>
+    <inductionLoop id="31_" lane="7[2]_1" pos="47.27484232506219" file="ind_out.xml" period="900"/>
+    <inductionLoop id="32_" lane="7[2]_2" pos="46.601873839265636" file="ind_out.xml" period="900"/>
+    <inductionLoop id="33_" lane="7[2]_3" pos="46.8277985004691" file="ind_out.xml" period="900"/>
+    <inductionLoop id="34_" lane="7[2]_4" pos="47.04724277945103" file="ind_out.xml" period="900"/>
+    <inductionLoop id="35_" lane="42[1]_0" pos="0.846711885817843" file="ind_out.xml" period="900"/>
+    <inductionLoop id="36_" lane="42[1]_1" pos="1.2067261103977325" file="ind_out.xml" period="900"/>
+    <inductionLoop id="37_" lane="42[1]_2" pos="1.8252424951323327" file="ind_out.xml" period="900"/>
+    <inductionLoop id="38_" lane="42[1]_3" pos="2.0561598519963207" file="ind_out.xml" period="900"/>
+    <inductionLoop id="39_" lane="42[1]_4" pos="2.5546768355525478" file="ind_out.xml" period="900"/>
+    <inductionLoop id="40_" lane="40[0]_2" pos="7.841770737575805" file="ind_out.xml" period="900"/>
+    <inductionLoop id="41_" lane="40[0]_1" pos="8.25666164527983" file="ind_out.xml" period="900"/>
+    <inductionLoop id="42_" lane="40[0]_0" pos="8.768504042914632" file="ind_out.xml" period="900"/>
+    <inductionLoop id="43_" lane="46[0]_0" pos="3.205802008886924" file="ind_out.xml" period="900"/>
+    <inductionLoop id="44_" lane="46[0]_1" pos="3.1993407360524704" file="ind_out.xml" period="900"/>
+    <inductionLoop id="45_" lane="34[2]_0" pos="12.780868566216082" file="ind_out.xml" period="900"/>
+    <inductionLoop id="46_" lane="34[2]_1" pos="12.72799870989923" file="ind_out.xml" period="900"/>
+    <inductionLoop id="47_" lane="34[2]_2" pos="12.291180311354447" file="ind_out.xml" period="900"/>
+    <inductionLoop id="48_" lane="48[1]_0" pos="57.32261096752805" file="ind_out.xml" period="900"/>
+    <inductionLoop id="49_" lane="48[1]_1" pos="57.5490973283452" file="ind_out.xml" period="900"/>
+    <inductionLoop id="50_" lane="48[1]_2" pos="58.07779814841918" file="ind_out.xml" period="900"/>
+    <inductionLoop id="51_" lane="39[0]_0" pos="6.940702874466363" file="ind_out.xml" period="900"/>
+    <inductionLoop id="52_" lane="39[0]_1" pos="6.699444074576456" file="ind_out.xml" period="900"/>
+    <inductionLoop id="53_" lane="38[0]_1" pos="5.811873370069113" file="ind_out.xml" period="900"/>
+    <inductionLoop id="54_" lane="38[0]_0" pos="5.330381663436605" file="ind_out.xml" period="900"/>
+    <inductionLoop id="55_" lane="49[1]_0" pos="20.30616443074956" file="ind_out.xml" period="900"/>
+    <inductionLoop id="56_" lane="49[1]_1" pos="21.03694696311437" file="ind_out.xml" period="900"/>
+    <inductionLoop id="57_" lane="49[1]_2" pos="21.151039652031884" file="ind_out.xml" period="900"/>
+    <inductionLoop id="58_" lane="49[1]_3" pos="21.47422457733003" file="ind_out.xml" period="900"/>
+    <inductionLoop id="59_" lane="1[0]_0" pos="8.207978822209547" file="ind_out.xml" period="900"/>
+    <inductionLoop id="60_" lane="1[0]_1" pos="8.329396655569562" file="ind_out.xml" period="900"/>
+    <inductionLoop id="61_" lane="1[0]_2" pos="8.41497855337985" file="ind_out.xml" period="900"/>
+    <inductionLoop id="62_" lane="47[0]_0" pos="7.406436333122347" file="ind_out.xml" period="900"/>
+    <inductionLoop id="63_" lane="47[0]_1" pos="7.604543296847241" file="ind_out.xml" period="900"/>
+    <inductionLoop id="64_" lane="47[0]_2" pos="7.770578519278684" file="ind_out.xml" period="900"/>
+    <inductionLoop id="65_" lane="47[0]_3" pos="7.358595502775175" file="ind_out.xml" period="900"/>
+    <inductionLoop id="66_" lane="29[0]_2" pos="4.796695175338553" file="ind_out.xml" period="900"/>
+    <inductionLoop id="67_" lane="29[0]_1" pos="4.847842155673754" file="ind_out.xml" period="900"/>
+    <inductionLoop id="68_" lane="29[0]_0" pos="4.701450706702177" file="ind_out.xml" period="900"/>
+    <entryExitDetector id="1" period="900" file="time_out.xml">
+        <detEntry lane="33[0]_0" pos="0.936130845987163"/>
+        <detEntry lane="33[0]_1" pos="0.9361307635689864"/>
+        <detEntry lane="33[0]_2" pos="0.9361306840817162"/>
+        <detExit lane="25[1]_0" pos="377.5190670835246"/>
+        <detExit lane="25[1]_1" pos="377.4868480456201"/>
+    </entryExitDetector>
+    <entryExitDetector id="2" period="900" file="time_out.xml">
+        <detEntry lane="1[0]_0" pos="13.379661209459304"/>
+        <detEntry lane="1[0]_1" pos="13.379653074101345"/>
+        <detEntry lane="1[0]_2" pos="13.379644938764537"/>
+        <detExit lane="16[2]_0" pos="54.64306408912903"/>
+        <detExit lane="16[2]_1" pos="54.63966007383691"/>
+    </entryExitDetector>
+</additional>

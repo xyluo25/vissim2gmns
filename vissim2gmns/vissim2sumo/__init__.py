@@ -4,4 +4,6 @@
 # Author/Copyright: Mr. Xiangyong Luo
 ##############################################################
 
+from ._vissim2sumo import VISSIM2SUMO
 
+__all__ = ["VISSIM2SUMO"]

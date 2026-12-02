@@ -71,4 +71,27 @@ Specifically:
 
    ```
 
-Enjoy it!
+## Convert a Vissim network to SUMO
+
+Install Eclipse SUMO and set `SUMO_HOME`, or add `netconvert` to `PATH` and make `sumolib` available to Python. [SUMO installation guide](https://eclipse.dev/sumo/docs/Installing/)
+
+```python
+from vissim2gmns.vissim2sumo import VISSIM2SUMO
+
+converter = VISSIM2SUMO("model.inpx", output_dir="sumo_output")
+network_file = converter.vissim_to_sumo()
+```
+
+The method returns the absolute path to `model.net.xml` and writes `model.rou.xml`, `model.add.xml`, and `model.sumocfg` beside it. Omit `output_dir` to write the files next to `model.inpx`. If `netconvert` is unavailable, the method prints installation guidance and returns `None`.
+
+If `netconvert` expects the older `link1` and `link2` conflict-area attributes, the converter retries using a temporary copy with the corresponding link names and right-of-way statuses. This allows SUMO 1.21.0 to import the Aveiro Port Vissim 2024 network.
+
+For a single four-arm crossing with continuous single-lane links, the converter uses the Vissim stop lines, through lanes, and turn curves to build one SUMO junction. All movements on an approach start from the same lane endpoint. [SUMO connection geometry](https://eclipse.dev/sumo/docs/Networks/PlainXML.html#connection-descriptions)
+
+When the INPX file has valid, distinct map and network reference points, the `.net.xml` includes a Mercator projection, a network offset, and WGS84 bounds in its `<location>` element. SUMO uses these fields to recover longitude and latitude from its metre-based network geometry. Missing, invalid, or identical reference points produce a local-coordinate network and a warning. [Vissim reference points](https://cgi.ptvgroup.com/vision-help/VISSIM_2026_EN-DE/en-us/Content/4_BasisdatenSim/Netzeinstellungen_Hinterg_karten.htm) · [SUMO geographic coordinates](https://eclipse.dev/sumo/docs/Geo-Coordinates.html)
+
+The converter checks the imported network against the INPX road IDs and lane connections. It rebuilds the network from source geometry when the import loses a connection or a static route starts or ends on a connector. In a rebuilt network each connector has routable SUMO edges, and split edges have numbered suffixes such as `207[1]`. The converter reports any Vissim conflict areas that it cannot express as SUMO junction priorities. [SUMO Vissim import guide](https://eclipse.dev/sumo/docs/Networks/Import/Vissim.html) · [SUMO network definitions](https://eclipse.dev/sumo/docs/Networks/PlainXML.html)
+
+The route file contains static routes and their vehicle flows. Rebuilt networks also export mapped static routes as named definitions, including routes without a directly associated vehicle input. The converter reports unmapped routes and omits their share of input demand. Place referenced `.sig` files alongside the INPX file or at their relative paths to import fixed-time signals. Missing signal files are reported, and the other outputs are still written. The additional file contains mapped induction loops and travel-time measurements.
+
+Run the converted model with `sumo -c sumo_output/model.sumocfg`. The configuration uses paths relative to the `.sumocfg` file and ends the run at the Vissim simulation period. [SUMO configuration documentation](https://eclipse.dev/sumo/docs/Basics/Using_the_Command_Line_Applications.html#configuration-files)

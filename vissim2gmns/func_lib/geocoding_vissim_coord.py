@@ -8,6 +8,9 @@
 
 import math
 
+VISSIM_EARTH_RADIUS_M = 6378137
+VISSIM_MERCATOR_CORRECTION = 1.0011202320000001
+
 
 def cvt_vissim_to_wgs1984(x_vissim: float, y_vissim: float,
                           x_refmap: float, y_refmap: float,
@@ -43,12 +46,11 @@ def cvt_vissim_to_wgs1984(x_vissim: float, y_vissim: float,
     """
     Pi = 3.14159265358979  # vissim system
     Pi_this = 3.14159265358979323846264338  # our detailed pi
-    EarthRadius = 6378137  # vissim system earth radius
+    EarthRadius = VISSIM_EARTH_RADIUS_M
 
     # CorrectionFactorMercator,
     # the correction factor is required for transforming the latitude of a sphere(Mercator) to the WGS 84 ellipse.
-    # CorrectionFactorMercator = 1.001120232
-    CorrectionFactorMercator = 1.0011202320000001
+    CorrectionFactorMercator = VISSIM_MERCATOR_CORRECTION
 
     # WGS84 latitude coordinate for the reference point map.  Base map -> Network Setting -> Display
     LatitudeRefPointMap = (

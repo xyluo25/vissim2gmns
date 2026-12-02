@@ -11,9 +11,10 @@ from vissim2gmns.func_lib.cvt_fzp import vissim_fzp
 from vissim2gmns.func_lib.geocoding_vissim_coord import cvt_vissim_to_wgs1984
 from vissim2gmns._vissim2geojson import VISSIM2GMNS
 from vissim2gmns.func_lib.link_projection import point_on_wkt_line_by_distance
+from vissim2gmns.vissim2sumo import VISSIM2SUMO
 
 
-__version__ = '1.5.9'
+__version__ = '1.6.0'
 
 pkg_name = 'vissim2geojson'
 pkg_author = 'Mr. Xiangyong Luo'
@@ -27,4 +28,5 @@ __all__ = [
     "cvt_vissim_to_wgs1984",
     "create_lane_geometries",
     "point_on_wkt_line_by_distance",
+    "VISSIM2SUMO"
 ]

@@ -83,103 +83,95 @@ def convert_vissim_to_sumo_coords(vissim_point, net_offset):
     return sumo_loop_coords
 
 
+def map_vissim_lanes(link_id, position, link_tab, edges, net_offset, lane_index=None):
+    """Find the lane positions on the closest SUMO segment of a Vissim link."""
+    vissim_point = get_detector_coords_from_link(link_id, link_tab, position)
+    if vissim_point is None:
+        return []
+    point = convert_vissim_to_sumo_coords(vissim_point, net_offset)
+    closest_lanes = []
+    closest_distance = float('inf')
+    for edge in edges:
+        edge_lanes = []
+        edge_distance = float('inf')
+        for lane in edge['lanes']:
+            if lane_index is not None and lane['index'] != lane_index:
+                continue
+            shape = [tuple(map(float, coord.split(',')[:2])) for coord in lane['shape'].split()]
+            if len(shape) < 2:
+                continue
+            offset, distance = sumolib.geomhelper.polygonOffsetAndDistanceToPoint(point, shape)
+            edge_lanes.append((lane['id'], min(offset, float(lane['length']))))
+            edge_distance = min(edge_distance, distance)
+        if edge_distance < closest_distance:
+            closest_lanes, closest_distance = edge_lanes, edge_distance
+    return closest_lanes
+
+
 def create_measurement_file(induction_tab, travel_time_tab,
                             edge_tab, link_tab, net_offset):
     result_doc = Document()
     root = result_doc.createElement("additional")
     result_doc.appendChild(root)
+    edges_by_link = {}
+    for edge in edge_tab:
+        edges_by_link.setdefault(edge['id'].split('[', 1)[0], []).append(edge)
 
     for loop in induction_tab:
+        link_id, lane_number = loop['lane'].split()
+        lanes = map_vissim_lanes(
+            link_id, loop['pos'], link_tab, edges_by_link.get(link_id, ()), net_offset,
+            lane_index=str(int(lane_number) - 1),
+        )
+        if not lanes:
+            print(f"Warning: Skipping unmapped induction loop {loop['no']} on link {link_id}.", file=sys.stderr)
+            continue
+        lane_id, offset = lanes[0]
         ind_loop = result_doc.createElement("inductionLoop")
         ind_loop.setAttribute("id", "_".join([loop["no"], loop["name"]]))
-        sumo_lane = "_".join([loop["lane"].split(" ")[0],
-                              str(int(loop["lane"].split(" ")[1]) - 1)])
-        ind_loop.setAttribute("lane", sumo_lane)
-
-        pathlen = loop["pos"]
-        link_id = loop["lane"].split(" ")[0]
-        lane_index = str(int(loop["lane"].split(" ")[1]) - 1)
-        vissim_loop_coords = get_detector_coords_from_link(link_id,
-                                                           link_tab,
-                                                           pathlen)
-        sumo_loop_coords = convert_vissim_to_sumo_coords(vissim_loop_coords,
-                                                         net_offset)
-        polyline = [lane for lane in
-                    [edge for edge in edge_tab if edge["id"] == link_id][
-                        0]["lanes"]
-                    if lane["index"] == lane_index][0]["shape"].split(" ")
-        shape = []
-        for point in polyline:
-            shape.append(point.split(","))
-        edge_offset = sumolib.geomhelper.polygonOffsetWithMinimumDistanceToPoint(
-            sumo_loop_coords,
-            [[float(coord) for coord in point] for point in shape])
-        ind_loop.setAttribute("pos", str(edge_offset))
+        ind_loop.setAttribute("lane", lane_id)
+        ind_loop.setAttribute("pos", str(offset))
         ind_loop.setAttribute("file", "ind_out.xml")
-        ind_loop.setAttribute("freq", "900")
+        ind_loop.setAttribute("period", "900")
         root.appendChild(ind_loop)
 
     for det in travel_time_tab:
+        entry_link, exit_link = det['startLink'], det['endLink']
+        entry_lanes = map_vissim_lanes(
+            entry_link, det['startPos'], link_tab, edges_by_link.get(entry_link, ()), net_offset
+        )
+        exit_lanes = map_vissim_lanes(
+            exit_link, det['endPos'], link_tab, edges_by_link.get(exit_link, ()), net_offset
+        )
+        if not entry_lanes or not exit_lanes:
+            print(f"Warning: Skipping unmapped travel-time measurement {det['no']}.", file=sys.stderr)
+            continue
+
         travel_time = result_doc.createElement("entryExitDetector")
         travel_time.setAttribute("id", det["no"])
-        travel_time.setAttribute("freq", "900")
+        travel_time.setAttribute("period", "900")
         travel_time.setAttribute("file", "time_out.xml")
-
-        start_edge = [edge for edge in edge_tab if
-                      edge["id"] == det["startLink"]]
-        if len(start_edge) > 0:
-            start_point = get_detector_coords_from_link(start_edge[0]["id"],
-                                                        link_tab,
-                                                        det["startPos"])
-            sumo_point = convert_vissim_to_sumo_coords(start_point, net_offset)
-            for lane in start_edge[0]["lanes"]:
-                det_entry = result_doc.createElement("detEntry")
-                polyline = lane["shape"].split(" ")
-                shape = []
-                for point in polyline:
-                    shape.append(point.split(","))
-                start_offset = sumolib.geomhelper.polygonOffsetWithMinimumDistanceToPoint(
-                    sumo_point,
-                    [[float(coord) for coord in point] for point in shape])
-                det_entry.setAttribute("lane", lane["id"])
-                if start_offset < float(lane["length"]):
-                    det_entry.setAttribute("pos", str(start_offset))
-                else:
-                    det_entry.setAttribute("pos", lane["length"])
-                travel_time.appendChild(det_entry)
-        end_edge = [edge for edge in edge_tab if
-                    edge["id"] == det["endLink"]]
-        if len(end_edge) > 0:
-            end_point = get_detector_coords_from_link(end_edge[0]["id"],
-                                                      link_tab,
-                                                      det["endPos"])
-            sumo_point = convert_vissim_to_sumo_coords(end_point, net_offset)
-            for lane in end_edge[0]["lanes"]:
-                det_exit = result_doc.createElement("detExit")
-                polyline = lane["shape"].split(" ")
-                shape = []
-                for point in polyline:
-                    shape.append(point.split(","))
-                end_offset = sumolib.geomhelper.polygonOffsetWithMinimumDistanceToPoint(
-                    sumo_point,
-                    [[float(coord) for coord in point] for point in shape])
-                det_exit.setAttribute("lane", lane["id"])
-                if end_offset < float(lane["length"]):
-                    det_exit.setAttribute("pos", str(end_offset))
-                else:
-                    det_exit.setAttribute("pos", lane["length"])
-                travel_time.appendChild(det_exit)
+        for tag, lanes in (('detEntry', entry_lanes), ('detExit', exit_lanes)):
+            for lane_id, offset in lanes:
+                point = result_doc.createElement(tag)
+                point.setAttribute("lane", lane_id)
+                point.setAttribute("pos", str(offset))
+                travel_time.appendChild(point)
         root.appendChild(travel_time)
     return result_doc
 
 
 def get_point_on_polyline(points, pathlen):
+    if len(points) < 2:
+        return None
     points = np.array(points, dtype=float)
     index, rem_len = get_segment_of_polyline(points, pathlen)
     # check if index is reasonable value
     if index <= 0:
         print("WARNING: got invalid point on polyline")
         return None
+    if index == len(points):
+        return points[-1]
     P = np.array(points[index - 1])
     # if the remaining length is within tolerance, snap to initial point
     if rem_len <= 1.0e-3:
@@ -213,7 +205,7 @@ def get_segment_lengths(points):
 
 def get_vissim_data(inpxdoc):
     link_tab = []
-    for link in inpx_doc.getElementsByTagName('link'):
+    for link in inpxdoc.getElementsByTagName('link'):
         link_d = {}
         link_d['no'] = link.getAttribute('no')
         link_d['lanes'] = []
@@ -221,7 +213,8 @@ def get_vissim_data(inpxdoc):
         for lane in link.getElementsByTagName('lane'):
             link_d['lanes'].append({'width': lane.getAttribute('width')})
         link_tab.append(link_d)
-        for point in link.getElementsByTagName('point3D'):
+        points = link.getElementsByTagName('point3D') or link.getElementsByTagName('linkPolyPoint')
+        for point in points:
             link_d['points'].append([point.getAttribute('x'),
                                      point.getAttribute('y')])
 
@@ -234,10 +227,11 @@ def get_vissim_data(inpxdoc):
                 ch0 = ept[0]    # identifier 'f'rom / 't'o
                 if len(lep_nd) > 0:
                     dic = dict_from_node_attributes(lep_nd.item(0))
-                    dic['link'], dic['lane'] = dic['lane'].split(' ')
+                    if 'link' not in dic:
+                        dic['link'], dic['lane'] = dic['lane'].split()
                     lep_d.update(dict((ch0 + '_' + key, value)
                                       for key, value in dic.items()))
-            lep_d.update({'_link': link_d['no'], })
+            lep_d.update({'_link': lin.getAttribute('no')})
             from_to_tab.append(lep_d)
     # which columns to pick ?
     from_to_tab = nparr_from_dict_list(
@@ -252,7 +246,7 @@ def get_sumo_data(sumodoc):
     junc_tab = []
     conn_tab = []
     edge_tab = []
-    for edge in sumo_doc.getElementsByTagName('edge'):
+    for edge in sumodoc.getElementsByTagName('edge'):
         edge_d = dict_from_node_attributes(edge)
         edge_d['lanes'] = []
         for lane in edge.getElementsByTagName('lane'):
@@ -311,10 +305,8 @@ if __name__ == '__main__':
     inpx_doc = minidom.parse(args.vissim_input)
     net_offset = sumo_doc.getElementsByTagName('location')[0].getAttribute(
         'netOffset').split(',')
-    link_tab, from_to_tab = get_vissim_data(inpx_doc)
-    junc_tab, conn_tab, edge_tab = get_sumo_data(sumo_doc)
-
-    conn_link_d = get_conn_verb_rel(conn_tab, from_to_tab)
+    link_tab, _ = get_vissim_data(inpx_doc)
+    _, _, edge_tab = get_sumo_data(sumo_doc)
     induction_tab = get_induction_loops(inpx_doc)
     travel_time_tab = get_travel_time_detectors(inpx_doc)
 
@@ -324,6 +316,5 @@ if __name__ == '__main__':
                                          link_tab,
                                          net_offset)
 
-    with open("%s.add.xml" % args.output_file, "w") as ofh:
+    with open("%s.add.xml" % args.output_file, "w", encoding="utf-8") as ofh:
         result_doc.writexml(ofh, addindent='    ', newl='\n')
-        ofh.close()

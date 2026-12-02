@@ -34,6 +34,7 @@ from __future__ import print_function
 
 import os
 import sys
+from itertools import groupby
 from xml.dom import minidom
 from xml.dom.minidom import Document
 import numpy as np
@@ -75,6 +76,8 @@ def parse_flows(xmldoc):
                 [float(volume.getAttribute('timeInt').split(" ")[1]) / 1000,
                  float(volume.getAttribute('volume')),
                  float(volume.getAttribute('vehComp'))])        # FIXME: nasty, redundant
+        if not v_input_d["flow"]:
+            continue
         v_input_d["flow"] = np.array(v_input_d["flow"])
         # here goes a VISSIM linkId as key (& value)
         flw_d[v_input_d["link"]] = v_input_d
@@ -105,15 +108,14 @@ def parse_speed_avg(xmldoc):
     .. note:: the average is only approximated
     """
     spd_d = dict()           # local speeds dict
-    for deSpeeDis in xmldoc.getElementsByTagName('desSpeedDistribution'):
-        # get mean speed
-        num = 0.
-        sum_val = 0.
-        data_points = deSpeeDis.getElementsByTagName('speedDistributionDataPoint')
-        for point in data_points:
-            num += 1
-            sum_val += float(point.getAttribute('x'))
-        spd_d[deSpeeDis.getAttribute('no')] = str((sum_val / num) / 3.6)
+    for tag in ("desSpeedDistribution", "speedDistribution"):
+        for distribution in xmldoc.getElementsByTagName(tag):
+            speeds = [
+                float(point.getAttribute("x"))
+                for point in distribution.getElementsByTagName("speedDistributionDataPoint")
+            ]
+            if speeds:
+                spd_d[distribution.getAttribute("no")] = str(sum(speeds) / len(speeds) / 3.6)
     return spd_d
 
 
@@ -188,54 +190,87 @@ def parse_vehicle_types(xmldoc, acc_d, length_d):
     return veh_type_d
 
 
-# FIXME: not necessarily nicely done
-def gen_verbinder_map(xmldoc):
-    """produce dict with boolean values to check if a given link is a verbinder
-    :param xmldoc:  input VISSIM xml
-    :type xmldoc:   xml.dom.minidom.Document
-    :return:    map of VISSIM link id -> bool flag if link is 'Verbinder'
-    :rtype:     dict
-    """
-    # simple implementation by static variable; xmldoc arg is in the way
-    # if not hasattr(gen_verbinder_map, "v_dic"):
-    # gen_verbinder_map.v_dic = dict()  # doesn't exist yet, so initialize
-    is_verbinder_d = dict()
+def get_connector_links(xmldoc):
+    """Map each Vissim connector ID to its approach and receiving links."""
+    connector_links = {}
     for link in xmldoc.getElementsByTagName("link"):
-        if len(link.getElementsByTagName("fromLinkEndPt")) > 0:
-            is_verbinder_d[link.getAttribute("no")] = True
-        else:
-            is_verbinder_d[link.getAttribute("no")] = False
-    # returning a dict...
-    return is_verbinder_d
+        start = link.getElementsByTagName("fromLinkEndPt")
+        end = link.getElementsByTagName("toLinkEndPt")
+        if start and end:
+            connector_links[link.getAttribute("no")] = (
+                start[0].getAttribute("link") or start[0].getAttribute("lane").split()[0],
+                end[0].getAttribute("link") or end[0].getAttribute("lane").split()[0],
+            )
+    return connector_links
 
 
-def parse_routes(xmldoc, edge_id_list, verbinder_d):
+def _map_route_links(
+    vissim_links: list[str],
+    edges_by_link: dict[str, list[str]],
+    incoming_edges: dict[str, list[str]],
+    first_edge: str | None = None,
+    last_edge: str | None = None,
+) -> list[str]:
+    """Find a connected SUMO route through the specified Vissim links."""
+    if not vissim_links:
+        return []
+    previous_paths = {}
+    for index, link_id in enumerate(vissim_links):
+        segments = edges_by_link.get(link_id)
+        if not segments:
+            return []
+        # Vehicle inputs normally enter at the start of their Vissim link.
+        initial_edge = first_edge or segments[0]
+        current_paths = {initial_edge: [initial_edge]} if index == 0 else {}
+        for edge in segments:
+            if edge in current_paths:
+                continue
+            for incoming in incoming_edges.get(edge, ()):
+                path = current_paths.get(incoming) or previous_paths.get(incoming)
+                if path:
+                    current_paths[edge] = [*path, edge]
+                    break
+        if not current_paths:
+            return []
+        previous_paths = current_paths
+    return previous_paths.get(last_edge or segments[-1], [])
+
+
+def parse_routes(xmldoc, edge_id_list, connector_links, incoming_edges, edge_positions):
     """parses the VISSIM route information of statically defined routes ONLY
     :param xmldoc:  input VISSIM xml
     :type xmldoc:   xml.dom.minidom.Document
     :param edge_id_list:    the name says it all; SUMO edge ids
-    :param verbinder_d:     bool(verbinder status) of VISSIM link id
-    :type verbinder_d:      dict
+    :param connector_links: Vissim approach and receiving links by connector ID
+    :param incoming_edges: SUMO predecessors by edge id
+    :param edge_positions: Source start and end stations of rebuilt SUMO edges
     :return:    routes by VISSIM start link id, with respective destination routes
     :rtype:     dict
 
     .. note:: time frames are converted from [ms] -> [s]
     .. todo:: extend for non-static routes
     """
-    # create a list of just the split vissim edges (marked by ending char ']')
-    split_edge_list = [e for e in edge_id_list if e[-1] == ']']
+    edges_by_link = {}
+    for edge in edge_id_list:
+        edges_by_link.setdefault(edge.split('[', 1)[0], []).append(edge)
+    for segments in edges_by_link.values():
+        segments.sort(key=lambda edge: tuple(int(part[:-1]) for part in edge.split('[')[1:]))
     rts_by_start_d = dict()     # dictionary[start_link] = list(<Route>)
     # loop over all routing decisions
     for decision in xmldoc.getElementsByTagName('vehicleRoutingDecisionStatic'):
         start_link = decision.getAttribute('link')
-        rts_by_start_d[start_link] = []
+        start_routes = rts_by_start_d.setdefault(start_link, [])
+        decision_id = decision.getAttribute("no")
         for vehRtStatic in decision.getElementsByTagName('vehicleRouteStatic'):
+            dest_link = vehRtStatic.getAttribute("destLink")
+            route_id = vehRtStatic.getAttribute("no")
             route_d = {
-                "start_link": start_link,       # VISSIM id
-                "dest_link": vehRtStatic.getAttribute('destLink'),  # VISSIM id
-                "r_id": vehRtStatic.getAttribute('no'),
+                "start_link": start_link,
+                "dest_link": dest_link,
+                "r_id": route_id,
+                "decision_id": decision_id,
+                "definition_id": f"vissim_{decision_id}_{route_id}",
                 "rel_flow": [],
-                "links": [start_link, ]     # finally translated to SUMO ids
             }
             # split into separate time intervals' relative flow data
             for tIrFlow in map(str.strip, str(vehRtStatic.getAttribute('relFlow')).split(',')):
@@ -257,31 +292,57 @@ def parse_routes(xmldoc, edge_id_list, verbinder_d):
                 # NOTE: better None, but takes some adaption work
                 route_d["rel_flow"] = np.empty((0, 2), dtype="f")
 
-            # get all the intermediary links in their sumo representation
-            for link in vehRtStatic.getElementsByTagName('intObjectRef'):
-                link_key = link.getAttribute('key')
-                if verbinder_d[link_key]:
-                    # exclude VISSIM connectors (usually id > 10k)
-                    continue
-                # collect them all in VISSIM scheme first, then replace them
-                route_d["links"].append(link_key)
-            route_d["links"].append(route_d["dest_link"])
+            source_links = [
+                start_link,
+                *(ref.getAttribute("key") for ref in vehRtStatic.getElementsByTagName("intObjectRef")),
+                dest_link,
+            ]
+            source_links = [link for link, _ in groupby(source_links)]
+            route_links = []
+            for index, link in enumerate(source_links):
+                # Plain rebuilt networks keep each connector as a routable
+                # edge. Native networks represent connectors as lane movements.
+                if link in edges_by_link or link not in connector_links:
+                    route_links.append(link)
+                elif index in (0, len(source_links) - 1):
+                    route_links.extend(connector_links[link])
+            route_links = [link for link, _ in groupby(route_links)]
 
-            # translate to sumo edge ids
-            sumo_links = []
-            for link_key in route_d["links"]:
-                if link_key in edge_id_list:
-                    # key is found unmodified in edge_id_list
-                    sumo_links.append(link_key)
-                else:
-                    # extension list *IS* ordered by its splitting sequence as generated
-                    sumo_links.extend(e for e in split_edge_list
-                                      if e.startswith(link_key + '['))
+            first_edge = last_edge = None
+            start_pos = decision.getAttribute("pos")
+            start_segments = edges_by_link.get(start_link, [])
+            if (
+                start_link in connector_links and start_pos and start_segments
+                and start_segments[0] in edge_positions
+            ):
+                station = float(start_pos)
+                first_edge = min(
+                    start_segments,
+                    key=lambda edge: abs(edge_positions[edge][0] - station),
+                )
+            dest_pos = vehRtStatic.getAttribute("destPos")
+            dest_segments = edges_by_link.get(dest_link, [])
+            if dest_pos and dest_segments and dest_segments[0] in edge_positions:
+                station = float(dest_pos)
+                last_edge = min(
+                    dest_segments,
+                    key=lambda edge: abs(edge_positions[edge][1] - station),
+                )
+            sumo_links = _map_route_links(
+                route_links, edges_by_link, incoming_edges, first_edge, last_edge
+            )
+            if not sumo_links:
+                print(
+                    f"Warning: Skipping Vissim route {route_d['r_id']} from link {start_link} "
+                    f"to {route_d['dest_link']}. Its links are disconnected in the SUMO network.",
+                    file=sys.stderr,
+                )
             # update with sumo ids info
             route_d["links"] = sumo_links
+            route_d["starts_on_connector"] = first_edge is not None
 
             # add route object to dictionary
-            rts_by_start_d[start_link].append(route_d)
+            start_routes.append(route_d)
     return rts_by_start_d
 
 
@@ -293,6 +354,8 @@ def calc_route_probability(routes_by_start_d, flow_d):
     :type flow_d:       dict
     """
     for start_link, sl_routes in routes_by_start_d.items():
+        if not sl_routes:
+            continue
         if start_link not in flow_d:
             # we got no in-flow data for that route's start link
             print('- skipping probability calc tfor route without flow def. for VISSIM start link id:', start_link)
@@ -341,7 +404,7 @@ def validate_rel_flow(routes_by_start_d, flow_d):
             continue
         # grab all the time window starts from the flows
         #   NOTE: need slice here due to redundant veh_comp col.
-        ref_time_shape = flow_d.get(start_link)["flow"][:, :2]
+        ref_time_shape = flow_d[start_link]["flow"][:, :2].copy()
         ref_time_shape[:, 1] = 1.        # set to default (VISSIM inp-> inpx BUG)
         for route in sl_routes:
             # check if there is a relative flow def. at all
@@ -393,7 +456,7 @@ def create_vTypeDistribution_elems(veh_comp_d, veh_type_d, speed_d, root):
     # return route_doc
 
 
-def create_routeDistribution_elems(routes_by_start_d, root):
+def create_routeDistribution_elems(routes_by_start_d, flow_d, root):
     """append the route distribution data into the given dom document
     :param routes_by_start_d:   map by start link id with route dicts as values
     :type routes_by_start_d:    dict
@@ -402,7 +465,7 @@ def create_routeDistribution_elems(routes_by_start_d, root):
     .. note:: *modifies/extends* XML root element
     """
     # iterating by VISSIM link id
-    validDists = set()
+    converted_shares = {}
     for start_link in routes_by_start_d:
         if start_link not in flow_d:
             # no flow, no go
@@ -412,27 +475,30 @@ def create_routeDistribution_elems(routes_by_start_d, root):
             continue
         ref_time = flow_d[start_link]["flow"][:, 0]
         for ic, time in enumerate(ref_time):
+            weighted_routes = [
+                (route, abs(float(route["probability"][ic])))
+                for route in routes_by_start_d[start_link]
+                if route["links"] and route["probability"][ic] != 0
+            ]
+            converted_share = sum(weight for _, weight in weighted_routes)
+            if not converted_share:
+                continue
             route_dist = root.ownerDocument.createElement("routeDistribution")
             # just a name
             distID = "_".join([start_link, str(time)])
             route_dist.setAttribute("id", distID)
-            for route in routes_by_start_d[start_link]:
-                if np.abs(route["probability"][ic]) != 0:
-                    route_node = root.ownerDocument.createElement("route")
-                    route_node.setAttribute("id", route["r_id"])
-                    route_node.setAttribute("edges",
-                                            " ".join(route["links"]))
-                    route_node.setAttribute("probability",
-                                            str(np.abs(
-                                                route["probability"][ic])))
-                    route_dist.appendChild(route_node)
-            if route_dist.hasChildNodes():
-                root.appendChild(route_dist)
-                validDists.add(distID)
-    return validDists
+            for route, weight in weighted_routes:
+                route_node = root.ownerDocument.createElement("route")
+                route_node.setAttribute("id", route["r_id"])
+                route_node.setAttribute("edges", " ".join(route["links"]))
+                route_node.setAttribute("probability", str(weight / converted_share))
+                route_dist.appendChild(route_node)
+            root.appendChild(route_dist)
+            converted_shares[distID] = converted_share
+    return converted_shares
 
 
-def create_flow_elems(routes_by_start_d, flow_d, validDists, root):
+def create_flow_elems(routes_by_start_d, flow_d, converted_shares, root, sim_end):
     """append the flow data to the given dom document
     :param routes_by_start_d:   map by start link id with route dicts as values
     :type routes_by_start_d:    dict
@@ -442,7 +508,6 @@ def create_flow_elems(routes_by_start_d, flow_d, validDists, root):
 
     .. note:: *modifies/extends* XML root element
     """
-    sim_end = inpx_doc.getElementsByTagName("simulation")[0].getAttribute("simPeriod")
     dom_flow_l = []
     for start_link in routes_by_start_d:
         if start_link not in flow_d:
@@ -455,24 +520,21 @@ def create_flow_elems(routes_by_start_d, flow_d, validDists, root):
         flows = flow_d[start_link]["flow"]
         # iterate over all the time frame starts from the flows
         ref_time = flows[:, 0]
-        for index, time in enumerate(ref_time):
+        for index, (time, volume, vehicle_type) in enumerate(flows):
             distID = "_".join([start_link, str(time)])
-            in_flow = [fl for fl in flow_d[start_link]["flow"] if
-                       fl[0] == time][0]
-            if in_flow[1] > 0 and distID in validDists:
+            if volume > 0 and time < sim_end and distID in converted_shares:
                 flow = root.ownerDocument.createElement("flow")
                 flow.setAttribute("id", "fl{}_st{}".format(start_link,
                                                            time))
                 flow.setAttribute("color", "1,1,0")
                 flow.setAttribute("begin", str(time))
-                if index < len(ref_time) - 1 and len(ref_time) > 1:
-                    flow.setAttribute("end",
-                                      str(time + ref_time[index + 1]))
-                else:
-                    flow.setAttribute("end", sim_end)
-                flow.setAttribute("vehsPerHour", str(in_flow[1]))
-                flow.setAttribute("type", str(int(in_flow[2])))
+                next_time = ref_time[index + 1] if index < len(ref_time) - 1 else sim_end
+                flow.setAttribute("end", str(min(next_time, sim_end)))
+                flow.setAttribute("vehsPerHour", str(volume * converted_shares[distID]))
+                flow.setAttribute("type", str(int(vehicle_type)))
                 flow.setAttribute('route', distID)
+                if routes_by_start_d[start_link][0]["starts_on_connector"]:
+                    flow.setAttribute("departPos", "0")
                 dom_flow_l.append(flow)
     dom_flow_l = sorted(dom_flow_l,
                         key=lambda dom: float(dom.getAttribute("begin")))
@@ -505,15 +567,32 @@ if __name__ == '__main__':
     sumo_doc = minidom.parse(args.sumo_net_file)
 
     print('+ building edge list...')
-    # for all normal edges
-    sumo_edge_ids = [edge.getAttribute("id") for edge in
-                     sumo_doc.getElementsByTagName('edge')
-                     if not edge.hasAttribute("function")]
+    # Rebuilt edges carry their source stations in metres.
+    sumo_edge_ids = []
+    edge_positions = {}
+    for edge in sumo_doc.getElementsByTagName("edge"):
+        if edge.hasAttribute("function"):
+            continue
+        edge_id = edge.getAttribute("id")
+        sumo_edge_ids.append(edge_id)
+        params = {
+            param.getAttribute("key"): param.getAttribute("value")
+            for param in edge.getElementsByTagName("param")
+        }
+        if "vissim.startPos" in params and "vissim.endPos" in params:
+            edge_positions[edge_id] = (
+                float(params["vissim.startPos"]), float(params["vissim.endPos"])
+            )
+    incoming_edges = {}
+    for connection in sumo_doc.getElementsByTagName('connection'):
+        incoming_edges.setdefault(connection.getAttribute('to'), []).append(
+            connection.getAttribute('from')
+        )
     print('\tOK.')
 
     print('+ building "Verbinder"("connector") info...')
     # to check if a link is a verbinder
-    verbinder_flag = gen_verbinder_map(inpx_doc)
+    connector_links = get_connector_links(inpx_doc)
     print('\tOK.')
 
     print('\n---')
@@ -541,13 +620,22 @@ if __name__ == '__main__':
     flow_d = parse_flows(inpx_doc)
     print('* parsing vehicle routes...')
     # parse routes
-    routes_by_start_d = parse_routes(inpx_doc, sumo_edge_ids, verbinder_flag)
+    routes_by_start_d = parse_routes(
+        inpx_doc, sumo_edge_ids, connector_links, incoming_edges, edge_positions
+    )
+    # Keep all route definitions. Use the existing direct input assignment for
+    # demand when several routing decisions share an input link.
+    flow_routes = {
+        start: [route for route in routes if route["decision_id"] == routes[-1]["decision_id"]]
+        for start, routes in routes_by_start_d.items()
+        if start in flow_d and routes
+    }
     print('+ validating relative flows...')
     # validate relative flows
-    validate_rel_flow(routes_by_start_d, flow_d)
+    validate_rel_flow(flow_routes, flow_d)
     print('+ setting route branching probabilities...')
     # computes the probability for each route
-    calc_route_probability(routes_by_start_d, flow_d)
+    calc_route_probability(flow_routes, flow_d)
     print('OK.\n---')
 
     #
@@ -560,10 +648,20 @@ if __name__ == '__main__':
     result_doc.appendChild(routes_Elem)
 
     create_vTypeDistribution_elems(vehicle_comp_d, vehicle_type_d, speed_d, routes_Elem)
+    if edge_positions:
+        for routes in routes_by_start_d.values():
+            for route in routes:
+                if route["links"]:
+                    definition = result_doc.createElement("route")
+                    definition.setAttribute("id", route["definition_id"])
+                    definition.setAttribute("edges", " ".join(route["links"]))
+                    routes_Elem.appendChild(definition)
     print('-' * 3)
-    validDists = create_routeDistribution_elems(routes_by_start_d, routes_Elem)
+    converted_shares = create_routeDistribution_elems(flow_routes, flow_d, routes_Elem)
     print('-' * 3)
-    create_flow_elems(routes_by_start_d, flow_d, validDists, routes_Elem)
+    if flow_routes:
+        sim_end = float(inpx_doc.getElementsByTagName("simulation")[0].getAttribute("simPeriod"))
+        create_flow_elems(flow_routes, flow_d, converted_shares, routes_Elem, sim_end)
     print('OK.\n---')
 
     print('* writing output:')
@@ -571,7 +669,6 @@ if __name__ == '__main__':
     out_Fn = args.output_file
     if not out_Fn.endswith('.xml'):
         out_Fn += '.xml'
-    with open(out_Fn, "w") as ofh:
+    with open(out_Fn, "w", encoding="utf-8") as ofh:
         result_doc.writexml(ofh, addindent='    ', newl='\n')
-        ofh.close()
     print('. data written to:\n\t', out_Fn)

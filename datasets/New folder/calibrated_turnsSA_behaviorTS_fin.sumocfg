@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <input>
+    <net-file value="calibrated_turnsSA_behaviorTS_fin.net.xml" />
+    <route-files value="calibrated_turnsSA_behaviorTS_fin.rou.xml" />
+    <additional-files value="calibrated_turnsSA_behaviorTS_fin.add.xml" />
+  </input>
+  <time>
+    <end value="3600" />
+  </time>
+</configuration>

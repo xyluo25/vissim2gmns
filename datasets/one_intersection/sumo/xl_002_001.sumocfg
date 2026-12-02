@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <input>
+    <net-file value="xl_002_001.net.xml" />
+    <route-files value="xl_002_001.rou.xml" />
+    <additional-files value="xl_002_001.add.xml" />
+  </input>
+</configuration>
