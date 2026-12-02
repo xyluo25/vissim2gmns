@@ -4,9 +4,25 @@ vissim2gmns converts VISSIM files (.inpx, .fzp, .fhz) into GMNS format with WGS 
 
 Specifically:
 
-1. convert **.inpx** to csv/geojson/shp files
-2. convert **.fzp** file to csv/geojson/shp files
-3. convert **.fhz** file to .csv file.
+> [!IMPORTANT]
+>
+> - convert **.inpx (Input XML)** to csv/geojson/shp files
+> - convert **.fzp (Vehicle Records)** file to csv/geojson/shp files
+> - convert **.fhz (Vehicle Inflow)** file to .csv file.
+
+> [!TIP]
+>
+> - **.inpx file**
+>
+> this is the main Vissim network file that stores the `road geometry`, `signal controllers`, `vehicle inputs`, and `routing decisions`.
+>
+> - **.fzp file**
+>
+> this file logs detailed trajectory data for individual vehicles at every simulation time step. It captures metrics such as `coordinates`, `speed`, `acceleration`, `lane position`, and `link ID`.
+>
+> - **.fhz file**
+>
+> this evaluation file logs every event where a vehicle enters the simulation network. It records details like the `entry timestamp`, `vehicle type`, and `assigned input link`.
 
 > [!Warning]
 >
