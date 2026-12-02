@@ -61,7 +61,10 @@ def test_failed_stage_keeps_previous_outputs(tmp_path, monkeypatch):
         _vissim2sumo.shutil, "which", lambda *args, **kwargs: "netconvert"
     )
     source = tmp_path / "model.inpx"
-    source.write_text("<network/>", encoding="utf-8")
+    source.write_text(
+        '<network><links><link no="1"><lanes><lane/></lanes></link></links></network>',
+        encoding="utf-8",
+    )
     network = tmp_path / "model.net.xml"
     network.write_text("<net/>", encoding="utf-8")
     sumo_config = tmp_path / "model.sumocfg"
@@ -70,6 +73,10 @@ def test_failed_stage_keeps_previous_outputs(tmp_path, monkeypatch):
     def run_tool(command, **kwargs):
         if "--output-file" in command:
             output = Path(command[-1])
+            output.write_text(
+                '<net><edge id="1"><lane/></edge></net>', encoding="utf-8"
+            )
+            return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
         elif "convert_detectors2SUMO.py" in command[3]:
             raise subprocess.CalledProcessError(
                 1, command, stderr="Detector input error"
@@ -90,6 +97,19 @@ def test_failed_stage_keeps_previous_outputs(tmp_path, monkeypatch):
     assert network.read_text(encoding="utf-8") == "<net/>"
     assert sumo_config.read_text(encoding="utf-8") == "<configuration/>"
     assert set(tmp_path.iterdir()) == {source, network, sumo_config}
+
+
+def test_skips_inpx_without_links(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr(
+        _vissim2sumo.shutil, "which", lambda *args, **kwargs: "netconvert"
+    )
+    source = tmp_path / "pedestrian area.inpx"
+    source.write_text("<network><areas><area/></areas></network>", encoding="utf-8")
+    output_dir = tmp_path / "output"
+
+    assert VISSIM2SUMO(source, output_dir=output_dir).vissim_to_sumo() is None
+    assert "contains pedestrian areas but no Vissim links" in caplog.text
+    assert not output_dir.exists()
 
 
 def test_legacy_netconvert_retries_with_translated_conflict_areas(
@@ -373,7 +393,8 @@ def test_intersection_simulation(tmp_path, caplog, with_timing):
     not (shutil.which("netconvert") and shutil.which("sumo")),
     reason="requires the SUMO binaries",
 )
-def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path):
+@pytest.mark.parametrize("modern", [False, True], ids=["legacy", "vissim-2026"])
+def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path, modern):
     inpx = ET.parse(SAMPLE)
     links = inpx.find("links")
     links.clear()
@@ -387,15 +408,32 @@ def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path):
         link = ET.SubElement(links, "link", no=link_id, name=f"Link {link_id}")
         if attachments:
             (from_lane, from_pos), (to_lane, to_pos) = attachments
-            ET.SubElement(link, "fromLinkEndPt", lane=from_lane, pos=from_pos)
+            from_ref = {"link": from_lane.split()[0]} if modern else {"lane": from_lane}
+            ET.SubElement(link, "fromLinkEndPt", attrib=from_ref, pos=from_pos)
         polyline = ET.SubElement(ET.SubElement(link, "geometry"), "linkPolyPts")
         for x, y, z in points:
             ET.SubElement(polyline, "linkPolyPoint", x=str(x), y=str(y), zOffset=str(z))
         lanes = ET.SubElement(link, "lanes")
         for _ in range(lane_count):
-            ET.SubElement(lanes, "lane", width="3.2")
+            lane = ET.SubElement(lanes, "lane", width="3.2")
+            if attachments and modern:
+                ET.SubElement(
+                    ET.SubElement(lane, "fromLanes"), "objectRef", key=from_lane
+                )
+                ET.SubElement(ET.SubElement(lane, "toLanes"), "objectRef", key=to_lane)
+        if modern and link_id == "31":
+            added_lane = ET.SubElement(lanes, "lane", width="3.2")
+            ET.SubElement(
+                ET.SubElement(added_lane, "toLanes"), "objectRef", key=to_lane
+            )
         if attachments:
-            ET.SubElement(link, "toLinkEndPt", lane=to_lane, pos=to_pos)
+            to_ref = {"link": to_lane.split()[0]} if modern else {"lane": to_lane}
+            ET.SubElement(link, "toLinkEndPt", attrib=to_ref, pos=to_pos)
+    if modern:
+        speeds = inpx.find("desSpeedDistributions")
+        speeds.tag = "speedDistributions"
+        for distribution in speeds:
+            distribution.tag = "speedDistribution"
 
     inpx.find("conflictAreas").clear()
     inpx.find("simulation").set("simPeriod", "90")
@@ -429,10 +467,14 @@ def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path):
         relFlow="",
     )
     ET.SubElement(ET.SubElement(route, "linkSeq"), "intObjectRef", key="12")
-    source = tmp_path / "connector endpoints.inpx"
+    source = tmp_path / (
+        "connector endpoints, modern.inpx" if modern else "connector endpoints.inpx"
+    )
     inpx.write(source, encoding="utf-8", xml_declaration=True)
 
     network = Path(VISSIM2SUMO(source).vissim_to_sumo())
+    if modern:
+        assert network.name == "connector endpoints_ modern.net.xml"
     net = ET.parse(network)
     demand = ET.parse(network.with_suffix("").with_suffix(".rou.xml"))
     route = demand.find("./route[@id='vissim_1_1']").attrib["edges"].split()
@@ -457,6 +499,20 @@ def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path):
         and connection.get("toLane") == "0"
         for connection in net.findall("connection")
     )
+    if modern:
+        assert not any(
+            connection.get("from").split("[", 1)[0] == "11"
+            and connection.get("to").split("[", 1)[0] == "31"
+            and connection.get("toLane") == "1"
+            for connection in net.findall("connection")
+        )
+        assert any(
+            connection.get("from").split("[", 1)[0] == "31"
+            and connection.get("to").split("[", 1)[0] == "12"
+            and connection.get("fromLane") == "1"
+            and connection.get("toLane") == "0"
+            for connection in net.findall("connection")
+        )
     lane_coords = net.find(f"./edge[@id='{route[0]}']/lane").attrib["shape"].split()
     assert float(lane_coords[-1].split(",")[2]) > float(lane_coords[0].split(",")[2])
 
@@ -465,7 +521,7 @@ def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path):
         [
             "sumo",
             "-c",
-            str(source.with_suffix(".sumocfg")),
+            str(network.with_suffix("").with_suffix(".sumocfg")),
             "--no-step-log",
             "--tripinfo-output",
             str(tripinfo),
@@ -480,6 +536,114 @@ def test_conversion_with_a_connector_as_both_route_endpoints(tmp_path):
     assert trip.get("departLane").rsplit("_", 1)[0] == route[0]
     assert float(trip.get("departPos")) == 0
     assert trip.get("arrivalLane").rsplit("_", 1)[0] == route[-1]
+
+
+@pytest.mark.skipif(
+    not (shutil.which("netconvert") and shutil.which("sumo")), reason="requires SUMO"
+)
+def test_unambiguous_vehicle_input_exports_demand(tmp_path):
+    inpx = ET.parse(SAMPLE)
+    links = inpx.find("links")
+    for link in list(links):
+        if link.get("no") != "4":
+            links.remove(link)
+    for tag in (
+        "vehicleRoutingDecisionsStatic",
+        "signalControllers",
+        "signalHeads",
+        "conflictAreas",
+    ):
+        inpx.find(tag).clear()
+    inputs = inpx.find("vehicleInputs")
+    for entry in list(inputs):
+        if entry.get("link") != "4":
+            inputs.remove(entry)
+    source = tmp_path / "single link.inpx"
+    inpx.write(source, encoding="utf-8", xml_declaration=True)
+
+    assert VISSIM2SUMO(source).vissim_to_sumo()
+    demand = ET.parse(tmp_path / "single link.rou.xml")
+    assert demand.find("./routeDistribution/route").get("edges") == "4"
+    assert float(demand.find("flow").get("vehsPerHour")) == 380
+
+
+@pytest.mark.skipif(
+    not (shutil.which("netconvert") and shutil.which("sumo")), reason="requires SUMO"
+)
+def test_reference_network_preserves_layout_and_maps_routes(tmp_path):
+    reference = Path(
+        VISSIM2SUMO(SAMPLE, output_dir=tmp_path / "reference").vissim_to_sumo()
+    )
+    exported = Path(
+        VISSIM2SUMO(
+            SAMPLE, output_dir=tmp_path / "matched", reference_network=reference
+        ).vissim_to_sumo()
+    )
+    assert exported.read_bytes() == reference.read_bytes()
+    demand = ET.parse(exported.with_suffix("").with_suffix(".rou.xml"))
+    assert len(demand.findall("route")) == 12
+    assert len(demand.findall("flow")) == 4
+    result = subprocess.run(
+        [
+            "sumo",
+            "-c",
+            str(exported.with_suffix("").with_suffix(".sumocfg")),
+            "--end",
+            "30",
+            "--route-steps",
+            "0",
+            "--no-step-log",
+        ],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.skipif(not shutil.which("netconvert"), reason="requires SUMO tools")
+def test_reference_routes_trim_an_approach_at_the_network_boundary(tmp_path, caplog):
+    inpx = ET.parse(SAMPLE)
+    for tag in ("refPointMap", "refPointNet"):
+        inpx.find(f"./netPara/{tag}").attrib.update(x="0", y="0")
+    links = inpx.find("links")
+    links.clear()
+    link = ET.SubElement(links, "link", no="4")
+    points = ET.SubElement(ET.SubElement(link, "geometry"), "linkPolyPts")
+    ET.SubElement(points, "linkPolyPoint", x="-35", y="0")
+    ET.SubElement(points, "linkPolyPoint", x="100", y="0")
+    ET.SubElement(ET.SubElement(link, "lanes"), "lane", width="3.2")
+    decisions = inpx.find("vehicleRoutingDecisionsStatic")
+    decisions.clear()
+    decision = ET.SubElement(
+        decisions, "vehicleRoutingDecisionStatic", no="1", link="4", pos="0"
+    )
+    ET.SubElement(
+        ET.SubElement(decision, "vehRoutSta"),
+        "vehicleRouteStatic",
+        no="1",
+        destLink="4",
+        destPos="135",
+    )
+    source = tmp_path / "extended.inpx"
+    inpx.write(source, encoding="utf-8", xml_declaration=True)
+    reference = tmp_path / "reference.net.xml"
+    reference.write_text(
+        """<net version="1.20">
+            <location netOffset="0,0" origBoundary="0,0,100,0" convBoundary="0,0,100,0" projParameter="!"/>
+            <edge id="main" from="a" to="b">
+                <lane id="main_0" index="0" speed="13.9" length="100" shape="0,0 100,0"/>
+            </edge>
+            <junction id="a" type="dead_end" x="0" y="0" incLanes="" intLanes=""/>
+            <junction id="b" type="dead_end" x="100" y="0" incLanes="main_0" intLanes=""/>
+        </net>""",
+        encoding="utf-8",
+    )
+
+    assert VISSIM2SUMO(source, reference_network=reference).vissim_to_sumo()
+    demand = ET.parse(tmp_path / "extended.rou.xml")
+    assert demand.find("./route[@id='vissim_1_1']").get("edges") == "main"
+    assert "Trimmed 1 Vissim routes at the SUMO reference boundary" in caplog.text
 
 
 @pytest.mark.skipif(

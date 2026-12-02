@@ -24,6 +24,7 @@ see documentation
 from __future__ import absolute_import
 from __future__ import print_function
 
+import json
 import os
 import sys
 from xml.dom import minidom
@@ -109,7 +110,7 @@ def map_vissim_lanes(link_id, position, link_tab, edges, net_offset, lane_index=
 
 
 def create_measurement_file(induction_tab, travel_time_tab,
-                            edge_tab, link_tab, net_offset):
+                            edge_tab, link_tab, net_offset, reference_positions=None):
     result_doc = Document()
     root = result_doc.createElement("additional")
     result_doc.appendChild(root)
@@ -119,10 +120,13 @@ def create_measurement_file(induction_tab, travel_time_tab,
 
     for loop in induction_tab:
         link_id, lane_number = loop['lane'].split()
-        lanes = map_vissim_lanes(
-            link_id, loop['pos'], link_tab, edges_by_link.get(link_id, ()), net_offset,
-            lane_index=str(int(lane_number) - 1),
-        )
+        if reference_positions is not None:
+            lanes = reference_positions["induction"].get(loop["no"], [])
+        else:
+            lanes = map_vissim_lanes(
+                link_id, loop['pos'], link_tab, edges_by_link.get(link_id, ()), net_offset,
+                lane_index=str(int(lane_number) - 1),
+            )
         if not lanes:
             print(f"Warning: Skipping unmapped induction loop {loop['no']} on link {link_id}.", file=sys.stderr)
             continue
@@ -136,13 +140,16 @@ def create_measurement_file(induction_tab, travel_time_tab,
         root.appendChild(ind_loop)
 
     for det in travel_time_tab:
-        entry_link, exit_link = det['startLink'], det['endLink']
-        entry_lanes = map_vissim_lanes(
-            entry_link, det['startPos'], link_tab, edges_by_link.get(entry_link, ()), net_offset
-        )
-        exit_lanes = map_vissim_lanes(
-            exit_link, det['endPos'], link_tab, edges_by_link.get(exit_link, ()), net_offset
-        )
+        if reference_positions is not None:
+            entry_lanes, exit_lanes = reference_positions["travel_times"].get(det["no"], ([], []))
+        else:
+            entry_link, exit_link = det['startLink'], det['endLink']
+            entry_lanes = map_vissim_lanes(
+                entry_link, det['startPos'], link_tab, edges_by_link.get(entry_link, ()), net_offset
+            )
+            exit_lanes = map_vissim_lanes(
+                exit_link, det['endPos'], link_tab, edges_by_link.get(exit_link, ()), net_offset
+            )
         if not entry_lanes or not exit_lanes:
             print(f"Warning: Skipping unmapped travel-time measurement {det['no']}.", file=sys.stderr)
             continue
@@ -298,6 +305,7 @@ if __name__ == '__main__':
                     help='output file name')
     op.add_argument('--SUMO-net', '-S', category="input", required=True, type=op.net_file,
                     help='SUMO net file path')
+    op.add_argument('--reference-map', type=op.file, help='optional detector positions for a SUMO reference')
     args = op.parse_args()
     print("\n", args, "\n")
     print('\n---\n\n* loading VISSIM net:\n\t', args.vissim_input)
@@ -310,11 +318,15 @@ if __name__ == '__main__':
     induction_tab = get_induction_loops(inpx_doc)
     travel_time_tab = get_travel_time_detectors(inpx_doc)
 
+    reference_positions = None
+    if args.reference_map:
+        with open(args.reference_map, encoding="utf-8") as mapping:
+            reference_positions = json.load(mapping)
     result_doc = create_measurement_file(induction_tab,
                                          travel_time_tab,
                                          edge_tab,
                                          link_tab,
-                                         net_offset)
+                                         net_offset, reference_positions)
 
     with open("%s.add.xml" % args.output_file, "w", encoding="utf-8") as ofh:
         result_doc.writexml(ofh, addindent='    ', newl='\n')

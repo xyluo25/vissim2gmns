@@ -131,6 +131,94 @@ def _import_vissim_network(
         )
 
 
+def _build_vissim_network(
+    source: Path,
+    inpx: ET.Element,
+    imported_network: Path,
+    netconvert: str,
+    env: dict[str, str],
+) -> None:
+    """Keep a valid native import or rebuild the source lane topology."""
+    import_warnings = ""
+    modern_endpoints = inpx.find("./links/link/fromLinkEndPt[@link]") is not None
+    if not modern_endpoints:
+        try:
+            import_warnings = _import_vissim_network(
+                netconvert, source, imported_network, env
+            )
+        except RuntimeError as error:
+            cause = error.__cause__
+            if not isinstance(cause, subprocess.CalledProcessError) or (
+                "No nodes loaded" not in (cause.stderr or "")
+            ):
+                raise
+            imported_network.unlink(missing_ok=True)
+
+    connector_endpoints = has_connector_route_endpoints(inpx)
+    junction_inputs = None
+    if imported_network.is_file() and not connector_endpoints:
+        junction_inputs = write_single_junction_inputs(inpx, imported_network)
+
+    rebuild_links = junction_inputs is None and (
+        connector_endpoints
+        or not imported_network.is_file()
+        or any(
+            diagnostic in import_warnings
+            for diagnostic in (
+                "Will not build edge",
+                "Could not build connection",
+                "Could not set connection",
+            )
+        )
+        or not native_topology_is_complete(inpx, imported_network)
+    )
+    if rebuild_links:
+        node_file, edge_file, connection_file = write_link_topology_inputs(
+            inpx, imported_network
+        )
+        stage = "Vissim link topology conversion"
+    elif junction_inputs:
+        node_file, edge_file, connection_file = junction_inputs
+        stage = "Intersection geometry conversion"
+    else:
+        if import_warnings:
+            logger.warning("Network conversion reported: %s", import_warnings)
+        return
+
+    rebuilt_network = imported_network.with_name("rebuilt.net.xml")
+    net_parameters = inpx.find("netPara")
+    left_hand = (
+        ["--lefthand"]
+        if net_parameters is not None
+        and net_parameters.get("trafReg") == "LEFTHANDTRAFFIC"
+        else []
+    )
+    _run_conversion(
+        stage,
+        [
+            netconvert,
+            "--node-files",
+            str(node_file),
+            "--edge-files",
+            str(edge_file),
+            "--connection-files",
+            str(connection_file),
+            "--junctions.endpoint-shape",
+            "--no-turnarounds",
+            "--precision",
+            "6",
+            *left_hand,
+            "--output-file",
+            str(rebuilt_network),
+        ],
+        rebuilt_network,
+        env,
+    )
+    if rebuild_links:
+        validate_link_topology(rebuilt_network, edge_file, connection_file)
+    rebuilt_network.replace(imported_network)
+
+
 def _georeference_network(source: Path, network: Path) -> None:
     """Write the Vissim map reference into the SUMO network's location element."""
     net_parameters = (extract_inpx_data(str(source)) or {}).get("netPara", {})
@@ -203,17 +291,29 @@ class VISSIM2SUMO:
         vissim_network: Path to the Vissim .inpx file.
         output_dir: Path to the directory where the SUMO files will be saved.
             Defaults to the directory containing the .inpx file.
+        reference_network: Existing SUMO .net.xml to preserve as the network.
+            Vissim routes and detectors are matched to its directed geometry.
         **kwargs: the additional parameters
     """
 
     def __init__(
-        self, vissim_network: str | Path, output_dir: str | Path | None = None, **kwargs
+        self,
+        vissim_network: str | Path,
+        output_dir: str | Path | None = None,
+        *,
+        reference_network: str | Path | None = None,
+        **kwargs,
     ) -> None:
         self.vissim_network = Path(vissim_network).expanduser().resolve()
         self.output_dir = (
             Path(output_dir).expanduser().resolve()
             if output_dir
             else self.vissim_network.parent
+        )
+        self.reference_network = (
+            Path(reference_network).expanduser().resolve()
+            if reference_network
+            else None
         )
 
     def vissim_to_sumo(self) -> str | None:
@@ -223,20 +323,19 @@ class VISSIM2SUMO:
 
         Returns:
             The absolute path to the .net.xml network. The .rou.xml, .add.xml,
-            and .sumocfg files are saved beside it. Returns None if netconvert
-            is unavailable.
+            and .sumocfg files are saved beside it. Returns None for an INPX
+            without links or when netconvert is unavailable.
         """
         source = self.vissim_network
         if not source.is_file():
             raise FileNotFoundError(f"Vissim network file not found: {source}")
         if source.suffix.lower() != ".inpx":
             raise ValueError(f"Expected a Vissim .inpx file: {source}")
-
-        inpx = ET.parse(source).getroot()
-        if inpx.find("./links/link") is None:
-            kind = "contains pedestrian areas but no Vissim links" if inpx.find("./areas/*") is not None else "contains no Vissim links"
-            logger.warning("Skipping %s because it %s.", source.name, kind)
-            return None
+        reference = self.reference_network
+        if reference is not None and not reference.is_file():
+            raise FileNotFoundError(
+                f"SUMO reference network file not found: {reference}"
+            )
 
         env = os.environ.copy()
         sumo_home = env.get("SUMO_HOME")
@@ -244,25 +343,63 @@ class VISSIM2SUMO:
         if sumo_home:
             netconvert = shutil.which("netconvert", path=str(Path(sumo_home) / "bin"))
         netconvert = netconvert or shutil.which("netconvert")
-        if not netconvert:
+        if not netconvert and reference is None:
             print(
                 "SUMO's netconvert was not found. Install Eclipse SUMO and set SUMO_HOME "
                 "or add its bin directory to PATH."
             )
             return None
 
-        if not sumo_home or not (Path(sumo_home) / "tools" / "sumolib").is_dir():
+        inpx = ET.parse(source).getroot()
+        if inpx.find("./links/link") is None:
+            if inpx.find("./areas/*") is not None:
+                logger.warning(
+                    "Skipping %s because it contains pedestrian areas but no Vissim links.",
+                    source.name,
+                )
+            else:
+                logger.warning(
+                    "Skipping %s because it contains no Vissim links.", source.name
+                )
+            return None
+
+        unsupported = [
+            description
+            for tag, description in (
+                ("pedestrianInputs", "Viswalk pedestrian inputs"),
+                ("ptLines", "public transport lines"),
+                ("vehicleRoutingDecisionsParking", "parking routing decisions"),
+                ("vehicleRoutingDecisionsPartial", "partial routing decisions"),
+                (
+                    "vehicleRoutingDecisionsManagedLanes",
+                    "managed-lane routing decisions",
+                ),
+            )
+            if inpx.find(f"./{tag}/*") is not None
+        ]
+        if unsupported:
+            logger.warning(
+                "Skipping unsupported INPX demand: %s.", ", ".join(unsupported)
+            )
+
+        if netconvert and (
+            not sumo_home or not (Path(sumo_home) / "tools" / "sumolib").is_dir()
+        ):
             install_dir = Path(netconvert).resolve().parent.parent
             for candidate in (install_dir, install_dir / "share" / "sumo"):
                 if (candidate / "tools" / "sumolib").is_dir():
                     env["SUMO_HOME"] = str(candidate)
                     break
 
-        self.output_dir.mkdir(parents=True, exist_ok=True)
-        tools_dir = Path(__file__).resolve().parent
         # SUMO treats commas in file arguments as list separators.
         stem = source.stem.replace(",", "_")
         network_name = f"{stem}.net.xml"
+        if reference == self.output_dir / network_name:
+            raise ValueError(
+                "Choose an output directory separate from the SUMO reference network."
+            )
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        tools_dir = Path(__file__).resolve().parent
 
         # Keep the existing outputs intact if a conversion stage fails.
         with TemporaryDirectory(
@@ -275,103 +412,60 @@ class VISSIM2SUMO:
             routes = staging / f"{stem}.rou.xml"
             detectors = staging / f"{stem}.add.xml"
 
-            import_warnings = ""
-            modern_endpoints = inpx.find("./links/link/fromLinkEndPt[@link]") is not None
-            if not modern_endpoints:
-                try:
-                    import_warnings = _import_vissim_network(
-                        netconvert, source, imported_network, env
-                    )
-                except RuntimeError as error:
-                    cause = error.__cause__
-                    if not isinstance(cause, subprocess.CalledProcessError) or (
-                        "No nodes loaded" not in (cause.stderr or "")
-                    ):
-                        raise
-                    imported_network.unlink(missing_ok=True)
-
-            connector_endpoints = has_connector_route_endpoints(inpx)
-            junction_inputs = None
-            if imported_network.is_file() and not connector_endpoints:
-                junction_inputs = write_single_junction_inputs(inpx, imported_network)
-
-            rebuild_links = junction_inputs is None and (
-                connector_endpoints
-                or not imported_network.is_file()
-                or any(
-                    diagnostic in import_warnings
-                    for diagnostic in (
-                        "Will not build edge",
-                        "Could not build connection",
-                        "Could not set connection",
-                    )
-                )
-                or not native_topology_is_complete(inpx, imported_network)
-            )
-            if junction_inputs or rebuild_links:
-                if rebuild_links:
-                    node_file, edge_file, connection_file = write_link_topology_inputs(
-                        inpx, imported_network
-                    )
-                    stage = "Vissim link topology conversion"
-                else:
-                    node_file, edge_file, connection_file = junction_inputs
-                    stage = "Intersection geometry conversion"
-                rebuilt_network = staging / "rebuilt.net.xml"
-                net_parameters = inpx.find("netPara")
-                left_hand = (
-                    ["--lefthand"]
-                    if net_parameters is not None
-                    and net_parameters.get("trafReg") == "LEFTHANDTRAFFIC"
-                    else []
-                )
+            if reference is not None:
+                shutil.copyfile(reference, network)
+                mapping = staging / "reference-mapping.json"
                 _run_conversion(
-                    stage,
+                    "SUMO reference matching",
                     [
-                        netconvert,
-                        "--node-files",
-                        str(node_file),
-                        "--edge-files",
-                        str(edge_file),
-                        "--connection-files",
-                        str(connection_file),
-                        "--junctions.endpoint-shape",
-                        "--no-turnarounds",
-                        "--precision",
-                        "6",
-                        *left_hand,
-                        "--output-file",
-                        str(rebuilt_network),
+                        sys.executable,
+                        "-X",
+                        "utf8",
+                        "-m",
+                        "vissim2gmns.vissim2sumo._reference_network",
+                        "-V",
+                        str(source),
+                        "-S",
+                        str(network),
+                        "-o",
+                        str(mapping),
                     ],
-                    rebuilt_network,
+                    mapping,
                     env,
                 )
-                if rebuild_links:
-                    validate_link_topology(rebuilt_network, edge_file, connection_file)
-                rebuilt_network.replace(imported_network)
-            elif import_warnings:
-                logger.warning("Network conversion reported: %s", import_warnings)
+                mapping_args = ("--reference-map", mapping)
+                route_network = network
+            else:
+                _build_vissim_network(source, inpx, imported_network, netconvert, env)
+                mapping_args = ()
+                route_network = imported_network
 
-            for stage, script, arguments, output in (
+            stages = [
                 (
                     "Route and flow conversion",
                     "convert_vissimXML_flows_statRoutes.py",
-                    ("-n", imported_network, "-o", routes),
+                    ("-n", route_network, "-o", routes, *mapping_args),
                     routes,
-                ),
-                (
-                    "Traffic-light conversion",
-                    "tls_vissimXML2SUMOnet_update.py",
-                    ("-S", imported_network, "-o", output_prefix),
-                    network,
-                ),
+                )
+            ]
+            if reference is None:
+                stages.append(
+                    (
+                        "Traffic-light conversion",
+                        "tls_vissimXML2SUMOnet_update.py",
+                        ("-S", imported_network, "-o", output_prefix),
+                        network,
+                    )
+                )
+            stages.append(
                 (
                     "Detector conversion",
                     "convert_detectors2SUMO.py",
-                    ("-S", network, "-o", output_prefix),
+                    ("-S", network, "-o", output_prefix, *mapping_args),
                     detectors,
-                ),
-            ):
+                )
+            )
+            for stage, script, arguments, output in stages:
                 _run_conversion(
                     stage,
                     [
@@ -387,7 +481,8 @@ class VISSIM2SUMO:
                     env,
                 )
 
-            _georeference_network(source, network)
+            if reference is None:
+                _georeference_network(source, network)
 
             sumo_config = staging / f"{stem}.sumocfg"
             configuration = ET.Element("configuration")

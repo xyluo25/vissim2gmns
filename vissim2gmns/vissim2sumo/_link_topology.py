@@ -148,12 +148,16 @@ def _attachment(
             for reference in lane.findall(f"./{reference_tag}/*"):
                 road, index = reference.attrib["key"].split()
                 if road != link_id:
-                    raise ValueError(f"Lane reference {reference.attrib['key']} is outside link {link_id}.")
+                    raise ValueError(
+                        f"Lane reference {reference.attrib['key']} is outside link {link_id}."
+                    )
                 indices.append(int(index) - 1)
             lane_indices.append(tuple(dict.fromkeys(indices)))
     else:
         link_id, lane = endpoint.attrib["lane"].split()
-        lane_indices = [(int(lane) - 1 + index,) for index, _ in enumerate(connector_lanes)]
+        lane_indices = [
+            (int(lane) - 1 + index,) for index, _ in enumerate(connector_lanes)
+        ]
     length = shapes[link_id].length
     station = float(endpoint.attrib["pos"])
     spacing = min(PORT_SPACING_M, length / 4)
@@ -287,7 +291,8 @@ def _read_connectors(
             road_id, _ = attachment.port
             if not any(attachment.lanes) or any(
                 not 0 <= index < len(lanes[road_id])
-                for indices in attachment.lanes for index in indices
+                for indices in attachment.lanes
+                for index in indices
             ):
                 raise ValueError(
                     f"Vissim connector {link_id} has invalid lanes on link {road_id}."
@@ -351,10 +356,10 @@ def _build_nodes(
     nodes_xml = ET.Element("nodes")
     node_ids = {}
 
-    def add_node(port: Port) -> None:
+    def add_node(port: Port, node_id: str | None = None) -> None:
         link_id, station = port
         x, y, z = shapes[link_id].interpolate(station).coords[0]
-        node_id = f"{link_id}.{station:.6f}"
+        node_id = node_id or f"{link_id}.{station:.6f}"
         node_ids[port] = node_id
         ET.SubElement(
             nodes_xml,
@@ -393,14 +398,18 @@ def _build_nodes(
             attachment = terminal_ports[attachment]
         node_ids[port] = node_ids[attachment]
 
-    # A looping connector can return to the same road node. SUMO needs a
-    # separate node along its curve to retain it as two directed edges.
-    for link_id in connectors:
-        cuts = sorted_stations[link_id]
-        if len(cuts) == 2 and node_ids[link_id, cuts[0]] == node_ids[link_id, cuts[1]]:
-            midpoint = round(cuts[1] / 2, 6)
-            cuts.insert(1, midpoint)
-            add_node((link_id, midpoint))
+    # A loop or a conflict at a terminal port can give both ends of a section
+    # the same node. Preserve that section by splitting its geometry.
+    for link_id, cuts in sorted_stations.items():
+        extra_cuts = []
+        for start, end in zip(cuts, cuts[1:]):
+            if node_ids[link_id, start] != node_ids[link_id, end]:
+                continue
+            midpoint = (start + end) / 2
+            extra_cuts.append(midpoint)
+            add_node((link_id, midpoint), f"{link_id}.{start:.6f}-{end:.6f}")
+        cuts.extend(extra_cuts)
+        cuts.sort()
 
     return nodes_xml, node_ids
 
@@ -511,7 +520,9 @@ def _build_connections(
         last = incoming[link_id, sorted_stations[link_id][-1]]
         predecessor = incoming[start.port]
         successor = outgoing[end.port]
-        for lane_index, (incoming_lanes, outgoing_lanes) in enumerate(zip(start.lanes, end.lanes)):
+        for lane_index, (incoming_lanes, outgoing_lanes) in enumerate(
+            zip(start.lanes, end.lanes)
+        ):
             for incoming_lane in incoming_lanes:
                 connect(predecessor, first, incoming_lane, lane_index)
             for outgoing_lane in outgoing_lanes:

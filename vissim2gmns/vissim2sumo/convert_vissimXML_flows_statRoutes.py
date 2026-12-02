@@ -32,6 +32,7 @@ see also:
 from __future__ import absolute_import
 from __future__ import print_function
 
+import json
 import os
 import sys
 from itertools import groupby
@@ -80,6 +81,12 @@ def parse_flows(xmldoc):
             continue
         v_input_d["flow"] = np.array(v_input_d["flow"])
         # here goes a VISSIM linkId as key (& value)
+        if v_input_d["link"] in flw_d:
+            print(
+                f"Warning: Multiple vehicle inputs share Vissim link {v_input_d['link']}. "
+                "The last input defines the exported flow on that link.",
+                file=sys.stderr,
+            )
         flw_d[v_input_d["link"]] = v_input_d
     return flw_d
 
@@ -236,7 +243,62 @@ def _map_route_links(
     return previous_paths.get(last_edge or segments[-1], [])
 
 
-def parse_routes(xmldoc, edge_id_list, connector_links, incoming_edges, edge_positions):
+def _edge_segments(edge_ids):
+    edges_by_link = {}
+    for edge in edge_ids:
+        edges_by_link.setdefault(edge.split("[", 1)[0], []).append(edge)
+    for segments in edges_by_link.values():
+        segments.sort(key=lambda edge: tuple(int(part[:-1]) for part in edge.split("[")[1:]))
+    return edges_by_link
+
+
+def _unambiguous_input_routes(xmldoc, inputs, edge_ids, incoming_edges, connector_links):
+    """Follow a unique default continuation when the INPX has no route decisions."""
+    if any(
+        element.tagName.startswith("vehicleRoutingDecision") and element.hasAttribute("no")
+        for element in xmldoc.getElementsByTagName("*")
+    ):
+        return {}
+
+    edges_by_link = _edge_segments(edge_ids)
+    choices = {}
+    for link in xmldoc.getElementsByTagName("link"):
+        connector = link.getAttribute("no")
+        if connector in connector_links and link.getAttribute("direction") in ("", "ALL"):
+            origin, destination = connector_links[connector]
+            choices.setdefault(origin, []).append((connector, destination))
+    routes = {}
+    for origin in inputs:
+        path = [origin]
+        seen = {origin}
+        current = origin
+        while len(choices.get(current, ())) == 1:
+            connector, following = choices[current][0]
+            if following in seen:
+                break
+            if connector in edges_by_link:
+                path.append(connector)
+            path.append(following)
+            seen.add(following)
+            current = following
+        if choices.get(current):
+            continue
+        sumo_path = _map_route_links(path, edges_by_link, incoming_edges)
+        if sumo_path:
+            routes[origin] = [{
+                "r_id": "default",
+                "definition_id": f"vissim_input_{origin}",
+                "decision_id": "",
+                "links": sumo_path,
+                "rel_flow": np.empty((0, 2)),
+                "starts_on_connector": False,
+            }]
+    return routes
+
+
+def parse_routes(
+    xmldoc, edge_id_list, connector_links, incoming_edges, edge_positions, reference_routes=None
+):
     """parses the VISSIM route information of statically defined routes ONLY
     :param xmldoc:  input VISSIM xml
     :type xmldoc:   xml.dom.minidom.Document
@@ -250,11 +312,7 @@ def parse_routes(xmldoc, edge_id_list, connector_links, incoming_edges, edge_pos
     .. note:: time frames are converted from [ms] -> [s]
     .. todo:: extend for non-static routes
     """
-    edges_by_link = {}
-    for edge in edge_id_list:
-        edges_by_link.setdefault(edge.split('[', 1)[0], []).append(edge)
-    for segments in edges_by_link.values():
-        segments.sort(key=lambda edge: tuple(int(part[:-1]) for part in edge.split('[')[1:]))
+    edges_by_link = _edge_segments(edge_id_list)
     rts_by_start_d = dict()     # dictionary[start_link] = list(<Route>)
     # loop over all routing decisions
     for decision in xmldoc.getElementsByTagName('vehicleRoutingDecisionStatic'):
@@ -328,13 +386,21 @@ def parse_routes(xmldoc, edge_id_list, connector_links, incoming_edges, edge_pos
                     dest_segments,
                     key=lambda edge: abs(edge_positions[edge][1] - station),
                 )
-            sumo_links = _map_route_links(
-                route_links, edges_by_link, incoming_edges, first_edge, last_edge
-            )
+            if reference_routes is not None:
+                sumo_links = reference_routes.get(route_d["definition_id"], [])
+            else:
+                sumo_links = _map_route_links(
+                    route_links, edges_by_link, incoming_edges, first_edge, last_edge
+                )
             if not sumo_links:
+                reason = (
+                    "Its source path could not be matched to the SUMO reference."
+                    if reference_routes is not None
+                    else "Its links are disconnected in the SUMO network."
+                )
                 print(
                     f"Warning: Skipping Vissim route {route_d['r_id']} from link {start_link} "
-                    f"to {route_d['dest_link']}. Its links are disconnected in the SUMO network.",
+                    f"to {route_d['dest_link']}. {reason}",
                     file=sys.stderr,
                 )
             # update with sumo ids info
@@ -555,6 +621,7 @@ if __name__ == '__main__':
                     help='VISSIM inpx file path')
     op.add_argument('--sumo-net-file', '-n', dest="sumo_net_file", category="input", required=True, type=op.net_file,
                     help='SUMO net file path')
+    op.add_argument('--reference-map', type=op.file, help='optional matched static routes for a SUMO reference')
     args = op.parse_args()
     # print("\n", args, "\n")
 
@@ -619,10 +686,17 @@ if __name__ == '__main__':
     # parse flows
     flow_d = parse_flows(inpx_doc)
     print('* parsing vehicle routes...')
-    # parse routes
+    reference_routes = None
+    if args.reference_map:
+        with open(args.reference_map, encoding="utf-8") as mapping:
+            reference_routes = json.load(mapping)["routes"]
     routes_by_start_d = parse_routes(
-        inpx_doc, sumo_edge_ids, connector_links, incoming_edges, edge_positions
+        inpx_doc, sumo_edge_ids, connector_links, incoming_edges, edge_positions, reference_routes
     )
+    if not routes_by_start_d and flow_d and reference_routes is None:
+        routes_by_start_d = _unambiguous_input_routes(
+            inpx_doc, flow_d, sumo_edge_ids, incoming_edges, connector_links
+        )
     # Keep all route definitions. Use the existing direct input assignment for
     # demand when several routing decisions share an input link.
     flow_routes = {
@@ -630,6 +704,17 @@ if __name__ == '__main__':
         for start, routes in routes_by_start_d.items()
         if start in flow_d and routes
     }
+    missing_inputs = [
+        start for start, entry in flow_d.items()
+        if np.any(entry["flow"][:, 1] > 0)
+        and not any(route["links"] for route in flow_routes.get(start, ()))
+    ]
+    if missing_inputs:
+        print(
+            "Warning: No connected static or unambiguous default route for Vissim input links "
+            + ", ".join(missing_inputs) + ". Their vehicle flows were omitted.",
+            file=sys.stderr,
+        )
     print('+ validating relative flows...')
     # validate relative flows
     validate_rel_flow(flow_routes, flow_d)
@@ -648,7 +733,7 @@ if __name__ == '__main__':
     result_doc.appendChild(routes_Elem)
 
     create_vTypeDistribution_elems(vehicle_comp_d, vehicle_type_d, speed_d, routes_Elem)
-    if edge_positions:
+    if edge_positions or reference_routes is not None:
         for routes in routes_by_start_d.values():
             for route in routes:
                 if route["links"]:

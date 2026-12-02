@@ -313,14 +313,19 @@ def parse_inpx_sig_data(xmldoc):
         sig_controller_tab.append(controller_d)
 
     # parse signalHeads
+    unassigned_heads = 0
     for s_head_item in xmldoc.getElementsByTagName('signalHead'):
         sig_head = dict_from_node_attributes(s_head_item)
-        sig_head['link'], sig_head['lane'] = sig_head['lane'].split(" ")
-        # temp = sHead.getAttribute('lane').split(" ") # "link lane"
-        if sig_head['sg'] in sig_head_d:
-            sig_head_d[sig_head['sg']].append(sig_head)
-        else:
-            sig_head_d[sig_head['sg']] = [sig_head]
+        if not sig_head.get('sg') or not sig_head.get('lane'):
+            unassigned_heads += 1
+            continue
+        sig_head['link'], sig_head['lane'] = sig_head['lane'].split()
+        sig_head_d.setdefault(sig_head['sg'], []).append(sig_head)
+    if unassigned_heads:
+        print(
+            f"Warning: Skipping {unassigned_heads} Vissim signal heads without a lane or signal group.",
+            file=sys.stderr,
+        )
     return sig_controller_tab, sig_head_d
 
 

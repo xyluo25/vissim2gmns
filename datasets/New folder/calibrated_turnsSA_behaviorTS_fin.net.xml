@@ -1,15 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?><!-- generated on 2026-12-02 16:23:37 by Eclipse SUMO netconvert Version 1.21.0
+<?xml version="1.0" encoding="UTF-8"?><!-- generated on 2026-12-02 16:51:20 by Eclipse SUMO netconvert Version 1.21.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-xgwjesj7\links.nod.xml"/>
-        <edge-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-xgwjesj7\links.edg.xml"/>
-        <connection-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-xgwjesj7\links.con.xml"/>
+        <node-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-rm91_e3i\links.nod.xml"/>
+        <edge-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-rm91_e3i\links.edg.xml"/>
+        <connection-files value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-rm91_e3i\links.con.xml"/>
     </input>
 
     <output>
         <precision value="6"/>
-        <output-file value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-xgwjesj7\rebuilt.net.xml"/>
+        <output-file value="C:\Users\xh8\ORNL_Work\github_workspace\vissim2gmns\datasets\New folder\.vissim2sumo-rm91_e3i\rebuilt.net.xml"/>
         <output.street-names value="true"/>
     </output>
 
@@ -10187,10 +10187,10 @@
         <request index="4" response="00111" foes="00111" cont="0"/>
     </junction>
     <junction id="11.0.450000" type="priority" x="369.300180" y="667.331861" incLanes="11[2]_0 11[2]_1 11[2]_2 10171_0" intLanes=":11.0.450000_0_0 :11.0.450000_0_1 :11.0.450000_0_2 :11.0.450000_3_0" shape="373.842144,670.805925 370.611278,661.765930 369.660308,664.825842 366.604482,663.876142 366.696835,663.818009 366.819593,663.587345 366.920889,663.336102 366.946336,663.149648 366.841546,663.113348 370.072362,672.153114" radius="0.000000">
-        <request index="0" response="0000" foes="1000" cont="0"/>
-        <request index="1" response="0000" foes="1000" cont="0"/>
-        <request index="2" response="0000" foes="1000" cont="0"/>
-        <request index="3" response="0111" foes="0111" cont="0"/>
+        <request index="0" response="0000" foes="0000" cont="0"/>
+        <request index="1" response="0000" foes="0000" cont="0"/>
+        <request index="2" response="1000" foes="1000" cont="0"/>
+        <request index="3" response="0000" foes="0100" cont="0"/>
     </junction>
     <junction id="11.22.050000" type="priority" x="349.185772" y="675.202255" incLanes="11[3]_0 11[3]_1 11[3]_2" intLanes=":11.22.050000_0_0 :11.22.050000_0_1 :11.22.050000_0_2 :11.22.050000_3_0" shape="351.423321,679.480000 347.907565,670.546945 348.370077,670.639991 347.738961,673.777139 342.419252,672.706945 345.934999,681.640003" radius="0.000000">
         <request index="0" response="0000" foes="0000" cont="0"/>
@@ -11130,17 +11130,17 @@
     <junction id="179.5.062572" type="dead_end" x="952.090274" y="412.877808" incLanes="179[2]_0" intLanes="" shape="953.218033,411.742837 950.962515,414.012779" radius="0.000000"/>
     <junction id="18.0.000000" type="dead_end" x="343.833670" y="667.425445" incLanes="" intLanes="" shape="345.005585,670.403131 342.661755,664.447759" radius="0.000000"/>
     <junction id="18.0.350000" type="priority" x="344.159354" y="667.297267" incLanes="10191_0 10195_0 10195_1 18[0]_0 18[0]_1 10190_0" intLanes=":18.0.350000_0_0 :18.0.350000_1_0 :18.0.350000_1_1 :18.0.350000_3_0 :18.0.350000_3_1 :18.0.350000_5_0" shape="345.773443,670.100929 343.429632,664.145549 343.086366,664.281697 344.153478,667.298529 342.987440,664.319583 345.331269,670.274953 343.544080,667.766250 346.039596,669.769348" radius="0.000000">
-        <request index="0" response="011110" foes="011110" cont="0"/>
-        <request index="1" response="000000" foes="111001" cont="0"/>
-        <request index="2" response="000000" foes="111001" cont="0"/>
-        <request index="3" response="000110" foes="100111" cont="0"/>
-        <request index="4" response="000110" foes="100111" cont="0"/>
-        <request index="5" response="011110" foes="011110" cont="0"/>
+        <request index="0" response="001010" foes="001010" cont="0"/>
+        <request index="1" response="000000" foes="011001" cont="0"/>
+        <request index="2" response="100000" foes="110000" cont="0"/>
+        <request index="3" response="000010" foes="000011" cont="0"/>
+        <request index="4" response="100110" foes="100110" cont="0"/>
+        <request index="5" response="000000" foes="010100" cont="0"/>
     </junction>
     <junction id="18.21.550000" type="priority" x="363.886514" y="659.533302" incLanes="18[1]_0 18[1]_1" intLanes=":18.21.550000_0_0 :18.21.550000_1_0 :18.21.550000_2_0 :18.21.550000_3_0" shape="365.181258,662.462646 362.363226,656.708123 362.748124,656.542421 365.091972,662.497787" radius="0.000000">
         <request index="0" response="0000" foes="0000" cont="0"/>
         <request index="1" response="0000" foes="0100" cont="0"/>
-        <request index="2" response="0000" foes="0010" cont="0"/>
+        <request index="2" response="0010" foes="0010" cont="0"/>
         <request index="3" response="0000" foes="0000" cont="0"/>
     </junction>
     <junction id="18.21.650000" type="priority" x="363.979567" y="659.496679" incLanes="18[2]_0 18[2]_1" intLanes=":18.21.650000_0_0 :18.21.650000_0_1 :18.21.650000_2_0" shape="365.152543,662.474336 362.808568,656.518632 365.152420,662.473996" radius="0.000000">
@@ -12606,8 +12606,8 @@
     </junction>
     <junction id="89.0.000000" type="dead_end" x="365.594082" y="660.547138" incLanes="" intLanes="" shape="365.953921,662.106149 365.234243,658.988127" radius="0.000000"/>
     <junction id="89.0.250000" type="priority" x="365.837678" y="660.490913" incLanes="89[0]_0 10037[1]_0" intLanes=":89.0.250000_0_0 :89.0.250000_1_0" shape="366.155930,662.059523 365.436256,658.941500 365.265521,658.980908 366.418211,661.989179" radius="0.000000">
-        <request index="0" response="00" foes="10" cont="0"/>
-        <request index="1" response="01" foes="01" cont="0"/>
+        <request index="0" response="10" foes="10" cont="0"/>
+        <request index="1" response="00" foes="01" cont="0"/>
     </junction>
     <junction id="89.3.099059" type="priority" x="368.401820" y="661.189840" incLanes="89[1]_0" intLanes=":89.3.099059_0_0" shape="367.305291,662.355011 369.498349,660.024669 367.305290,662.355011" radius="0.000000">
         <request index="0" response="0" foes="0" cont="0"/>
@@ -12893,7 +12893,7 @@
     <connection from="10036[2]" to="88[1]" fromLane="0" toLane="0" via=":88.0.650000_2_0" dir="s" state="m"/>
     <connection from="10036[2]" to="88[1]" fromLane="1" toLane="1" via=":88.0.650000_2_1" dir="s" state="m"/>
     <connection from="10037[0]" to="10037[1]" fromLane="0" toLane="0" via=":10037.0.829829_0_0" dir="s" state="M"/>
-    <connection from="10037[1]" to="89[1]" fromLane="0" toLane="0" via=":89.0.250000_1_0" dir="s" state="m"/>
+    <connection from="10037[1]" to="89[1]" fromLane="0" toLane="0" via=":89.0.250000_1_0" dir="s" state="M"/>
     <connection from="10038[0]" to="10038[1]" fromLane="0" toLane="0" via=":10038.0.969691_0_0" dir="s" state="M"/>
     <connection from="10038[1]" to="94[1]" fromLane="0" toLane="0" via=":94.0.750000_1_0" dir="s" state="m"/>
     <connection from="10039[0]" to="10039[1]" fromLane="0" toLane="0" via=":10039.0.875387_0_0" dir="s" state="M"/>
@@ -13151,7 +13151,7 @@
     <connection from="10169" to="10[1]" fromLane="0" toLane="0" via=":10.0.350000_0_0" dir="s" state="m"/>
     <connection from="10170" to="9[1]" fromLane="0" toLane="0" via=":9.0.350000_2_0" dir="s" state="M"/>
     <connection from="10170" to="9[1]" fromLane="1" toLane="1" via=":9.0.350000_2_1" dir="s" state="M"/>
-    <connection from="10171" to="11[3]" fromLane="0" toLane="2" via=":11.0.450000_3_0" dir="l" state="m"/>
+    <connection from="10171" to="11[3]" fromLane="0" toLane="2" via=":11.0.450000_3_0" dir="s" state="M"/>
     <connection from="10172" to="16[2]" fromLane="0" toLane="0" via=":16.0.650000_0_0" dir="s" state="m"/>
     <connection from="10173" to="15[1]" fromLane="0" toLane="0" via=":15.0.350000_1_0" dir="s" state="m"/>
     <connection from="10174" to="14[1]" fromLane="0" toLane="1" via=":14.0.350000_6_0" dir="s" state="m"/>
@@ -13174,13 +13174,13 @@
     <connection from="10188" to="19[2]" fromLane="1" toLane="1" via=":19.1.650000_0_1" dir="s" state="M"/>
     <connection from="10188" to="19[2]" fromLane="2" toLane="2" via=":19.1.650000_0_2" dir="s" state="M"/>
     <connection from="10189" to="20[1]" fromLane="0" toLane="0" via=":20.0.350000_1_0" dir="s" state="m"/>
-    <connection from="10190" to="18[1]" fromLane="0" toLane="1" via=":18.0.350000_5_0" dir="s" state="m"/>
-    <connection from="10191" to="18[1]" fromLane="0" toLane="0" via=":18.0.350000_0_0" dir="s" state="m"/>
+    <connection from="10190" to="18[1]" fromLane="0" toLane="1" via=":18.0.350000_5_0" dir="s" state="M"/>
+    <connection from="10191" to="18[1]" fromLane="0" toLane="0" via=":18.0.350000_0_0" dir="s" state="m" visibility="9.000000"/>
     <connection from="10192" to="19[1]" fromLane="0" toLane="2" via=":19.0.350000_3_0" dir="s" state="m"/>
     <connection from="10193" to="20[1]" fromLane="0" toLane="0" via=":20.0.350000_3_0" dir="s" state="m"/>
     <connection from="10194" to="20[1]" fromLane="0" toLane="0" via=":20.0.350000_0_0" dir="s" state="M"/>
     <connection from="10195" to="18[1]" fromLane="0" toLane="0" via=":18.0.350000_1_0" dir="s" state="M"/>
-    <connection from="10195" to="18[1]" fromLane="1" toLane="1" via=":18.0.350000_1_1" dir="s" state="M"/>
+    <connection from="10195" to="18[1]" fromLane="1" toLane="1" via=":18.0.350000_1_1" dir="s" state="m" visibility="9.000000"/>
     <connection from="10196" to="19[1]" fromLane="0" toLane="2" via=":19.0.350000_4_0" dir="l" state="m"/>
     <connection from="10197" to="21[2]" fromLane="0" toLane="0" via=":21.1.450000_4_0" dir="s" state="m"/>
     <connection from="10198" to="22[2]" fromLane="0" toLane="1" via=":22.1.650000_2_0" dir="s" state="m"/>
@@ -13298,8 +13298,8 @@
     <connection from="107[2]" to="107[3]" fromLane="0" toLane="0" via=":107.9.950759_0_0" dir="s" state="m"/>
     <connection from="107[3]" to="10189" fromLane="0" toLane="0" via=":107.16.050000_0_0" dir="s" state="M"/>
     <connection from="107[3]" to="107[4]" fromLane="0" toLane="0" via=":107.16.050000_1_0" dir="s" state="M"/>
-    <connection from="108[0]" to="108[1]" fromLane="0" toLane="0" via=":108.0.650000_1_0" dir="s" state="m"/>
-    <connection from="108[1]" to="108[2]" fromLane="0" toLane="0" via=":108.4.750000_0_0" dir="s" state="M"/>
+    <connection from="108[0]" to="108[1]" fromLane="0" toLane="0" via=":108.0.650000_1_0" dir="s" state="m" visibility="9.000000"/>
+    <connection from="108[1]" to="108[2]" fromLane="0" toLane="0" via=":108.4.750000_0_0" dir="R" state="M"/>
     <connection from="108[1]" to="10190" fromLane="0" toLane="0" via=":108.4.750000_1_0" dir="s" state="M"/>
     <connection from="109[0]" to="109[1]" fromLane="0" toLane="0" via=":109.0.350000_1_0" dir="s" state="M"/>
     <connection from="109[1]" to="109[2]" fromLane="0" toLane="0" via=":109.1.219200_0_0" dir="s" state="M"/>
@@ -13358,11 +13358,11 @@
     <connection from="11[1]" to="11[2]" fromLane="2" toLane="2" via=":11.0.350000_0_2" dir="s" state="M"/>
     <connection from="11[2]" to="11[3]" fromLane="0" toLane="0" via=":11.0.450000_0_0" dir="s" state="M"/>
     <connection from="11[2]" to="11[3]" fromLane="1" toLane="1" via=":11.0.450000_0_1" dir="s" state="M"/>
-    <connection from="11[2]" to="11[3]" fromLane="2" toLane="2" via=":11.0.450000_0_2" dir="s" state="M"/>
+    <connection from="11[2]" to="11[3]" fromLane="2" toLane="2" via=":11.0.450000_0_2" dir="s" state="m" visibility="9.000000"/>
     <connection from="11[3]" to="11[4]" fromLane="0" toLane="0" via=":11.22.050000_0_0" dir="s" state="M"/>
     <connection from="11[3]" to="11[4]" fromLane="1" toLane="1" via=":11.22.050000_0_1" dir="s" state="M"/>
     <connection from="11[3]" to="11[4]" fromLane="2" toLane="2" via=":11.22.050000_0_2" dir="s" state="M"/>
-    <connection from="11[3]" to="10024" fromLane="2" toLane="0" via=":11.22.050000_3_0" dir="L" state="M"/>
+    <connection from="11[3]" to="10024" fromLane="2" toLane="0" via=":11.22.050000_3_0" dir="s" state="M"/>
     <connection from="11[4]" to="11[5]" fromLane="0" toLane="0" via=":11.22.950000_0_0" dir="s" state="M"/>
     <connection from="11[4]" to="10022[0]" fromLane="0" toLane="0" via=":11.22.950000_1_0" dir="s" state="M"/>
     <connection from="11[4]" to="11[5]" fromLane="1" toLane="1" via=":11.22.950000_2_0" dir="s" state="M"/>
@@ -13694,11 +13694,11 @@
     <connection from="185[0]" to="185[1]" fromLane="0" toLane="0" via=":185.0.350000_0_0" dir="s" state="m"/>
     <connection from="185[1]" to="185[2]" fromLane="0" toLane="0" via=":185.4.750000_0_0" dir="s" state="M"/>
     <connection from="185[1]" to="10267" fromLane="0" toLane="0" via=":185.4.750000_1_0" dir="s" state="M"/>
-    <connection from="18[0]" to="18[1]" fromLane="0" toLane="0" via=":18.0.350000_3_0" dir="s" state="m"/>
-    <connection from="18[0]" to="18[1]" fromLane="1" toLane="1" via=":18.0.350000_3_1" dir="s" state="m"/>
-    <connection from="18[1]" to="10036[0]" fromLane="0" toLane="0" via=":18.21.550000_0_0" dir="s" state="M"/>
+    <connection from="18[0]" to="18[1]" fromLane="0" toLane="0" via=":18.0.350000_3_0" dir="s" state="m" visibility="9.000000"/>
+    <connection from="18[0]" to="18[1]" fromLane="1" toLane="1" via=":18.0.350000_3_1" dir="s" state="m" visibility="9.000000"/>
+    <connection from="18[1]" to="10036[0]" fromLane="0" toLane="0" via=":18.21.550000_0_0" dir="R" state="M"/>
     <connection from="18[1]" to="18[2]" fromLane="0" toLane="0" via=":18.21.550000_1_0" dir="s" state="M"/>
-    <connection from="18[1]" to="10036[0]" fromLane="1" toLane="1" via=":18.21.550000_2_0" dir="s" state="M"/>
+    <connection from="18[1]" to="10036[0]" fromLane="1" toLane="1" via=":18.21.550000_2_0" dir="R" state="m"/>
     <connection from="18[1]" to="18[2]" fromLane="1" toLane="1" via=":18.21.550000_3_0" dir="s" state="M"/>
     <connection from="18[2]" to="18[3]" fromLane="0" toLane="0" via=":18.21.650000_0_0" dir="s" state="M"/>
     <connection from="18[2]" to="18[3]" fromLane="1" toLane="1" via=":18.21.650000_0_1" dir="s" state="M"/>
@@ -14340,7 +14340,7 @@
     <connection from="88[2]" to="88[3]" fromLane="1" toLane="1" via=":85.15.577276_2_1" dir="s" state="M"/>
     <connection from="88[3]" to="10164" fromLane="0" toLane="0" via=":88.21.536132_0_0" dir="s" state="M"/>
     <connection from="88[3]" to="10164" fromLane="1" toLane="1" via=":88.21.536132_0_1" dir="s" state="M"/>
-    <connection from="89[0]" to="89[1]" fromLane="0" toLane="0" via=":89.0.250000_0_0" dir="s" state="M"/>
+    <connection from="89[0]" to="89[1]" fromLane="0" toLane="0" via=":89.0.250000_0_0" dir="s" state="m" visibility="9.000000"/>
     <connection from="89[1]" to="89[2]" fromLane="0" toLane="0" via=":89.3.099059_0_0" dir="s" state="M"/>
     <connection from="89[2]" to="10171" fromLane="0" toLane="0" via=":89.4.304394_0_0" dir="s" state="M"/>
     <connection from="8[0]" to="8[1]" fromLane="0" toLane="0" via=":8.0.250000_1_0" dir="s" state="M"/>
@@ -14638,7 +14638,7 @@
     <connection from=":107.9.950759_1" to="113[3]" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":108.0.650000_0" to="108[1]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":108.0.650000_1" to="108[1]" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":108.4.750000_0" to="108[2]" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":108.4.750000_0" to="108[2]" fromLane="0" toLane="0" dir="R" state="M"/>
     <connection from=":108.4.750000_1" to="10190" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":109.0.350000_0" to="109[1]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":109.0.350000_1" to="109[1]" fromLane="0" toLane="0" dir="s" state="M"/>
@@ -14657,11 +14657,11 @@
     <connection from=":11.0.450000_0" to="11[3]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":11.0.450000_0" to="11[3]" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":11.0.450000_0" to="11[3]" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from=":11.0.450000_3" to="11[3]" fromLane="0" toLane="2" dir="l" state="M"/>
+    <connection from=":11.0.450000_3" to="11[3]" fromLane="0" toLane="2" dir="s" state="M"/>
     <connection from=":11.22.050000_0" to="11[4]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":11.22.050000_0" to="11[4]" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":11.22.050000_0" to="11[4]" fromLane="2" toLane="2" dir="s" state="M"/>
-    <connection from=":11.22.050000_3" to="10024" fromLane="0" toLane="0" dir="L" state="M"/>
+    <connection from=":11.22.050000_3" to="10024" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":11.22.950000_0" to="11[5]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":11.22.950000_1" to="10022[0]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":11.22.950000_2" to="11[5]" fromLane="0" toLane="1" dir="s" state="M"/>
@@ -15108,9 +15108,9 @@
     <connection from=":18.0.350000_3" to="18[1]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":18.0.350000_3" to="18[1]" fromLane="1" toLane="1" dir="s" state="M"/>
     <connection from=":18.0.350000_5" to="18[1]" fromLane="0" toLane="1" dir="s" state="M"/>
-    <connection from=":18.21.550000_0" to="10036[0]" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":18.21.550000_0" to="10036[0]" fromLane="0" toLane="0" dir="R" state="M"/>
     <connection from=":18.21.550000_1" to="18[2]" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":18.21.550000_2" to="10036[0]" fromLane="0" toLane="1" dir="s" state="M"/>
+    <connection from=":18.21.550000_2" to="10036[0]" fromLane="0" toLane="1" dir="R" state="M"/>
     <connection from=":18.21.550000_3" to="18[2]" fromLane="0" toLane="1" dir="s" state="M"/>
     <connection from=":18.21.650000_0" to="18[3]" fromLane="0" toLane="0" dir="s" state="M"/>
     <connection from=":18.21.650000_0" to="18[3]" fromLane="1" toLane="1" dir="s" state="M"/>
@@ -16058,4 +16058,6 @@
     <prohibition prohibitor="82[2]-&gt;82[3]" prohibited="85[2]-&gt;85[3]"/>
     <prohibition prohibitor="88[2]-&gt;88[3]" prohibited="85[3]-&gt;85[4]"/>
     <prohibition prohibitor="99[2]-&gt;99[3]" prohibited="92[3]-&gt;92[4]"/>
+    <roundabout nodes="10037.0.829829 108.0.650000 108.0.650000 108.4.750000 11.0.450000 11.22.050000 18.0.350000 18.21.550000 18.21.650000 89.0.250000 89.3.099059 89.4.304394" edges="10024 10037[0] 10037[1] 10171 10190 108[0] 108[1] 11[3] 18[1] 18[2] 89[1] 89[2]"/>
+
 </net>
