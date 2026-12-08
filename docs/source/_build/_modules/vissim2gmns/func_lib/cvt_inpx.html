@@ -11,7 +11,7 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=5f04eb30" />
-      <link rel="stylesheet" type="text/css" href="../../../_static/docs-content.css?v=2cdd4b0d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs-content.css?v=72c4b31f" />
 
   
     <link rel="shortcut icon" href="../../../_static/vissim2gmns-icon.png"/>
@@ -103,18 +103,20 @@
 <span class="sd">##############################################################</span>
 <span class="sd">&#39;&#39;&#39;</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">linemerge</span><span class="p">,</span> <span class="n">transform</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoDataFrame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">xml.parsers.expat</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExpatError</span><span class="p">,</span> <span class="n">errors</span> <span class="k">as</span> <span class="n">expat_errors</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyproj</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRS</span><span class="p">,</span> <span class="n">Transformer</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">xmltodict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">loguru</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyproj</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRS</span><span class="p">,</span> <span class="n">Transformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">linemerge</span><span class="p">,</span> <span class="n">transform</span>
 
 <span class="c1"># ignore RuntimeWarning, UserWarning</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">)</span>
 
@@ -307,10 +309,29 @@
     <span class="k">return</span> <span class="n">lane_geometries</span>
 
 
-<span class="nd">@logger</span><span class="o">.</span><span class="n">catch</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_inpx_network</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">inpx_file</span><span class="p">:</span>
-        <span class="n">root</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">inpx_file</span><span class="p">,</span> <span class="n">process_namespaces</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read a Vissim network, allowing comments before the XML declaration.&quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">inpx_file</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">root</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">inpx_file</span><span class="p">,</span> <span class="n">process_namespaces</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">ExpatError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="n">misplaced</span> <span class="o">=</span> <span class="n">expat_errors</span><span class="o">.</span><span class="n">codes</span><span class="p">[</span><span class="n">expat_errors</span><span class="o">.</span><span class="n">XML_ERROR_MISPLACED_XML_PI</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">error</span><span class="o">.</span><span class="n">code</span> <span class="o">!=</span> <span class="n">misplaced</span><span class="p">:</span>
+                    <span class="k">raise</span>
+                <span class="n">inpx_file</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">xml</span> <span class="o">=</span> <span class="n">inpx_file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+                <span class="c1"># Only skip XML whitespace and complete comments before the declaration.</span>
+                <span class="n">preamble</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span>
+                    <span class="sa">rb</span><span class="s2">&quot;(?:\xef\xbb\xbf)?(?:[ \t\r\n]|&lt;!--(?:[^-]|-(?!-))*--&gt;)+&quot;</span>
+                    <span class="sa">rb</span><span class="s2">&quot;(?=&lt;\?xml[ \t\r\n])&quot;</span><span class="p">,</span>
+                    <span class="n">xml</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">preamble</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span>
+                <span class="n">root</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">xml</span><span class="p">[</span><span class="n">preamble</span><span class="o">.</span><span class="n">end</span><span class="p">():],</span> <span class="n">process_namespaces</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ExpatError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid XML in Vissim INPX file </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">).&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
     <span class="k">return</span> <span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;network&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
 
 
@@ -322,6 +343,26 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">record</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)]</span>
     <span class="k">return</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inpx_link_points</span><span class="p">(</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">link</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the ordered points from current or legacy INPX link geometry.&quot;&quot;&quot;</span>
+    <span class="n">geometry</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;geometry&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="s2">&quot;linkPolyPts&quot;</span> <span class="ow">in</span> <span class="n">geometry</span><span class="p">:</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="p">(</span><span class="n">geometry</span><span class="p">[</span><span class="s2">&quot;linkPolyPts&quot;</span><span class="p">]</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;linkPolyPoint&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;points3D&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;point3D&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> needs at least two geometry points.&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">points</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inpx_link_lanes</span><span class="p">(</span><span class="n">link</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a lane record for each lane element, including empty elements.&quot;&quot;&quot;</span>
+    <span class="n">lanes</span> <span class="o">=</span> <span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lanes&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lane&quot;</span><span class="p">,</span> <span class="p">[])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lanes</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="n">lanes</span> <span class="o">=</span> <span class="p">[</span><span class="n">lanes</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">lane</span> <span class="ow">or</span> <span class="p">{}</span> <span class="k">for</span> <span class="n">lane</span> <span class="ow">in</span> <span class="n">lanes</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="extract_inpx_data">
@@ -341,6 +382,10 @@
 <span class="sd">        and ``netPara``. XML attributes keep their ``@`` prefix. Within each</span>
 <span class="sd">        section, multiple records are keyed by ``@no``, and a single record</span>
 <span class="sd">        is returned directly.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        FileNotFoundError: The source INPX file is missing.</span>
+<span class="sd">        ValueError: The source INPX file contains invalid XML.</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; from vissim2gmns import extract_inpx_data</span>
@@ -417,6 +462,9 @@
                 <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Export Vissim link and lane layers in WGS 84.</span>
 
+<span class="sd">    The exporter accepts current and legacy link geometry and includes empty</span>
+<span class="sd">    connector lane elements in the lane layer.</span>
+
 <span class="sd">    Args:</span>
 <span class="sd">        filename_inpx: Path to the Vissim INPX file.</span>
 <span class="sd">        output_dir: Destination for exported files. Defaults to the ``output``</span>
@@ -458,9 +506,8 @@
 
     <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link_data</span> <span class="ow">in</span> <span class="n">inpx_links</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="c1"># extract link geometry and convert to lonlat coordinates</span>
-        <span class="n">link_geometry</span> <span class="o">=</span> <span class="n">link_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;geometry&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;linkPolyPts&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;linkPolyPoint&quot;</span><span class="p">,</span> <span class="p">[])</span>
         <span class="n">points_lst</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">link_geometry</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">_inpx_link_points</span><span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">link_data</span><span class="p">):</span>
             <span class="n">vissim_x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@x&quot;</span><span class="p">))</span>
             <span class="n">vissim_y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@y&quot;</span><span class="p">))</span>
             <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="n">cvt_vissim_to_wgs1984</span><span class="p">(</span><span class="n">vissim_x</span><span class="p">,</span> <span class="n">vissim_y</span><span class="p">,</span>
@@ -468,48 +515,32 @@
                                              <span class="n">x_refnet</span><span class="p">,</span> <span class="n">y_refnet</span><span class="p">)</span>
             <span class="n">points_lst</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">))</span>
 
-        <span class="c1"># convert LineString to WKT format</span>
-        <span class="c1"># link_data[&quot;geom&quot;] = LineString(points_lst)</span>
         <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span><span class="n">points_lst</span><span class="p">)</span>
-        <span class="c1"># link_data[&quot;geom_points&quot;] = points_lst</span>
 
-        <span class="c1"># extract lane data and add link_id to each lane</span>
-        <span class="c1"># lane index in leftmost to rightmost order with index starting from 1.</span>
-        <span class="n">link_lanes</span> <span class="o">=</span> <span class="n">link_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lanes&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lane&quot;</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">link_lanes</span><span class="p">:</span>
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-                <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;num_lanes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-                <span class="n">link_lanes</span><span class="p">[</span><span class="s2">&quot;link_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">link_id</span>
-                <span class="n">link_lanes</span><span class="p">[</span><span class="s2">&quot;lane_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-                <span class="n">link_lanes</span><span class="p">[</span><span class="s2">&quot;lane_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">_1&quot;</span>
-                <span class="n">link_lanes</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span>
-                <span class="c1"># link_lanes[&quot;geom_points&quot;] = link_data[&quot;geom_points&quot;]</span>
-
-                <span class="n">lanes_dict</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">_1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">link_lanes</span>
-            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
-
-                <span class="c1"># update num_lanes in link_data, which will be used to create lane geometries later</span>
-                <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;num_lanes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">)</span>
-
-                <span class="c1"># get lane width from link_lanes, if lane width is not specified, use the default lane width of 3.0 meters</span>
-                <span class="n">lane_width</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">lane</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@width&quot;</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">lane</span> <span class="ow">in</span> <span class="n">link_lanes</span><span class="p">]</span>
-                <span class="n">lane_geometries</span> <span class="o">=</span> <span class="n">create_lane_geometries</span><span class="p">(</span>
-                    <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">],</span>
-                    <span class="nb">len</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">),</span>
-                    <span class="n">lane_width</span><span class="p">,</span>
-                <span class="p">)</span>
-                <span class="c1"># update link_data geom with MultiplineString geometry created from lane geometries, which will be used for mapping the vehicles on the link geometry later</span>
-                <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">linemerge</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">lane_geometries</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
-
-                <span class="k">for</span> <span class="n">lane_idx</span><span class="p">,</span> <span class="n">lane_data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">):</span>
-                    <span class="n">add_on</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;link_id&quot;</span><span class="p">:</span> <span class="n">link_id</span><span class="p">,</span> <span class="s2">&quot;lane_index&quot;</span><span class="p">:</span> <span class="n">lane_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;lane_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">lane_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">}</span>
-                    <span class="n">lane_data</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">add_on</span><span class="p">)</span>
-                    <span class="n">lane_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lane_geometries</span><span class="p">[</span><span class="n">lane_idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-                    <span class="c1"># lane_data[&quot;geom_points&quot;] = list(lane_geometries[lane_idx].coords)</span>
-
-                    <span class="n">lanes_dict</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">lane_idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lane_data</span>
-        <span class="k">else</span><span class="p">:</span>
+        <span class="n">link_lanes</span> <span class="o">=</span> <span class="n">_inpx_link_lanes</span><span class="p">(</span><span class="n">link_data</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">link_lanes</span><span class="p">:</span>
             <span class="k">continue</span>
+
+        <span class="n">num_lanes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">)</span>
+        <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;num_lanes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">num_lanes</span>
+        <span class="k">if</span> <span class="n">num_lanes</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">lane_geometries</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lane_widths</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">lane</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@width&quot;</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">lane</span> <span class="ow">in</span> <span class="n">link_lanes</span><span class="p">]</span>
+            <span class="n">lane_geometries</span> <span class="o">=</span> <span class="n">create_lane_geometries</span><span class="p">(</span>
+                <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">],</span> <span class="n">num_lanes</span><span class="p">,</span> <span class="n">lane_widths</span>
+            <span class="p">)</span>
+            <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">linemerge</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">lane_geometries</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+
+        <span class="k">for</span> <span class="n">lane_index</span><span class="p">,</span> <span class="n">lane_data</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">link_lanes</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">lane_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">lane_index</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">lane_data</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="n">link_id</span><span class="o">=</span><span class="n">link_id</span><span class="p">,</span>
+                <span class="n">lane_index</span><span class="o">=</span><span class="n">lane_index</span><span class="p">,</span>
+                <span class="n">lane_id</span><span class="o">=</span><span class="n">lane_id</span><span class="p">,</span>
+                <span class="n">geom</span><span class="o">=</span><span class="n">lane_geometries</span><span class="p">[</span><span class="n">lane_index</span><span class="p">],</span>
+            <span class="p">)</span>
+            <span class="n">lanes_dict</span><span class="p">[</span><span class="n">lane_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">lane_data</span>
 
     <span class="c1"># remove geometry and lanes attribute from inpx_links, since they are not needed in the final output</span>
     <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link_data</span> <span class="ow">in</span> <span class="n">inpx_links</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -537,7 +568,9 @@
     <span class="c1"># order columns in gdf_lanes to have first columns as lane_id, link_id, lane_num, and then the rest of the columns</span>
     <span class="n">lane_cols</span> <span class="o">=</span> <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
     <span class="n">lane_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">lane_cols</span> <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;lane_id&quot;</span><span class="p">,</span> <span class="s2">&quot;link_id&quot;</span><span class="p">,</span> <span class="s2">&quot;lane_num&quot;</span><span class="p">,</span> <span class="s2">&quot;width&quot;</span><span class="p">]]</span>
-    <span class="n">gdf_lanes</span> <span class="o">=</span> <span class="n">gdf_lanes</span><span class="p">[[</span><span class="s2">&quot;lane_id&quot;</span><span class="p">,</span> <span class="s2">&quot;link_id&quot;</span><span class="p">,</span> <span class="s2">&quot;lane_num&quot;</span><span class="p">,</span> <span class="s2">&quot;width&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">lane_cols</span><span class="p">]</span>
+    <span class="n">gdf_lanes</span> <span class="o">=</span> <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;lane_id&quot;</span><span class="p">,</span> <span class="s2">&quot;link_id&quot;</span><span class="p">,</span> <span class="s2">&quot;lane_num&quot;</span><span class="p">,</span> <span class="s2">&quot;width&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">lane_cols</span><span class="p">]</span>
+    <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">output_dir</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;output&quot;</span>

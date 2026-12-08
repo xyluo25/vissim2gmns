@@ -6,18 +6,20 @@
 ##############################################################
 '''
 
+import re
+import warnings
 from pathlib import Path
-from shapely.geometry import LineString
-from shapely.ops import linemerge, transform
-from geopandas import GeoDataFrame
+from xml.parsers.expat import ExpatError, errors as expat_errors
+
 import geopandas as gpd
 import pandas as pd
-from pyproj import CRS, Transformer
 import xmltodict
 from loguru import logger
+from pyproj import CRS, Transformer
+from shapely.geometry import LineString
+from shapely.ops import linemerge, transform
 
 # ignore RuntimeWarning, UserWarning
-import warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -207,10 +209,29 @@ def _offset_lane_geometries(
     return lane_geometries
 
 
-@logger.catch
 def _read_inpx_network(path: str | Path) -> dict:
-    with open(path, "rb") as inpx_file:
-        root = xmltodict.parse(inpx_file, process_namespaces=True)
+    """Read a Vissim network, allowing comments before the XML declaration."""
+    try:
+        with Path(path).open("rb") as inpx_file:
+            try:
+                root = xmltodict.parse(inpx_file, process_namespaces=True)
+            except ExpatError as error:
+                misplaced = expat_errors.codes[expat_errors.XML_ERROR_MISPLACED_XML_PI]
+                if error.code != misplaced:
+                    raise
+                inpx_file.seek(0)
+                xml = inpx_file.read()
+                # Only skip XML whitespace and complete comments before the declaration.
+                preamble = re.match(
+                    rb"(?:\xef\xbb\xbf)?(?:[ \t\r\n]|<!--(?:[^-]|-(?!-))*-->)+"
+                    rb"(?=<\?xml[ \t\r\n])",
+                    xml,
+                )
+                if preamble is None:
+                    raise
+                root = xmltodict.parse(xml[preamble.end():], process_namespaces=True)
+    except ExpatError as error:
+        raise ValueError(f"Invalid XML in Vissim INPX file {path} ({error}).") from error
     return root.get("network") or {}
 
 
@@ -222,6 +243,26 @@ def _inpx_records(container: dict | None, tag: str) -> list[dict]:
     if isinstance(records, list):
         return [record for record in records if isinstance(record, dict)]
     return []
+
+
+def _inpx_link_points(link_id: str, link: dict) -> list[dict]:
+    """Read the ordered points from current or legacy INPX link geometry."""
+    geometry = link.get("geometry") or {}
+    if "linkPolyPts" in geometry:
+        points = (geometry["linkPolyPts"] or {}).get("linkPolyPoint")
+    else:
+        points = (geometry.get("points3D") or {}).get("point3D")
+    if not isinstance(points, list) or len(points) < 2:
+        raise ValueError(f"Vissim link {link_id} needs at least two geometry points.")
+    return points
+
+
+def _inpx_link_lanes(link: dict) -> list[dict]:
+    """Return a lane record for each lane element, including empty elements."""
+    lanes = (link.get("lanes") or {}).get("lane", [])
+    if not isinstance(lanes, list):
+        lanes = [lanes]
+    return [lane or {} for lane in lanes]
 
 
 def extract_inpx_data(path_vissim_inpx: str, inc_fields: list = None) -> dict:
@@ -239,6 +280,10 @@ def extract_inpx_data(path_vissim_inpx: str, inc_fields: list = None) -> dict:
         and ``netPara``. XML attributes keep their ``@`` prefix. Within each
         section, multiple records are keyed by ``@no``, and a single record
         is returned directly.
+
+    Raises:
+        FileNotFoundError: The source INPX file is missing.
+        ValueError: The source INPX file contains invalid XML.
 
     Example:
         >>> from vissim2gmns import extract_inpx_data
@@ -312,6 +357,9 @@ def vissim_inpx(filename_inpx: str | Path,
                 **kwargs) -> dict:
     """Export Vissim link and lane layers in WGS 84.
 
+    The exporter accepts current and legacy link geometry and includes empty
+    connector lane elements in the lane layer.
+
     Args:
         filename_inpx: Path to the Vissim INPX file.
         output_dir: Destination for exported files. Defaults to the ``output``
@@ -353,9 +401,8 @@ def vissim_inpx(filename_inpx: str | Path,
 
     for link_id, link_data in inpx_links.items():
         # extract link geometry and convert to lonlat coordinates
-        link_geometry = link_data.get("geometry").get("linkPolyPts").get("linkPolyPoint", [])
         points_lst = []
-        for point in link_geometry:
+        for point in _inpx_link_points(link_id, link_data):
             vissim_x = float(point.get("@x"))
             vissim_y = float(point.get("@y"))
             lon, lat = cvt_vissim_to_wgs1984(vissim_x, vissim_y,
@@ -363,48 +410,32 @@ def vissim_inpx(filename_inpx: str | Path,
                                              x_refnet, y_refnet)
             points_lst.append((lon, lat))
 
-        # convert LineString to WKT format
-        # link_data["geom"] = LineString(points_lst)
         link_data["geom"] = LineString(points_lst)
-        # link_data["geom_points"] = points_lst
 
-        # extract lane data and add link_id to each lane
-        # lane index in leftmost to rightmost order with index starting from 1.
-        link_lanes = link_data.get("lanes").get("lane")
-        if link_lanes:
-            if isinstance(link_lanes, dict):
-                link_data["num_lanes"] = 1
-                link_lanes["link_id"] = link_id
-                link_lanes["lane_index"] = 1
-                link_lanes["lane_id"] = f"{link_id}_1"
-                link_lanes["geom"] = link_data["geom"]
-                # link_lanes["geom_points"] = link_data["geom_points"]
-
-                lanes_dict[f"{link_id}_1"] = link_lanes
-            elif isinstance(link_lanes, list):
-
-                # update num_lanes in link_data, which will be used to create lane geometries later
-                link_data["num_lanes"] = len(link_lanes)
-
-                # get lane width from link_lanes, if lane width is not specified, use the default lane width of 3.0 meters
-                lane_width = [float(lane.get("@width", 3.0)) for lane in link_lanes]
-                lane_geometries = create_lane_geometries(
-                    link_data["geom"],
-                    len(link_lanes),
-                    lane_width,
-                )
-                # update link_data geom with MultiplineString geometry created from lane geometries, which will be used for mapping the vehicles on the link geometry later
-                link_data["geom"] = linemerge(list(lane_geometries.values()))
-
-                for lane_idx, lane_data in enumerate(link_lanes):
-                    add_on = {"link_id": link_id, "lane_index": lane_idx + 1, "lane_id": f"{link_id}_{lane_idx + 1}"}
-                    lane_data.update(add_on)
-                    lane_data["geom"] = lane_geometries[lane_idx + 1]
-                    # lane_data["geom_points"] = list(lane_geometries[lane_idx].coords)
-
-                    lanes_dict[f"{link_id}_{lane_idx + 1}"] = lane_data
-        else:
+        link_lanes = _inpx_link_lanes(link_data)
+        if not link_lanes:
             continue
+
+        num_lanes = len(link_lanes)
+        link_data["num_lanes"] = num_lanes
+        if num_lanes == 1:
+            lane_geometries = {1: link_data["geom"]}
+        else:
+            lane_widths = [float(lane.get("@width", 3.0)) for lane in link_lanes]
+            lane_geometries = create_lane_geometries(
+                link_data["geom"], num_lanes, lane_widths
+            )
+            link_data["geom"] = linemerge(list(lane_geometries.values()))
+
+        for lane_index, lane_data in enumerate(link_lanes, start=1):
+            lane_id = f"{link_id}_{lane_index}"
+            lane_data.update(
+                link_id=link_id,
+                lane_index=lane_index,
+                lane_id=lane_id,
+                geom=lane_geometries[lane_index],
+            )
+            lanes_dict[lane_id] = lane_data
 
     # remove geometry and lanes attribute from inpx_links, since they are not needed in the final output
     for link_id, link_data in inpx_links.items():
@@ -432,7 +463,9 @@ def vissim_inpx(filename_inpx: str | Path,
     # order columns in gdf_lanes to have first columns as lane_id, link_id, lane_num, and then the rest of the columns
     lane_cols = gdf_lanes.columns.tolist()
     lane_cols = [col for col in lane_cols if col not in ["lane_id", "link_id", "lane_num", "width"]]
-    gdf_lanes = gdf_lanes[["lane_id", "link_id", "lane_num", "width"] + lane_cols]
+    gdf_lanes = gdf_lanes.reindex(
+        columns=["lane_id", "link_id", "lane_num", "width", *lane_cols]
+    )
 
     if output_dir is None:
         output_dir = source.parent / "output"

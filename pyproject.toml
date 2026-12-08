@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vissim2gmns"
 version = "1.6.0"
-description = "vissim2gmns converts VISSIM files (.inpx, .fzp, .fhz) into GMNS format with WGS 1984 coordinates for easy GIS visualization and analysis."
+description = "Convert PTV Vissim INPX networks to lane-level GMNS tables and GIS layers. Project FZP vehicle positions onto lanes and export FHZ inflow records."
 authors = [
     {name = "Xiangyong Luo", email = "luoxiangyong01@gmail.com"},
 ]
@@ -53,6 +53,9 @@ package-data = {'vissim2gmns' = ['*.txt', '*.xls', '*.xlsx', '*.csv'], "test_dat
 [tool.setuptools.packages.find]
 include = ["vissim2gmns", "vissim2gmns.*"]
 namespaces = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 # [tool.setuptools.package-data]
 # vissim2gmns = ['*.txt', '*.xls', '*.xlsx', '*.csv']

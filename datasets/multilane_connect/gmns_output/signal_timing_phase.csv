@@ -1,0 +1,9 @@
+timing_phase_id,timing_plan_id,signal_phase_num,min_green,max_green,extension,clearance,walk_time,ped_clearance,ring,barrier,position,green_start_s,amber_s
+513:2:1,513:2,1,,,,,,,0,0,0,,
+513:2:2,513:2,2,,,,,,,0,0,0,,
+513:2:5,513:2,5,,,,,,,0,0,0,,
+513:2:6,513:2,6,,,,,,,0,0,0,,
+513:2:7,513:2,7,,,,,,,0,0,0,,
+513:2:8,513:2,8,,,,,,,0,0,0,,
+513:2:9,513:2,9,,,,,,,0,0,0,,
+513:2:10,513:2,10,,,,,,,0,0,0,,

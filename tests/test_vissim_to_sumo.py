@@ -1,6 +1,7 @@
 import shutil
 import subprocess
 from collections import defaultdict
+from importlib.util import find_spec
 from itertools import groupby
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -9,8 +10,12 @@ import pytest
 from pyproj import Proj
 
 from vissim2gmns import cvt_vissim_to_wgs1984
-from vissim2gmns.vissim2sumo import VISSIM2SUMO, _vissim2sumo
-from vissim2gmns.vissim2sumo._link_topology import native_topology_is_complete
+
+if find_spec("vissim2gmns.vissim2sumo") is None:
+    pytest.skip("requires the legacy Vissim-to-SUMO converter", allow_module_level=True)
+
+from vissim2gmns.vissim2sumo import VISSIM2SUMO, _vissim2sumo  # noqa: E402
+from vissim2gmns.vissim2sumo._link_topology import native_topology_is_complete  # noqa: E402
 
 SAMPLE = (
     Path(__file__).resolve().parents[1]

@@ -6,30 +6,42 @@ Export road networks, vehicle trajectories, and inflow records with Python.
 
 **[Quick start](#quick-start)** · [Choose a conversion](#choose-a-conversion) · [Read the Docs][docs]
 
+<!-- project-badges-start -->
+
+[![Latest PyPI version](https://img.shields.io/pypi/v/vissim2gmns?label=PyPI&labelColor=31443D&color=11634D)](https://pypi.org/project/vissim2gmns/)
+[![Supported Python versions on PyPI](https://img.shields.io/pypi/pyversions/vissim2gmns?label=Python&labelColor=31443D&color=2F5D6B)](https://pypi.org/project/vissim2gmns/)
+[![Wheel availability on PyPI](https://img.shields.io/pypi/wheel/vissim2gmns?label=Wheel&labelColor=31443D&color=2F5D6B)](https://pypi.org/project/vissim2gmns/#files)
+[![Latest GitHub release date](https://img.shields.io/github/release-date/xyluo25/vissim2gmns?display_date=published_at&label=GitHub%20release&labelColor=31443D&color=2F5D6B)](https://github.com/xyluo25/vissim2gmns/releases/latest)
+[![Total package downloads](https://static.pepy.tech/badge/vissim2gmns)](https://pepy.tech/projects/vissim2gmns)
+[![Latest Read the Docs build status](https://img.shields.io/readthedocs/vissim2gmns/latest?label=Docs%20build&labelColor=31443D&color=2F5D6B)](https://vissim2gmns.readthedocs.io/en/latest/)
+[![GitHub contributor count](https://img.shields.io/github/contributors/xyluo25/vissim2gmns?label=Contributors&labelColor=31443D&color=2F5D6B)](https://github.com/xyluo25/vissim2gmns/graphs/contributors)
+
+<!-- project-badges-end -->
+
 ![The bundled intersection as a Vissim network and as exported GMNS links and nodes](https://raw.githubusercontent.com/xyluo25/vissim2gmns/main/docs/image/README/vissim-gmns-preview.png)
 
 <a name="how-to-use-the-tool"></a>
 
 ## Quick start
 
-Install from source with Python 3.10 or newer.
+Install the published package from PyPI with Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/xyluo25/vissim2gmns.git
-cd vissim2gmns
-python -m pip install .
+pip install vissim2gmns
 ```
 
-From the checkout, export the [bundled four-way intersection][sample] to General Modeling Network Specification (GMNS) tables.
+The examples below use the 1.6 API. Check the available version on [PyPI][pypi].
+
+Download the [sample intersection network][sample-inpx] and run this example from the folder where you saved `xl_002_001.inpx` to export General Modeling Network Specification (GMNS) tables.
 
 ```python
 from vissim2gmns import vissim_gmns
 
-tables = vissim_gmns("datasets/one_intersection/xl_002_001.inpx")
+tables = vissim_gmns("xl_002_001.inpx")
 print(tables["link"].head())
 ```
 
-The example writes `node.csv`, `link.csv`, `lane.csv`, `movement.csv`, `config.csv`, and any applicable optional tables to `datasets/one_intersection/gmns_output/`. The same tables are returned as pandas DataFrames. For a repeat export, use a fresh destination because GMNS CSVs are protected from overwrites.
+The example writes `node.csv`, `link.csv`, `lane.csv`, `movement.csv`, `config.csv`, and any applicable optional tables to `gmns_output/` beside the INPX file. The same tables are returned as pandas DataFrames. For a repeat export, use a fresh destination because GMNS CSVs are protected from overwrites.
 
 <a name="background-knowledge-before-use-this-tool"></a>
 
@@ -46,6 +58,8 @@ The default destination is `gmns_output/` under the input file's folder for `vis
 
 <details>
 <summary>GIS and vehicle record examples</summary>
+
+Point `sample` to the folder containing the [bundled intersection files][sample] or your own input files.
 
 ```python
 from pathlib import Path
@@ -173,6 +187,7 @@ vissim2gmns is released under the [MIT License][license]. If you use it in resea
 [quick-docs]: https://vissim2gmns.readthedocs.io/en/latest/pages/quick_start.html
 [gmns-mapping]: https://vissim2gmns.readthedocs.io/en/latest/pages/inpx_gmns_mapping.html
 [sample]: https://github.com/xyluo25/vissim2gmns/tree/main/datasets/one_intersection
+[sample-inpx]: https://raw.githubusercontent.com/xyluo25/vissim2gmns/main/datasets/one_intersection/xl_002_001.inpx
 [gmns]: https://zephyr-data-specs.github.io/GMNS/
 [gmns-movements]: https://zephyr-data-specs.github.io/GMNS/spec/movement/
 [gmns-links]: https://zephyr-data-specs.github.io/GMNS/spec/link/

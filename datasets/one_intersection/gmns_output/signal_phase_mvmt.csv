@@ -1,0 +1,5 @@
+signal_phase_mvmt_id,timing_phase_id,mvmt_id,link_id,protection
+1,1:1:1,2,,
+2,1:1:1,7,,
+3,1:1:1,13,,
+4,1:1:1,19,,

@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=5f04eb30" />
-      <link rel="stylesheet" type="text/css" href="../../_static/docs-content.css?v=2cdd4b0d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/docs-content.css?v=72c4b31f" />
 
   
     <link rel="shortcut icon" href="../../_static/vissim2gmns-icon.png"/>
@@ -127,6 +127,12 @@ Optional names include <code class="docutils literal notranslate"><span class="p
 and <code class="docutils literal notranslate"><span class="pre">netPara</span></code>. XML attributes keep their <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> prefix. Within each
 section, multiple records are keyed by <code class="docutils literal notranslate"><span class="pre">&#64;no</span></code>, and a single record
 is returned directly.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>FileNotFoundError</strong> – The source INPX file is missing.</p></li>
+<li><p><strong>ValueError</strong> – The source INPX file contains invalid XML.</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Example</p>

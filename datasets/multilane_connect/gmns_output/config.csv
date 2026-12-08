@@ -1,0 +1,2 @@
+dataset_name,short_length,long_length,speed,crs,geometry_field_format,currency,version_number,id_type
+vissim,m,km,km/h,"LOCAL_CS[""Vissim local"",LOCAL_DATUM[""Vissim local"",0],UNIT[""metre"",1],AXIS[""x"",EAST],AXIS[""y"",NORTH]]",WKT,,,

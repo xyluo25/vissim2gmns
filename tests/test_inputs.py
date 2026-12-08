@@ -66,6 +66,77 @@ def test_vissim_inpx_output_directory(
         assert not (source_dir / "output").exists()
 
 
+def test_inpx_and_gmns_export_with_comments_before_xml_declaration(tmp_path):
+    sample = (
+        Path(__file__).resolve().parents[1]
+        / "datasets"
+        / "one_intersection"
+        / "xl_002_001.inpx"
+    )
+    source = tmp_path / "commented.inpx"
+    contents = (
+        b"\xef\xbb\xbf<!-- Model notes for the test network. -->\r\n"
+        b"<!-- Revision 1. -->\n\n" + sample.read_bytes()
+    )
+    source.write_bytes(contents)
+
+    gis = vg.vissim_inpx(source)
+    gmns = vg.vissim_gmns(source)
+
+    assert gis is not None
+    assert "1_1" in gis["lanes"]
+    assert (tmp_path / "output" / "commented_inpx_links.csv").is_file()
+    assert "1" in gmns["link"]["vissim_link_id"].values
+    assert (tmp_path / "gmns_output" / "link.csv").is_file()
+    assert source.read_bytes() == contents
+
+
+@pytest.mark.parametrize(
+    "contents",
+    [
+        pytest.param(
+            b"<network><?xml version='1.0'?></network>",
+            id="declaration-inside-network",
+        ),
+        pytest.param(
+            b"<!-- Model notes -->\n<?xml version='1.0'?><network><links></network>",
+            id="invalid-network-after-comment",
+        ),
+    ],
+)
+def test_vissim_gmns_reports_invalid_xml_without_creating_tables(tmp_path, contents):
+    source = tmp_path / "invalid.inpx"
+    source.write_bytes(contents)
+
+    with pytest.raises(ValueError, match="Invalid XML in Vissim INPX file") as error:
+        vg.vissim_gmns(source)
+
+    assert str(source) in str(error.value)
+    assert not (tmp_path / "gmns_output").exists()
+
+
+def test_vissim_inpx_exports_legacy_geometry_and_empty_connector_lanes(tmp_path):
+    sample = (
+        Path(__file__).resolve().parents[1]
+        / "datasets"
+        / "multilane_connect"
+        / "vissim.inpx"
+    )
+
+    gis = vg.vissim_inpx(sample, tmp_path)
+
+    assert gis is not None
+    assert gis["links"]["10008"]["num_lanes"] == 2
+    lanes = gis["lanes"]
+    assert lanes["10001_1"]["geom"].length > 0
+    left = lanes["10008_1"]["geom"]
+    right = lanes["10008_2"]["geom"]
+    assert left.length > 0 and right.length > 0
+    assert not left.equals(right)
+    assert (tmp_path / "vissim_inpx_links.csv").is_file()
+    assert (tmp_path / "vissim_inpx_lanes.csv").is_file()
+
+
 @pytest.mark.parametrize(
     "input_extension, output_extension", [("fzp", "geojson"), ("fhz", "csv")]
 )

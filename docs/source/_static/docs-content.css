@@ -421,8 +421,30 @@ body:has(.docs-home) :is(.rst-content > div:has(> .wy-breadcrumbs), .rst-footer-
   font-style: normal;
 }
 
-.docs-home > section {
+.docs-home > :is(section, .docs-project-badges) {
   grid-column: 1 / -1;
+}
+
+.rst-content .docs-project-badges p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0.85rem 0 0;
+}
+
+.rst-content .docs-project-badges a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  max-width: 100%;
+  border-radius: 0.25rem;
+}
+
+.rst-content .docs-project-badges img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .docs-workflows {

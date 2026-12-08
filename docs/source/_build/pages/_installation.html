@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="../_static/docs.css?v=5f04eb30" />
-      <link rel="stylesheet" type="text/css" href="../_static/docs-content.css?v=2cdd4b0d" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs-content.css?v=72c4b31f" />
 
   
     <link rel="shortcut icon" href="../_static/vissim2gmns-icon.png"/>
@@ -58,8 +58,8 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#install-from-source">Install from source</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#published-releases">Published releases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-source">Install from source</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
@@ -104,21 +104,20 @@
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
 <p>vissim2gmns requires Python 3.10 or newer.</p>
-<section id="install-from-source">
-<h2>Install from source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h2>
-<p>The examples in this guide use the API from the current source tree.
-Download or clone the <a class="reference external" href="https://github.com/xyluo25/vissim2gmns">project repository</a> and run the following command
-from the root of the checkout.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install .</span>
-</pre></div>
-</div>
-<p>Then follow the <a class="reference internal" href="quick_start.html"><span class="doc">quick start</span></a> to export the sample network.</p>
-</section>
 <section id="published-releases">
 <h2>Published releases<a class="headerlink" href="#published-releases" title="Link to this heading"></a></h2>
-<p>To install a published release, use the <a class="reference external" href="https://pypi.org/project/vissim2gmns/">vissim2gmns package on PyPI</a>.
-Use the examples on the PyPI release page when working with an older release.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install vissim2gmns</span>
+<p>Install the <a class="reference external" href="https://pypi.org/project/vissim2gmns/">vissim2gmns package from PyPI</a>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pip install vissim2gmns</span>
+</pre></div>
+</div>
+<p>The <a class="reference internal" href="quick_start.html"><span class="doc">quick start</span></a> uses the 1.6 API. If the matching release
+is pending on PyPI, use the source instructions below to run the examples.</p>
+</section>
+<section id="install-from-source">
+<h2>Install from source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h2>
+<p>Download or clone the <a class="reference external" href="https://github.com/xyluo25/vissim2gmns">project repository</a> and run the following command
+from the root of the checkout.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install .</span>
 </pre></div>
 </div>
 </section>
@@ -132,8 +131,8 @@ Use the examples on the PyPI release page when working with an older release.</p
               <p class="docs-outline-title">On this page</p>
               <ul>
 <li><a class="reference internal" href="#">Installation</a><ul>
-<li><a class="reference internal" href="#install-from-source">Install from source</a></li>
 <li><a class="reference internal" href="#published-releases">Published releases</a></li>
+<li><a class="reference internal" href="#install-from-source">Install from source</a></li>
 </ul>
 </li>
 </ul>

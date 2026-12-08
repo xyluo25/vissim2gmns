@@ -1,5 +1,17 @@
 ## Unreleased
 
+* Added seven live project badges to `README.md` and the Read the Docs overview in `docs/source/index.rst`. The overview reuses the README badges and wraps them on narrow screens using `docs/source/_static/docs-content.css`. Verified all seven live badges, their placement in the generated HTML, and strict HTML, EPUB, and LaTeX source builds.
+
+* Updated the package summary in `pyproject.toml` to describe INPX network exports, FZP vehicle positioning, and FHZ inflow records. Built a wheel locally and verified its summary metadata.
+
+* Configured `pytest` in `pyproject.toml` to import `vissim2gmns` from the checkout. Reproduced the standalone launcher's collection errors and verified that both `pytest` and `python -m pytest` report 46 passed and one skipped for the legacy SUMO converter.
+
+* Made `pip install vissim2gmns` the first installation option in `README.md` and `docs/source/pages/_installation.rst`. Removed the README source-install steps, linked directly to the sample INPX, and identified the examples as using the 1.6 API. The strict Sphinx HTML build passed, and the README example exported all five core GMNS tables from a separate folder.
+
+* Fixed pytest collection in `tests/test_vissim_to_sumo.py` by skipping the legacy SUMO tests when their converter is absent. Updated `.github/workflows/python-package.yml` to install the checkout and run `python -m pytest`. The local suite passed on Python 3.12 and 3.13 with 46 passed and one skipped on each version. GitHub Actions verification is pending.
+
+* Fixed tutorial exports for INPX files with comments before the XML declaration, legacy `points3D` geometry, and empty connector lanes. `cvt_inpx.py` and `create_gmns.py` share link and lane parsing and report invalid XML with the source filename. Added regression coverage in `tests/test_inputs.py`. The tutorial produced GIS and GMNS exports for all five sample networks. Pytest reported 46 passed and one skipped because the legacy SUMO module is absent. Ruff and the strict Sphinx HTML build passed.
+
 * Fixed the incremental Sphinx warning for `create_lane_geometries()` by listing the geometry reference pages explicitly in `docs/source/pages/api_reference.rst`. Reproduced the warning and verified clean and incremental strict HTML builds with Sphinx 8.2 and 9.2.
 
 * Documented the expected WKT output for the leftmost, middle, and rightmost lanes in the shared `README.md` and Read the Docs quick-start example. Verified all three lines against a run and checked the rendered output in a strict Sphinx HTML build.

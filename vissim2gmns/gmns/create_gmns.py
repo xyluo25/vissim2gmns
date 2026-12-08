@@ -14,6 +14,8 @@ from shapely.geometry import LineString
 from shapely.ops import linemerge, substring
 
 from vissim2gmns.func_lib.cvt_inpx import (
+    _inpx_link_lanes,
+    _inpx_link_points,
     _inpx_records,
     _offset_lane_geometries,
     _read_inpx_network,
@@ -78,15 +80,7 @@ def _read_links(
     lanes = {}
     profiles = {}
     for link_id, link in links.items():
-        geometry = link.get("geometry") or {}
-        if "linkPolyPts" in geometry:
-            points = (geometry["linkPolyPts"] or {}).get("linkPolyPoint")
-        else:
-            points = (geometry.get("points3D") or {}).get("point3D")
-        if not isinstance(points, list) or len(points) < 2:
-            raise ValueError(
-                f"Vissim link {link_id} needs at least two geometry points."
-            )
+        points = _inpx_link_points(link_id, link)
         try:
             coordinates = [(float(point["@x"]), float(point["@y"])) for point in points]
         except (KeyError, TypeError, ValueError) as error:
@@ -121,9 +115,7 @@ def _read_links(
                 ]
             )
 
-        lane_elements = (link.get("lanes") or {}).get("lane", [])
-        if not isinstance(lane_elements, list):
-            lane_elements = [lane_elements]
+        lane_elements = _inpx_link_lanes(link)
         if not lane_elements:
             raise ValueError(f"Vissim link {link_id} has no lanes.")
         if len(lane_elements) > 10 and link.get("@isPedArea") != "true":
@@ -131,7 +123,7 @@ def _read_links(
                 f"Vissim link {link_id} has {len(lane_elements)} lanes. "
                 "GMNS numbering from the left shoulder supports at most 10 lanes."
             )
-        lanes[link_id] = [lane or {} for lane in lane_elements]
+        lanes[link_id] = lane_elements
     return shapes, lanes, profiles
 
 
@@ -416,7 +408,7 @@ def vissim_gmns(
 
     Raises:
         FileNotFoundError: The source INPX file is missing.
-        ValueError: The source network has no links or has invalid topology.
+        ValueError: The XML is invalid, the network has no links, or its topology is invalid.
         FileExistsError: A destination CSV already exists.
     """
     source = Path(filename_inpx)

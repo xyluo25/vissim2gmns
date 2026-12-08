@@ -17,6 +17,15 @@ Vissim data for GMNS and GIS
 
    Bundled intersection sample
 
+.. only:: builder_html or builder_dirhtml or builder_singlehtml
+
+   .. container:: docs-project-badges
+
+      .. include:: ../../README.md
+         :parser: myst_parser.sphinx_
+         :start-after: <!-- project-badges-start -->
+         :end-before: <!-- project-badges-end -->
+
 Choose a conversion
 -------------------
 
