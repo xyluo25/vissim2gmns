@@ -1,24 +1,52 @@
 =============
-API Reference
+API reference
 =============
 
 .. currentmodule:: vissim2gmns
 
-VISSIM2GMNS Class
-=================
+.. _function-library:
+
+Conversion functions
+--------------------
+
+Import the conversion functions directly from ``vissim2gmns``.
+See the :doc:`INPX to GMNS field mapping <inpx_gmns_mapping>` for the fields
+and optional tables produced by :func:`vissim_gmns`.
+
 .. autosummary::
    :toctree: api/
 
-   VISSIM2GMNS
+   vissim_gmns
+   vissim_inpx
+   vissim_fzp
+   vissim_fhz
 
-Function Library
-================
+Read INPX records
+-----------------
+
+Use :func:`extract_inpx_data` to inspect the records and attributes in an INPX
+network as a dictionary.
+
 .. autosummary::
    :toctree: api/
 
-   func_lib.vissim_inpx
-   func_lib.vissim_fzp
-   func_lib.vissim_fhz
-   func_lib.cvt_vissim_to_wgs1984
-   func_lib.create_lane_geometries
-   func_lib.point_on_wkt_line_by_distance
+   extract_inpx_data
+
+Geometry helpers
+----------------
+
+Use these functions to reproject coordinates, derive lane lines, or locate a
+point along a link.
+
+.. autosummary::
+
+   cvt_vissim_to_wgs1984
+   create_lane_geometries
+   point_on_wkt_link_by_distance
+
+.. toctree::
+   :hidden:
+
+   api/vissim2gmns.func_lib.cvt_vissim_to_wgs1984
+   api/vissim2gmns.func_lib.create_lane_geometries
+   api/vissim2gmns.func_lib.point_on_wkt_line_by_distance

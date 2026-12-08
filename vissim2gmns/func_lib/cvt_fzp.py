@@ -25,11 +25,11 @@ warnings.filterwarnings("ignore", category=UserWarning)
 try:
     # from .geocoding_vissim_coord import cvt_vissim_to_wgs1984
     from .cvt_inpx import vissim_inpx
-    from .link_projection import point_on_wkt_line_by_distance
+    from .link_projection import point_on_wkt_link_by_distance
 except ImportError:
     # from geocoding_vissim_coord import cvt_vissim_to_wgs1984
     from cvt_inpx import vissim_inpx
-    from link_projection import point_on_wkt_line_by_distance
+    from link_projection import point_on_wkt_link_by_distance
 
 
 def remove_stripe_values(value):
@@ -39,52 +39,57 @@ def remove_stripe_values(value):
     return value
 
 
-def vissim_fzp(path_vissim_fzp: str,
-               path_vissim_inpx: str,
+def vissim_fzp(filename_fzp: str | Path,
+               filename_inpx: str | Path,
                *,
                x_col_name: str = "POS",
                y_col_name: str = "POSLAT",
-               output_dir: str = "",
+               output_dir: str | Path | None = None,
+               start_end: str = "start",
                **kwargs) -> GeoDataFrame:
-    """Convert vissim fzp file to geopandas dataframe.
+    """Project Vissim FZP vehicle positions onto network lanes.
 
     Args:
-        path_vissim_fzp (str): the path to the vissim fzp file.
-        path_vissim_inpx (str): the path to the vissim inpx file.
-        x_col_name (str): the longitude column name in fzp file to convert fzp file to geojson.
-        y_col_name (str): the latitude column name in fzp file to convert fzp file to geojson.
-        output_dir (str): the directory to save the output files. Defaults to "".
+        filename_fzp (str): the path to the vissim fzp file.
+        filename_inpx (str): the path to the vissim inpx file.
+        x_col_name (str): FZP column containing the distance along the lane in meters.
+        y_col_name (str): FZP lateral-position column. Its name is also used
+            to label the projected latitude column with a ``_wgs`` suffix.
+        output_dir: Destination for exported files. Defaults to the ``output``
+            subfolder of the FZP file's directory. Pass an empty string for an
+            in-memory conversion.
+        start_end: Measure vehicle distances from the "start" or "end" of the
+            lane geometry. Defaults to "start".
         **kwargs: other parameters for the conversion, such as isShp, isGeojson, isCsv.
 
     Notes:
-        - output_dir: if not provide no data will be saved.
         - isShp: whether to save the output as shapefile. Default is False.
-        - isGeojson: whether to save the output as geojson. Default is False.
-        - isCsv: whether to save the output as csv. Default is True.
+        - isGeojson: whether to save the output as GeoJSON. Default is True.
+        - isCsv: whether to save the output as CSV. Default is False.
 
     Example:
         >>> import vissim2gmns as vg
-        >>> path_vissim_fzp = "./vissim_data/xl_002_001.fzp"
-        >>> path_vissim_inpx = "./vissim_data/xl_002_001.inpx"
+        >>> filename_fzp = "./vissim_data/xl_002_001.fzp"
+        >>> filename_inpx = "./vissim_data/xl_002_001.inpx"
         >>> output_dir = "./output"
         >>> x_col_name = "POS"
         >>> y_col_name = "POSLAT"
         >>>
-        >>> # get the fzp data as a geopandas dataframe without saving to file.
-        >>> df_fzp = vg.vissim_fzp(path_vissim_fzp, path_vissim_inpx)
+        >>> # Save GeoJSON in the output subfolder of the FZP directory.
+        >>> df_fzp = vg.vissim_fzp(filename_fzp, filename_inpx)
         >>>
-        >>> # get the fzp data as a geopandas dataframe and save shp files (default) to the output_dir.
-        >>> df_fzp = vg.vissim_fzp(path_vissim_fzp, path_vissim_inpx, output_dir=output_dir)
+        >>> # Save GeoJSON to a custom directory.
+        >>> df_fzp = vg.vissim_fzp(filename_fzp, filename_inpx, output_dir=output_dir)
         >>>
         >>> # get the fzp data as a geopandas dataframe and control the output file format by setting isShp, isGeojson and isCsv parameters.
-        >>> df_fzp = vg.vissim_fzp(path_vissim_fzp, path_vissim_inpx, output_dir=output_dir, isShp=True, isGeojson=True, isCsv=True)
+        >>> df_fzp = vg.vissim_fzp(filename_fzp, filename_inpx, output_dir=output_dir, isShp=True, isGeojson=True, isCsv=True)
 
     Returns:
         GeoDataFrame: converted geopandas dataframe.
     """
 
     # Get inpx data (specially the link geometry) to use for mapping the vehicles on the link geometry.
-    inpx_dict = vissim_inpx(path_vissim_inpx)
+    inpx_dict = vissim_inpx(filename_inpx, output_dir="")
 
     # extract refPoint coordinates from inpx file
     ref_point_map = inpx_dict.get("netPara", {}).get("refPointMap", {})
@@ -95,7 +100,8 @@ def vissim_fzp(path_vissim_fzp: str,
     y_refnet = float(ref_point_net.get("@y"))
 
     # Read fzp file as binary and create a DataFrame of byte lines.
-    with open(path_vissim_fzp, 'rb') as ff:
+    source = Path(filename_fzp)
+    with source.open("rb") as ff:
         df_fzp = pd.DataFrame(ff.readlines())
 
     logger.info(f"Total {len(df_fzp)} vehicle points in fzp file")
@@ -171,12 +177,13 @@ def vissim_fzp(path_vissim_fzp: str,
 
         lane_geom = inpx_dict.get("lanes", {}).get(lane_id, {}).get("geom")
         if lane_geom:
-            # get the distance of the vehicle on the lane from the start point of the lane
+            # Measure the vehicle's position from the selected lane endpoint.
             distance_on_lane = row.get(f"{x_col_name}")
             if pd.notna(distance_on_lane):
                 # project the vehicle point on the lane geometry to get the accurate x and y coordinates in wgs84
-                projected_point = point_on_wkt_line_by_distance(lane_geom,
-                                                                float(distance_on_lane))
+                projected_point = point_on_wkt_link_by_distance(
+                    lane_geom, float(distance_on_lane), start_end=start_end
+                )
                 if projected_point:
                     fzp_data.at[idx, f"{x_col_name}_wgs"] = projected_point.x
                     fzp_data.at[idx, f"{y_col_name}_wgs"] = projected_point.y
@@ -186,6 +193,8 @@ def vissim_fzp(path_vissim_fzp: str,
 
     gdf_fzp = GeoDataFrame(fzp_data, crs="EPSG:4326", geometry=geometry)
 
+    if output_dir is None:
+        output_dir = source.parent / "output"
     if output_dir:
         isCsv = kwargs.get("isCsv", False)
         isGeojson = kwargs.get("isGeojson", True)
@@ -194,7 +203,7 @@ def vissim_fzp(path_vissim_fzp: str,
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        output_fzp = output_dir / f"{Path(path_vissim_fzp).stem}_fzp"
+        output_fzp = output_dir / f"{source.stem}_fzp"
 
         # save to csv file
         if isCsv:
@@ -220,13 +229,13 @@ def vissim_fzp(path_vissim_fzp: str,
 
 
 if __name__ == "__main__":
-    path_vissim_inpx = r"C:\Users\xyluo25\anaconda3_workspace\001_GitHub\vissim2gmns\datasets\one_intersection\xl_002_001.inpx"
-    path_vissim_fzp = r"C:\Users\xyluo25\anaconda3_workspace\001_GitHub\vissim2gmns\datasets\one_intersection\xl_002_001.fzp"
+    path_vissim_inpx = r"datasets\one_intersection\xl_002_001.inpx"
+    path_vissim_fzp = r"datasets\one_intersection\xl_002_001.fzp"
 
     x_col_name: str = "POS"
     y_col_name: str = "POSLAT"
 
-    gdf_fzp = vissim_fzp(path_vissim_fzp, path_vissim_inpx)
+    gdf_fzp = vissim_fzp(path_vissim_fzp, path_vissim_inpx, output_dir="")
     gdf_fzp_1000 = gdf_fzp.head(1000)
     gdf_fzp_1000.to_file("vissim_fzp_1000.geojson", driver="GeoJSON")
 

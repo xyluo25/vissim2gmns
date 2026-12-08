@@ -7,27 +7,34 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Installation &mdash; vissim2gmns</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=c309799c" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs-content.css?v=2cdd4b0d" />
 
   
-    <link rel="shortcut icon" href="../_static/vissim2gmns.ico"/>
+    <link rel="shortcut icon" href="../_static/vissim2gmns-icon.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=674ce552"></script>
+      <script src="../_static/documentation_options.js?v=72d88caf"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../_static/docs-navigation.js?v=9e15adf2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Quick Start Guide" href="quick_start.html" />
-    <link rel="prev" title="Welcome to vissim2gmns documentation!" href="../index.html" /> 
+    <link rel="next" title="Quick start" href="quick_start.html" />
+    <link rel="prev" title="Vissim data for GMNS and GIS" href="../index.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -37,7 +44,7 @@
           
           <a href="../index.html" class="icon icon-home">
             vissim2gmns
-              <img src="../_static/vissim2gmns.ico" class="logo" alt="Logo"/>
+              <img src="../_static/vissim2gmns-icon.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -47,16 +54,18 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">vissim2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overview</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-source">Install from source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#published-releases">Published releases</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Support and citation</a></li>
 </ul>
 
         </div>
@@ -64,13 +73,20 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">vissim2gmns</a>
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../index.html">vissim2gmns</a>
+
       </nav>
 
       <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">Installation</li>
@@ -80,25 +96,56 @@
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+      <main id="main-content" tabindex="-1"
+            class="document docs-page-with-outline"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<p>You can install the latest stable release of the package at <a class="reference external" href="https://pypi.org/project/osm2gmns">PyPI</a> using <a class="reference external" href="https://packaging.python.org/key_projects/#pip">pip</a>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">pip</span> <span class="n">install</span> <span class="n">vissim2gmns</span>
+<p>vissim2gmns requires Python 3.10 or newer.</p>
+<section id="install-from-source">
+<h2>Install from source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h2>
+<p>The examples in this guide use the API from the current source tree.
+Download or clone the <a class="reference external" href="https://github.com/xyluo25/vissim2gmns">project repository</a> and run the following command
+from the root of the checkout.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install .</span>
 </pre></div>
 </div>
-<p>By running the command above, the vissim2gmns package along with required dependency packages
-(<a class="reference external" href="https://pandas.pydata.org/">pandas</a>, <a class="reference external" href="https://github.com/xyluo25/pyufunc">pyufunc</a>, <a class="reference external" href="https://geopandas.org/en/stable/">geopandas</a>, <a class="reference external" href="https://shapely.readthedocs.io/en/latest/index.html">shapely</a>, <a class="reference external" href="https://github.com/martinblech/xmltodict">xmltodict</a>, <a class="reference external" href="https://github.com/Delgan/loguru">loguru</a>) will be installed to your computer.</p>
+<p>Then follow the <a class="reference internal" href="quick_start.html"><span class="doc">quick start</span></a> to export the sample network.</p>
+</section>
+<section id="published-releases">
+<h2>Published releases<a class="headerlink" href="#published-releases" title="Link to this heading"></a></h2>
+<p>To install a published release, use the <a class="reference external" href="https://pypi.org/project/vissim2gmns/">vissim2gmns package on PyPI</a>.
+Use the examples on the PyPI release page when working with an older release.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install vissim2gmns</span>
+</pre></div>
+</div>
+</section>
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="Welcome to vissim2gmns documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="quick_start.html" class="btn btn-neutral float-right" title="Quick Start Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        </div>
+        
+          <aside class="docs-page-outline">
+            <nav aria-label="On this page">
+              <p class="docs-outline-title">On this page</p>
+              <ul>
+<li><a class="reference internal" href="#">Installation</a><ul>
+<li><a class="reference internal" href="#install-from-source">Install from source</a></li>
+<li><a class="reference internal" href="#published-releases">Published releases</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+          </aside>
+        
+        
+      </main>
+      <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Vissim data for GMNS and GIS" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quick_start.html" class="btn btn-neutral float-right" title="Quick start" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -113,7 +160,9 @@
    
 
 </footer>
-        </div>
+    </div>
+  
+
       </div>
     </section>
   </div>

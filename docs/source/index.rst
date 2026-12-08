@@ -1,54 +1,86 @@
+.. rst-class:: docs-home
 
-Welcome to vissim2gmns documentation!
-======================================
+Vissim data for GMNS and GIS
+============================
 
-.. image:: https://badge.fury.io/py/vissim2gmns.svg
-   :target: https://badge.fury.io/py/vissim2gmns
+.. container:: docs-hero-copy
 
-.. image:: https://static.pepy.tech/badge/vissim2gmns
-   :target: https://pepy.tech/project/vissim2gmns
+   Convert PTV Vissim networks, trajectories, and vehicle inflows with Python.
 
-.. image:: https://img.shields.io/pypi/wheel/gensim.svg
-   :target: https://pypi.org/project/vissim2gmns/
+   .. container:: docs-hero-actions
 
-.. image:: https://img.shields.io/pypi/pyversions/vissim2gmns.svg
-   :target: https://www.python.org/
+      :doc:`Quick start <pages/quick_start>` :doc:`Installation <pages/_installation>`
 
-.. image:: https://img.shields.io/github/release-date/xyluo25/vissim2gmns.svg
-   :target: https://img.shields.io/github/release-date/xyluo25/vissim2gmns.svg
+.. figure:: _static/intersection-preview.png
+   :figclass: docs-hero-figure
+   :alt: Link centerlines and turn connectors at the bundled four-way intersection.
 
-.. image:: https://readthedocs.org/projects/vissim2gmns/badge/?version=latest
-   :target: https://vissim2gmns.readthedocs.io/en/latest/?badge=latest
+   Bundled intersection sample
 
-.. image:: https://img.shields.io/github/contributors/xyluo25/vissim2gmns
-   :target: https://github.com/xyluo25/vissim2gmns/graphs/contributors
+Choose a conversion
+-------------------
 
-.. .. image:: https://zenodo.org/badge/DOI/
-..    :target:
+.. container:: docs-workflows
 
-.. .. image:: https://img.shields.io/badge/License-MIT-blue.svg
-..    :target: https://opensource.org/license/mit
+   .. container:: docs-workflow
 
-vissim2gmns converts VISSIM files (.inpx, .fzp, .fhz) into GMNS format with WGS 1984 coordinates for easy GIS visualization and analysis.
+      ``.inpx``
 
-Official Document: https://vissim2gmns.readthedocs.io/en/latest/
+      :ref:`GMNS network <export-the-network-to-gmns>`
 
-Official GitHub: https://github.com/xyluo25/vissim2gmns
+      Export nodes, links, lanes, and movements as CSV tables.
+
+   .. container:: docs-workflow
+
+      ``.inpx``
+
+      :ref:`Network layers <convert-single-file-inpx-to-csv-geojson-and-shp-files>`
+
+      Open road links and lanes in GIS as GeoJSON or shapefiles.
+
+   .. container:: docs-workflow
+
+      ``.fzp`` + ``.inpx``
+
+      :ref:`Vehicle trajectories <convert-single-file-fzp-to-csv-geojson-and-shp-files>`
+
+      Map vehicle positions from simulation records.
+
+   .. container:: docs-workflow
+
+      ``.fhz``
+
+      :ref:`Vehicle inflow <convert-single-file-fhz-to-csv-file>`
+
+      Turn vehicle entry records into a CSV table.
+
+Try the sample network
+----------------------
+
+:download:`Download the INPX sample <../../datasets/one_intersection/xl_002_001.inpx>`
+and run this example from the directory containing the file.
+
+.. code-block:: python
+
+   import vissim2gmns as vg
+
+   tables = vg.vissim_gmns(
+       "xl_002_001.inpx",
+       output_dir="gmns_output",
+   )
+   print(tables["link"].head())
+
+See the :doc:`API reference <pages/api_reference>` for function arguments,
+return values, and format options.
 
 .. toctree::
    :maxdepth: 3
-   :caption: vissim2gmns Navigation
+   :hidden:
+   :caption: Documentation
 
-   pages/_installation.rst
-   pages/quick_start.rst
-   pages/api_reference.rst
-   pages/support.rst
-
-Indices and Tables
-==================
-
-* :ref:`genindex`
-
-
-.. * :ref:`modindex`
-.. * :ref:`search`
+   Overview <self>
+   pages/_installation
+   pages/quick_start
+   pages/inpx_gmns_mapping
+   pages/api_reference
+   pages/support

@@ -12,8 +12,6 @@ import os
 import sys
 from pathlib import Path
 import datetime
-import os
-import sys
 # import sphinx_rtd_theme
 
 sys.path.insert(0, os.path.abspath('.'))
@@ -41,6 +39,22 @@ source_suffix = {'.rst': 'restructuredtext',
                  '.md': 'markdown'}  # allow .md files to be processed as rst, if markdown is installed
 source_encoding = "utf-8"
 master_doc = "index"
+exclude_patterns = ["_build", "requirements.txt"]
+
+autosummary_generate_overwrite = False
+# Preserve the API page paths as the documented import paths change.
+autosummary_filename_map = {
+    "vissim2gmns.vissim_inpx": "vissim2gmns.func_lib.vissim_inpx",
+    "vissim2gmns.vissim_fzp": "vissim2gmns.func_lib.vissim_fzp",
+    "vissim2gmns.vissim_fhz": "vissim2gmns.func_lib.vissim_fhz",
+    "vissim2gmns.cvt_vissim_to_wgs1984": "vissim2gmns.func_lib.cvt_vissim_to_wgs1984",
+    "vissim2gmns.create_lane_geometries": (
+        "vissim2gmns.func_lib.create_lane_geometries"
+    ),
+    "vissim2gmns.point_on_wkt_link_by_distance": (
+        "vissim2gmns.func_lib.point_on_wkt_line_by_distance"
+    ),
+}
 
 # -- General configuration -----------------------------------------------
 extensions = [
@@ -69,15 +83,26 @@ templates_path = ["./_templates/"]
 show_authors = True
 
 # -- Options for HTML output ---------------------------------------------
-html_theme = 'sphinx_rtd_theme'
-
-# html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
-# so a file named "default.css" will overwrite the builtin "default.css".
+html_theme = "vissim_docs"
+html_theme_path = ["_themes"]
+html_theme_options = {"navigation_depth": 3}
 html_title = "vissim2gmns"
 html_short_title = "vissim2gmns"
-html_logo = "./_static/vissim2gmns.ico"
-html_favicon = "./_static/vissim2gmns.ico"
+html_logo = "_static/vissim2gmns-icon.png"
+html_favicon = html_logo
 html_static_path = ["_static"]
+html_css_files = ["docs.css", "docs-content.css"]
+html_js_files = [("docs-navigation.js", {"defer": "defer"})]
+
+# Keep browser styling and unsupported web assets out of the EPUB.
+epub_css_files = []
+epub_exclude_files = [
+    ".nojekyll",
+    os.path.join("_static", "docs.css"),
+    os.path.join("_static", "docs-content.css"),
+    os.path.join("_static", "vissim2gmns.ico"),
+    os.path.join("_static", "vissim2gmns.pptx"),
+]
 
 # Output file base name for HTML help builder.
 htmlhelp_basename = "vissim2gmns"

@@ -6,25 +6,32 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>vissim2gmns.func_lib.cvt_fzp &mdash; vissim2gmns</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../../_static/pygments_dark.css?v=c309799c" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs-content.css?v=2cdd4b0d" />
 
   
     <link rel="shortcut icon" href="../../../_static/vissim2gmns.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=674ce552"></script>
+      <script src="../../../_static/documentation_options.js?v=72d88caf"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../../../_static/docs-navigation.js?v=9e15adf2"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -34,7 +41,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             vissim2gmns
-              <img src="../../../_static/vissim2gmns.ico" class="logo" alt="Logo"/>
+              <img src="../../../_static/intersection-preview.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -44,16 +51,14 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">vissim2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../pages/_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Support and citation</a></li>
 </ul>
 
         </div>
@@ -61,13 +66,20 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../../index.html">vissim2gmns</a>
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../../../index.html">vissim2gmns</a>
+
       </nav>
 
       <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
@@ -77,9 +89,11 @@
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+      <main id="main-content" tabindex="-1"
+            class="document"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
   <h1>Source code for vissim2gmns.func_lib.cvt_fzp</h1><div class="highlight"><pre>
 <span></span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">##############################################################</span>
@@ -90,32 +104,32 @@
 <span class="sd">&#39;&#39;&#39;</span>
 
 
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span> <span class="nn">loguru</span> <span class="kn">import</span> <span class="n">logger</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">from</span> <span class="nn">geopandas</span> <span class="kn">import</span> <span class="n">GeoDataFrame</span>
-<span class="kn">from</span> <span class="nn">shapely.geometry</span> <span class="kn">import</span> <span class="n">Point</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">pyufunc</span> <span class="kn">import</span> <span class="n">str_strip</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">loguru</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoDataFrame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyufunc</span><span class="w"> </span><span class="kn">import</span> <span class="n">str_strip</span>
 
 <span class="c1"># ignore RuntimeWarning</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
     <span class="c1"># from .geocoding_vissim_coord import cvt_vissim_to_wgs1984</span>
-    <span class="kn">from</span> <span class="nn">.cvt_inpx</span> <span class="kn">import</span> <span class="n">vissim_inpx</span>
-    <span class="kn">from</span> <span class="nn">.link_projection</span> <span class="kn">import</span> <span class="n">point_on_wkt_line_by_distance</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.cvt_inpx</span><span class="w"> </span><span class="kn">import</span> <span class="n">vissim_inpx</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.link_projection</span><span class="w"> </span><span class="kn">import</span> <span class="n">point_on_wkt_link_by_distance</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
     <span class="c1"># from geocoding_vissim_coord import cvt_vissim_to_wgs1984</span>
-    <span class="kn">from</span> <span class="nn">cvt_inpx</span> <span class="kn">import</span> <span class="n">vissim_inpx</span>
-    <span class="kn">from</span> <span class="nn">link_projection</span> <span class="kn">import</span> <span class="n">point_on_wkt_line_by_distance</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">cvt_inpx</span><span class="w"> </span><span class="kn">import</span> <span class="n">vissim_inpx</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">link_projection</span><span class="w"> </span><span class="kn">import</span> <span class="n">point_on_wkt_link_by_distance</span>
 
 
-<span class="k">def</span> <span class="nf">remove_stripe_values</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_stripe_values</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove stripe values from a string.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">r&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\\</span><span class="s2">n&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;b&#39;&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
@@ -123,53 +137,58 @@
 
 
 <div class="viewcode-block" id="vissim_fzp">
-<a class="viewcode-back" href="../../../pages/api/vissim2gmns.func_lib.vissim_fzp.html#vissim2gmns.func_lib.vissim_fzp">[docs]</a>
-<span class="k">def</span> <span class="nf">vissim_fzp</span><span class="p">(</span><span class="n">path_vissim_fzp</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-               <span class="n">path_vissim_inpx</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a class="viewcode-back" href="../../../pages/api/vissim2gmns.func_lib.vissim_fzp.html#vissim2gmns.vissim_fzp">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">vissim_fzp</span><span class="p">(</span><span class="n">filename_fzp</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+               <span class="n">filename_inpx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
                <span class="o">*</span><span class="p">,</span>
                <span class="n">x_col_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;POS&quot;</span><span class="p">,</span>
                <span class="n">y_col_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;POSLAT&quot;</span><span class="p">,</span>
-               <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+               <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">start_end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;start&quot;</span><span class="p">,</span>
                <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GeoDataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert vissim fzp file to geopandas dataframe.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Project Vissim FZP vehicle positions onto network lanes.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        path_vissim_fzp (str): the path to the vissim fzp file.</span>
-<span class="sd">        path_vissim_inpx (str): the path to the vissim inpx file.</span>
-<span class="sd">        x_col_name (str): the longitude column name in fzp file to convert fzp file to geojson.</span>
-<span class="sd">        y_col_name (str): the latitude column name in fzp file to convert fzp file to geojson.</span>
-<span class="sd">        output_dir (str): the directory to save the output files. Defaults to &quot;&quot;.</span>
+<span class="sd">        filename_fzp (str): the path to the vissim fzp file.</span>
+<span class="sd">        filename_inpx (str): the path to the vissim inpx file.</span>
+<span class="sd">        x_col_name (str): FZP column containing the distance along the lane in meters.</span>
+<span class="sd">        y_col_name (str): FZP lateral-position column. Its name is also used</span>
+<span class="sd">            to label the projected latitude column with a ``_wgs`` suffix.</span>
+<span class="sd">        output_dir: Destination for exported files. Defaults to the ``output``</span>
+<span class="sd">            subfolder of the FZP file&#39;s directory. Pass an empty string for an</span>
+<span class="sd">            in-memory conversion.</span>
+<span class="sd">        start_end: Measure vehicle distances from the &quot;start&quot; or &quot;end&quot; of the</span>
+<span class="sd">            lane geometry. Defaults to &quot;start&quot;.</span>
 <span class="sd">        **kwargs: other parameters for the conversion, such as isShp, isGeojson, isCsv.</span>
 
 <span class="sd">    Notes:</span>
-<span class="sd">        - output_dir: if not provide no data will be saved.</span>
 <span class="sd">        - isShp: whether to save the output as shapefile. Default is False.</span>
-<span class="sd">        - isGeojson: whether to save the output as geojson. Default is False.</span>
-<span class="sd">        - isCsv: whether to save the output as csv. Default is True.</span>
+<span class="sd">        - isGeojson: whether to save the output as GeoJSON. Default is True.</span>
+<span class="sd">        - isCsv: whether to save the output as CSV. Default is False.</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; import vissim2gmns as vg</span>
-<span class="sd">        &gt;&gt;&gt; path_vissim_fzp = &quot;./vissim_data/xl_002_001.fzp&quot;</span>
-<span class="sd">        &gt;&gt;&gt; path_vissim_inpx = &quot;./vissim_data/xl_002_001.inpx&quot;</span>
+<span class="sd">        &gt;&gt;&gt; filename_fzp = &quot;./vissim_data/xl_002_001.fzp&quot;</span>
+<span class="sd">        &gt;&gt;&gt; filename_inpx = &quot;./vissim_data/xl_002_001.inpx&quot;</span>
 <span class="sd">        &gt;&gt;&gt; output_dir = &quot;./output&quot;</span>
 <span class="sd">        &gt;&gt;&gt; x_col_name = &quot;POS&quot;</span>
 <span class="sd">        &gt;&gt;&gt; y_col_name = &quot;POSLAT&quot;</span>
 <span class="sd">        &gt;&gt;&gt;</span>
-<span class="sd">        &gt;&gt;&gt; # get the fzp data as a geopandas dataframe without saving to file.</span>
-<span class="sd">        &gt;&gt;&gt; df_fzp = vg.vissim_fzp(path_vissim_fzp, path_vissim_inpx)</span>
+<span class="sd">        &gt;&gt;&gt; # Save GeoJSON in the output subfolder of the FZP directory.</span>
+<span class="sd">        &gt;&gt;&gt; df_fzp = vg.vissim_fzp(filename_fzp, filename_inpx)</span>
 <span class="sd">        &gt;&gt;&gt;</span>
-<span class="sd">        &gt;&gt;&gt; # get the fzp data as a geopandas dataframe and save shp files (default) to the output_dir.</span>
-<span class="sd">        &gt;&gt;&gt; df_fzp = vg.vissim_fzp(path_vissim_fzp, path_vissim_inpx, output_dir=output_dir)</span>
+<span class="sd">        &gt;&gt;&gt; # Save GeoJSON to a custom directory.</span>
+<span class="sd">        &gt;&gt;&gt; df_fzp = vg.vissim_fzp(filename_fzp, filename_inpx, output_dir=output_dir)</span>
 <span class="sd">        &gt;&gt;&gt;</span>
 <span class="sd">        &gt;&gt;&gt; # get the fzp data as a geopandas dataframe and control the output file format by setting isShp, isGeojson and isCsv parameters.</span>
-<span class="sd">        &gt;&gt;&gt; df_fzp = vg.vissim_fzp(path_vissim_fzp, path_vissim_inpx, output_dir=output_dir, isShp=True, isGeojson=True, isCsv=True)</span>
+<span class="sd">        &gt;&gt;&gt; df_fzp = vg.vissim_fzp(filename_fzp, filename_inpx, output_dir=output_dir, isShp=True, isGeojson=True, isCsv=True)</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        GeoDataFrame: converted geopandas dataframe.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="c1"># Get inpx data (specially the link geometry) to use for mapping the vehicles on the link geometry.</span>
-    <span class="n">inpx_dict</span> <span class="o">=</span> <span class="n">vissim_inpx</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">)</span>
+    <span class="n">inpx_dict</span> <span class="o">=</span> <span class="n">vissim_inpx</span><span class="p">(</span><span class="n">filename_inpx</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
 
     <span class="c1"># extract refPoint coordinates from inpx file</span>
     <span class="n">ref_point_map</span> <span class="o">=</span> <span class="n">inpx_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;netPara&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;refPointMap&quot;</span><span class="p">,</span> <span class="p">{})</span>
@@ -180,7 +199,8 @@
     <span class="n">y_refnet</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ref_point_net</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@y&quot;</span><span class="p">))</span>
 
     <span class="c1"># Read fzp file as binary and create a DataFrame of byte lines.</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path_vissim_fzp</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ff</span><span class="p">:</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename_fzp</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">source</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">ff</span><span class="p">:</span>
         <span class="n">df_fzp</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">ff</span><span class="o">.</span><span class="n">readlines</span><span class="p">())</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_fzp</span><span class="p">)</span><span class="si">}</span><span class="s2"> vehicle points in fzp file&quot;</span><span class="p">)</span>
@@ -256,12 +276,13 @@
 
         <span class="n">lane_geom</span> <span class="o">=</span> <span class="n">inpx_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lanes&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">lane_id</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;geom&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">lane_geom</span><span class="p">:</span>
-            <span class="c1"># get the distance of the vehicle on the lane from the start point of the lane</span>
+            <span class="c1"># Measure the vehicle&#39;s position from the selected lane endpoint.</span>
             <span class="n">distance_on_lane</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x_col_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">distance_on_lane</span><span class="p">):</span>
                 <span class="c1"># project the vehicle point on the lane geometry to get the accurate x and y coordinates in wgs84</span>
-                <span class="n">projected_point</span> <span class="o">=</span> <span class="n">point_on_wkt_line_by_distance</span><span class="p">(</span><span class="n">lane_geom</span><span class="p">,</span>
-                                                                <span class="nb">float</span><span class="p">(</span><span class="n">distance_on_lane</span><span class="p">))</span>
+                <span class="n">projected_point</span> <span class="o">=</span> <span class="n">point_on_wkt_link_by_distance</span><span class="p">(</span>
+                    <span class="n">lane_geom</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">distance_on_lane</span><span class="p">),</span> <span class="n">start_end</span><span class="o">=</span><span class="n">start_end</span>
+                <span class="p">)</span>
                 <span class="k">if</span> <span class="n">projected_point</span><span class="p">:</span>
                     <span class="n">fzp_data</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x_col_name</span><span class="si">}</span><span class="s2">_wgs&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">projected_point</span><span class="o">.</span><span class="n">x</span>
                     <span class="n">fzp_data</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">y_col_name</span><span class="si">}</span><span class="s2">_wgs&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">projected_point</span><span class="o">.</span><span class="n">y</span>
@@ -271,6 +292,8 @@
 
     <span class="n">gdf_fzp</span> <span class="o">=</span> <span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">fzp_data</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">)</span>
 
+    <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">output_dir</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;output&quot;</span>
     <span class="k">if</span> <span class="n">output_dir</span><span class="p">:</span>
         <span class="n">isCsv</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isCsv&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
         <span class="n">isGeojson</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isGeojson&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
@@ -279,7 +302,7 @@
         <span class="n">output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
         <span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-        <span class="n">output_fzp</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">path_vissim_fzp</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_fzp&quot;</span>
+        <span class="n">output_fzp</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_fzp&quot;</span>
 
         <span class="c1"># save to csv file</span>
         <span class="k">if</span> <span class="n">isCsv</span><span class="p">:</span>
@@ -306,13 +329,13 @@
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">path_vissim_inpx</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\xyluo25\anaconda3_workspace\001_GitHub\vissim2gmns\datasets\one_intersection\xl_002_001.inpx&quot;</span>
-    <span class="n">path_vissim_fzp</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\xyluo25\anaconda3_workspace\001_GitHub\vissim2gmns\datasets\one_intersection\xl_002_001.fzp&quot;</span>
+    <span class="n">path_vissim_inpx</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;datasets\one_intersection\xl_002_001.inpx&quot;</span>
+    <span class="n">path_vissim_fzp</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;datasets\one_intersection\xl_002_001.fzp&quot;</span>
 
     <span class="n">x_col_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;POS&quot;</span>
     <span class="n">y_col_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;POSLAT&quot;</span>
 
-    <span class="n">gdf_fzp</span> <span class="o">=</span> <span class="n">vissim_fzp</span><span class="p">(</span><span class="n">path_vissim_fzp</span><span class="p">,</span> <span class="n">path_vissim_inpx</span><span class="p">)</span>
+    <span class="n">gdf_fzp</span> <span class="o">=</span> <span class="n">vissim_fzp</span><span class="p">(</span><span class="n">path_vissim_fzp</span><span class="p">,</span> <span class="n">path_vissim_inpx</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
     <span class="n">gdf_fzp_1000</span> <span class="o">=</span> <span class="n">gdf_fzp</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
     <span class="n">gdf_fzp_1000</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="s2">&quot;vissim_fzp_1000.geojson&quot;</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;GeoJSON&quot;</span><span class="p">)</span>
 
@@ -321,9 +344,11 @@
     <span class="c1"># gdf_fzp.to_file(&quot;vissim_fzp.geojson&quot;, driver=&quot;GeoJSON&quot;)</span>
 </pre></div>
 
-           </div>
-          </div>
-          <footer>
+        </div>
+        
+        
+      </main>
+      <footer>
 
   <hr/>
 
@@ -337,7 +362,9 @@
    
 
 </footer>
-        </div>
+    </div>
+  
+
       </div>
     </section>
   </div>

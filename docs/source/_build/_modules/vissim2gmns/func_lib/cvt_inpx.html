@@ -6,25 +6,32 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>vissim2gmns.func_lib.cvt_inpx &mdash; vissim2gmns</title>
-      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../../_static/pygments_dark.css?v=c309799c" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs-content.css?v=2cdd4b0d" />
 
   
-    <link rel="shortcut icon" href="../../../_static/vissim2gmns.ico"/>
+    <link rel="shortcut icon" href="../../../_static/vissim2gmns-icon.png"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=674ce552"></script>
+      <script src="../../../_static/documentation_options.js?v=72d88caf"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../../../_static/docs-navigation.js?v=9e15adf2"></script>
     <script src="../../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -34,7 +41,7 @@
           
           <a href="../../../index.html" class="icon icon-home">
             vissim2gmns
-              <img src="../../../_static/vissim2gmns.ico" class="logo" alt="Logo"/>
+              <img src="../../../_static/vissim2gmns-icon.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
@@ -44,16 +51,14 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">vissim2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../pages/_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Support and citation</a></li>
 </ul>
 
         </div>
@@ -61,13 +66,20 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../../index.html">vissim2gmns</a>
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../../../index.html">vissim2gmns</a>
+
       </nav>
 
       <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
@@ -77,9 +89,11 @@
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+      <main id="main-content" tabindex="-1"
+            class="document"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
   <h1>Source code for vissim2gmns.func_lib.cvt_inpx</h1><div class="highlight"><pre>
 <span></span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">##############################################################</span>
@@ -89,25 +103,25 @@
 <span class="sd">##############################################################</span>
 <span class="sd">&#39;&#39;&#39;</span>
 
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">shapely.geometry</span> <span class="kn">import</span> <span class="n">LineString</span>
-<span class="kn">from</span> <span class="nn">shapely.ops</span> <span class="kn">import</span> <span class="n">linemerge</span><span class="p">,</span> <span class="n">transform</span>
-<span class="kn">from</span> <span class="nn">geopandas</span> <span class="kn">import</span> <span class="n">GeoDataFrame</span>
-<span class="kn">import</span> <span class="nn">geopandas</span> <span class="k">as</span> <span class="nn">gpd</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">from</span> <span class="nn">pyproj</span> <span class="kn">import</span> <span class="n">CRS</span><span class="p">,</span> <span class="n">Transformer</span>
-<span class="kn">import</span> <span class="nn">xmltodict</span>
-<span class="kn">from</span> <span class="nn">loguru</span> <span class="kn">import</span> <span class="n">logger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">linemerge</span><span class="p">,</span> <span class="n">transform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="kn">import</span> <span class="n">GeoDataFrame</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyproj</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRS</span><span class="p">,</span> <span class="n">Transformer</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xmltodict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">loguru</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
 
 <span class="c1"># ignore RuntimeWarning, UserWarning</span>
-<span class="kn">import</span> <span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">)</span>
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">)</span>
 
 <span class="k">try</span><span class="p">:</span>
-    <span class="kn">from</span> <span class="nn">.geocoding_vissim_coord</span> <span class="kn">import</span> <span class="n">cvt_vissim_to_wgs1984</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.geocoding_vissim_coord</span><span class="w"> </span><span class="kn">import</span> <span class="n">cvt_vissim_to_wgs1984</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="kn">from</span> <span class="nn">geocoding_vissim_coord</span> <span class="kn">import</span> <span class="n">cvt_vissim_to_wgs1984</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">geocoding_vissim_coord</span><span class="w"> </span><span class="kn">import</span> <span class="n">cvt_vissim_to_wgs1984</span>
 
 
 <span class="n">SELECTED_INPX_FIELDS</span> <span class="o">=</span> <span class="p">{</span>
@@ -148,6 +162,7 @@
     <span class="s2">&quot;desDecelerationFunctions&quot;</span><span class="p">:</span> <span class="s2">&quot;desDecelerationFunction&quot;</span><span class="p">,</span>
     <span class="s2">&quot;desSpeedDecisions&quot;</span><span class="p">:</span> <span class="s2">&quot;desSpeedDecision&quot;</span><span class="p">,</span>
     <span class="s2">&quot;desSpeedDistributions&quot;</span><span class="p">:</span> <span class="s2">&quot;desSpeedDistribution&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;detectors&quot;</span><span class="p">:</span> <span class="s2">&quot;detector&quot;</span><span class="p">,</span>
     <span class="s2">&quot;displayTypes&quot;</span><span class="p">:</span> <span class="s2">&quot;displayType&quot;</span><span class="p">,</span>
     <span class="s2">&quot;dynamicAssignment&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
     <span class="s2">&quot;evaluation&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
@@ -169,35 +184,45 @@
 
 
 <div class="viewcode-block" id="create_lane_geometries">
-<a class="viewcode-back" href="../../../pages/api/vissim2gmns.func_lib.create_lane_geometries.html#vissim2gmns.func_lib.create_lane_geometries">[docs]</a>
-<span class="k">def</span> <span class="nf">create_lane_geometries</span><span class="p">(</span><span class="n">link_geometry</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="n">LineString</span><span class="p">,</span>
+<a class="viewcode-back" href="../../../pages/api/vissim2gmns.func_lib.create_lane_geometries.html#vissim2gmns.create_lane_geometries">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_lane_geometries</span><span class="p">(</span><span class="n">link_geometry</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="n">LineString</span><span class="p">,</span>
                            <span class="n">num_lanes</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
                            <span class="n">lane_width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create lane centerline geometries from a link geometry.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Derive lane centerlines from a WGS 84 link centerline.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        link_geometry: A Shapely LineString or an iterable of (x, y) coordinate pairs.</span>
-<span class="sd">        num_lanes (int): Number of lanes to generate.</span>
-<span class="sd">        lane_width (float | list[float]): Lane width in meters. A single value is applied to</span>
-<span class="sd">            every lane. A list must have the same length as ``num_lanes`` and is interpreted</span>
-<span class="sd">            from rightmost lane to leftmost lane.</span>
-
-<span class="sd">    Notes:</span>
-<span class="sd">        - The lane geometries are generated by offsetting the link geometry.</span>
-<span class="sd">            The leftmost index starts from 1, and the lane index increases from leftmost to rightmost lane (VISSIM Lane ordering).</span>
-
-<span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; from shapely.geometry import LineString</span>
-<span class="sd">        &gt;&gt;&gt; link_geom = LineString([(0, 0), (100, 0)])</span>
-<span class="sd">        &gt;&gt;&gt; lane_geoms = create_lane_geometries(link_geom, num_lanes=3, lane_width=3.5)</span>
-<span class="sd">        &gt;&gt;&gt; for idx, lane_geom in lane_geoms.items():</span>
-<span class="sd">        ...     print(f&quot;Lane {idx}: {lane_geom}&quot;)</span>
-<span class="sd">        ... Lane 1: LINESTRING (0 3.5, 100 3.5)</span>
-<span class="sd">        ... Lane 2: LINESTRING (0 0, 100 0)</span>
-<span class="sd">        ... Lane 3: LINESTRING (0 -3.5, 100 -3.5)</span>
+<span class="sd">        link_geometry: A Shapely ``LineString`` or a sequence of at least two</span>
+<span class="sd">            ``(longitude, latitude)`` pairs in WGS 84. The coordinate order</span>
+<span class="sd">            defines the direction of travel. Parse WKT text with</span>
+<span class="sd">            ``shapely.wkt.loads()`` to obtain a ``LineString``.</span>
+<span class="sd">        num_lanes: Number of lanes to generate, at least one.</span>
+<span class="sd">        lane_width: Positive width in meters. A scalar or one-element list</span>
+<span class="sd">            applies to every lane. For individual widths, supply one per</span>
+<span class="sd">            lane from right to left in the direction of travel. If a nonempty</span>
+<span class="sd">            list has a different length, the function logs a warning and uses</span>
+<span class="sd">            its first width for all lanes.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        list[LineString]: Lane geometries ordered from rightmost to leftmost relative to the link direction.</span>
+<span class="sd">        A dictionary of WGS 84 ``LineString`` objects keyed by lane number.</span>
+<span class="sd">        Lane 1 is the leftmost lane in the direction of travel. Sort the</span>
+<span class="sd">        keys to iterate from left to right.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        The link is projected to a local metric coordinate system for the</span>
+<span class="sd">        lane offsets. The resulting centerlines are transformed back to WGS 84.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: The lane count is below one or a lane width in use is</span>
+<span class="sd">            zero or negative.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; from vissim2gmns import create_lane_geometries</span>
+<span class="sd">        &gt;&gt;&gt; centerline = [(-111.935, 33.421), (-111.934, 33.421)]</span>
+<span class="sd">        &gt;&gt;&gt; lanes = create_lane_geometries(centerline, num_lanes=3, lane_width=[3.25, 3.5, 3.75])</span>
+<span class="sd">        &gt;&gt;&gt; sorted(lanes)</span>
+<span class="sd">        [1, 2, 3]</span>
+<span class="sd">        &gt;&gt;&gt; lanes[1].geom_type</span>
+<span class="sd">        &#39;LineString&#39;</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">if</span> <span class="n">num_lanes</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
@@ -233,14 +258,26 @@
     <span class="n">to_wgs84</span> <span class="o">=</span> <span class="n">Transformer</span><span class="o">.</span><span class="n">from_crs</span><span class="p">(</span><span class="n">local_crs</span><span class="p">,</span> <span class="s2">&quot;EPSG:4326&quot;</span><span class="p">,</span> <span class="n">always_xy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">transform</span>
 
     <span class="n">link_local</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">to_local</span><span class="p">,</span> <span class="n">link_line</span><span class="p">)</span>
+    <span class="n">lane_geometries</span> <span class="o">=</span> <span class="n">_offset_lane_geometries</span><span class="p">(</span><span class="n">link_local</span><span class="p">,</span> <span class="n">lane_widths</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="n">lane_num</span><span class="p">:</span> <span class="n">transform</span><span class="p">(</span><span class="n">to_wgs84</span><span class="p">,</span> <span class="n">lane_geometry</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">lane_num</span><span class="p">,</span> <span class="n">lane_geometry</span> <span class="ow">in</span> <span class="n">lane_geometries</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_offset_lane_geometries</span><span class="p">(</span>
+    <span class="n">link_local</span><span class="p">:</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">lane_widths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">LineString</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Offset a metric centerline using widths ordered from right to left.&quot;&quot;&quot;</span>
     <span class="n">lane_geometries</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">total_lane_width</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">lane_widths</span><span class="p">)</span>
     <span class="n">left_edge_offset</span> <span class="o">=</span> <span class="o">-</span><span class="n">total_lane_width</span> <span class="o">/</span> <span class="mf">2.0</span>
     <span class="n">accumulated_width</span> <span class="o">=</span> <span class="mf">0.0</span>
 
-    <span class="k">for</span> <span class="n">lane_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_lanes</span><span class="p">):</span>
-        <span class="n">offset_distance</span> <span class="o">=</span> <span class="n">left_edge_offset</span> <span class="o">+</span> <span class="n">accumulated_width</span> <span class="o">+</span> <span class="n">lane_widths</span><span class="p">[</span><span class="n">lane_idx</span><span class="p">]</span> <span class="o">/</span> <span class="mf">2.0</span>
-        <span class="n">accumulated_width</span> <span class="o">+=</span> <span class="n">lane_widths</span><span class="p">[</span><span class="n">lane_idx</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">lane_idx</span><span class="p">,</span> <span class="n">lane_width</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lane_widths</span><span class="p">):</span>
+        <span class="n">offset_distance</span> <span class="o">=</span> <span class="n">left_edge_offset</span> <span class="o">+</span> <span class="n">accumulated_width</span> <span class="o">+</span> <span class="n">lane_width</span> <span class="o">/</span> <span class="mf">2.0</span>
+        <span class="n">accumulated_width</span> <span class="o">+=</span> <span class="n">lane_width</span>
 
         <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">offset_distance</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
             <span class="n">lane_local</span> <span class="o">=</span> <span class="n">link_local</span>
@@ -265,39 +302,53 @@
                     <span class="n">default</span><span class="o">=</span><span class="n">link_local</span><span class="p">,</span>
                 <span class="p">)</span>
 
-        <span class="n">lane_geometries</span><span class="p">[</span><span class="n">num_lanes</span> <span class="o">-</span> <span class="n">lane_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">to_wgs84</span><span class="p">,</span> <span class="n">lane_local</span><span class="p">)</span>
+        <span class="n">lane_geometries</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">lane_widths</span><span class="p">)</span> <span class="o">-</span> <span class="n">lane_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">lane_local</span>
 
-    <span class="k">return</span> <span class="n">lane_geometries</span></div>
-
+    <span class="k">return</span> <span class="n">lane_geometries</span>
 
 
 <span class="nd">@logger</span><span class="o">.</span><span class="n">catch</span>
-<span class="k">def</span> <span class="nf">extract_inpx_data</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">inc_fields</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract data from vissim inpx file.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_inpx_network</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">inpx_file</span><span class="p">:</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">inpx_file</span><span class="p">,</span> <span class="n">process_namespaces</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">root</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;network&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inpx_records</span><span class="p">(</span><span class="n">container</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalize XML elements that xmltodict makes a dict or a list.&quot;&quot;&quot;</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="p">(</span><span class="n">container</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">records</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">record</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">[]</span>
+
+
+<div class="viewcode-block" id="extract_inpx_data">
+<a class="viewcode-back" href="../../../pages/api/vissim2gmns.extract_inpx_data.html#vissim2gmns.extract_inpx_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_inpx_data</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">inc_fields</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read recognized XML records from a Vissim INPX network.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        path_vissim_inpx (str): the path to the vissim inpx file.</span>
-<span class="sd">        inc_fields (list): the fields to be extracted from inpx file. Defaults to None, which means only minimum fields will be extracted.</span>
-
-<span class="sd">    Notes:</span>
-<span class="sd">        - The inpx file is an XML file, and the data is stored in a hierarchical structure. We need to parse the XML file and extract the relevant data. The data is stored in a dictionary format, where the keys are the names of the elements and attributes in the XML file, and the values are the corresponding values.</span>
-
-<span class="sd">        - keys starting with &quot;@&quot; are attributes in the original xml file and keys without &quot;@&quot; are elements in the original xml file.</span>
-
-<span class="sd">        - the inc_fields include: [&quot;anmDefaults&quot;, &quot;areaBehaviorTypes&quot;, &quot;backgroundImages&quot;, &quot;colorDistributions&quot;, &quot;conflictAreas&quot;, &quot;desAccelerationFunctions&quot;, &quot;desDecelerationFunctions&quot;, &quot;desSpeedDecisions&quot;, &quot;desSpeedDistributions&quot;, &quot;displayTypes&quot;,  &quot;dynamicAssignment&quot;, &quot;evaluation&quot;, &quot;locationDistributions&quot;, &quot;maxAccelerationFunctions&quot;, &quot;maxDecelerationFunctions&quot;, &quot;model2D3DDistributions&quot;, &quot;models2D3D&quot;, &quot;powerDistributions&quot;, &quot;reducedSpeedAreas&quot;, &quot;timeDistributions&quot;, &quot;timeIntervalSets&quot;, &quot;vehicleCompositions&quot;, &quot;vehicleRoutingDecisionsParking&quot;, &quot;vehicleRoutingDecisionsStatic&quot;, &quot;weightDistributions&quot;]</span>
-
-<span class="sd">        - default fields include: [&quot;drivingBehaviors&quot;, &quot;laneMarkingTypes&quot;, &quot;levels&quot;, &quot;linkBehaviorTypes&quot;, &quot;links&quot;, &quot;netPara&quot;, &quot;nodes&quot;, &quot;occupancyDistributions&quot;, &quot;parkLotGrps&quot;, &quot;parkingLots&quot;, &quot;simulation&quot;, &quot;stopSigns&quot;, &quot;vehicleClasses&quot;, &quot;vehicleInputs&quot;, &quot;vehicleTypes&quot;, &quot;walkingBehaviors&quot;]</span>
+<span class="sd">        path_vissim_inpx: Path to the source INPX file.</span>
+<span class="sd">        inc_fields: Use ``None`` for the default sections, ``&quot;all&quot;`` for all</span>
+<span class="sd">            recognized sections, or a list of optional section names to add.</span>
+<span class="sd">            Optional names include ``detectors``, ``conflictAreas``,</span>
+<span class="sd">            ``desSpeedDecisions``, and ``reducedSpeedAreas``.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict: extracted data from inpx file.</span>
+<span class="sd">        A dictionary keyed by INPX section names such as ``links``, ``nodes``,</span>
+<span class="sd">        and ``netPara``. XML attributes keep their ``@`` prefix. Within each</span>
+<span class="sd">        section, multiple records are keyed by ``@no``, and a single record</span>
+<span class="sd">        is returned directly.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; from vissim2gmns import extract_inpx_data</span>
+<span class="sd">        &gt;&gt;&gt; network = extract_inpx_data(&quot;network.inpx&quot;, inc_fields=[&quot;detectors&quot;])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">inpx_dict</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">xmlstring</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-
-    <span class="n">root_dict</span> <span class="o">=</span> <span class="n">xmltodict</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">xmlstring</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">process_namespaces</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">root_network</span> <span class="o">=</span> <span class="n">root_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;network&quot;</span><span class="p">,</span> <span class="p">{})</span>
+    <span class="n">root_network</span> <span class="o">=</span> <span class="n">_read_inpx_network</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">root_network</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  :Failed to extract network data from inpx file: </span><span class="si">{</span><span class="n">path_vissim_inpx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -306,6 +357,8 @@
     <span class="c1"># use SELECTED_INPX_FIELDS as default fields to be extracted from inpx file,</span>
     <span class="k">if</span> <span class="n">inc_fields</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">INC_INPX_FIELDS</span> <span class="o">=</span> <span class="n">SELECTED_INPX_FIELDS</span>
+    <span class="k">elif</span> <span class="n">inc_fields</span> <span class="o">==</span> <span class="s2">&quot;all&quot;</span><span class="p">:</span>
+        <span class="n">INC_INPX_FIELDS</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">SELECTED_INPX_FIELDS</span><span class="p">,</span> <span class="o">**</span><span class="n">ADDITIONAL_INPX_FIELDS</span><span class="p">}</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">ALL_INPX_FIELDS</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">SELECTED_INPX_FIELDS</span><span class="p">,</span> <span class="o">**</span><span class="n">ADDITIONAL_INPX_FIELDS</span><span class="p">}</span>
         <span class="n">INC_INPX_FIELDS</span> <span class="o">=</span> <span class="p">{</span>
@@ -345,46 +398,51 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">inpx_dict</span><span class="p">[</span><span class="n">each_field</span><span class="p">]</span> <span class="o">=</span> <span class="n">field_data</span>
 
-    <span class="k">return</span> <span class="n">inpx_dict</span>
+    <span class="k">return</span> <span class="n">inpx_dict</span></div>
+
 
 
 <span class="c1"># @func_running_time</span>
 <div class="viewcode-block" id="vissim_inpx">
-<a class="viewcode-back" href="../../../pages/api/vissim2gmns.func_lib.vissim_inpx.html#vissim2gmns.func_lib.vissim_inpx">[docs]</a>
+<a class="viewcode-back" href="../../../pages/api/vissim2gmns.func_lib.vissim_inpx.html#vissim2gmns.vissim_inpx">[docs]</a>
 <span class="nd">@logger</span><span class="o">.</span><span class="n">catch</span>
-<span class="k">def</span> <span class="nf">vissim_inpx</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-                <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert vissim inpx file to geopandas dataframe.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">vissim_inpx</span><span class="p">(</span><span class="n">filename_inpx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+                <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="o">*</span><span class="p">,</span>
+                <span class="n">inc_fields</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">save_csv</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="n">save_geojson</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="n">save_shp</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="n">return_dict</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Export Vissim link and lane layers in WGS 84.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        path_vissim_inpx (str): the path to the vissim inpx file.</span>
-<span class="sd">        output_dir (str): the directory to save the output files. Defaults to &quot;&quot;.</span>
-<span class="sd">        **kwargs: other parameters for the conversion, such as isShp, isGeojson, isCsv.</span>
-
-<span class="sd">    Notes:</span>
-<span class="sd">        - output_dir: if not provide no data will be saved.</span>
-<span class="sd">        - isShp: whether to save the output as shapefile. Default is False.</span>
-<span class="sd">        - isGeojson: whether to save the output as geojson. Default is True.</span>
-<span class="sd">        - isCsv: whether to save the output as csv. Default is True.</span>
+<span class="sd">        filename_inpx: Path to the Vissim INPX file.</span>
+<span class="sd">        output_dir: Destination for exported files. Defaults to the ``output``</span>
+<span class="sd">            subfolder of the INPX file&#39;s directory. Pass an empty string for an</span>
+<span class="sd">            in-memory conversion.</span>
+<span class="sd">        inc_fields: Optional INPX sections to read. See :func:`~vissim2gmns.extract_inpx_data`</span>
+<span class="sd">            for the accepted values.</span>
+<span class="sd">        save_csv: Write CSV files. Defaults to ``True``.</span>
+<span class="sd">        save_geojson: Write GeoJSON files. Defaults to ``False``.</span>
+<span class="sd">        save_shp: Write shapefiles. Defaults to ``False``.</span>
+<span class="sd">        return_dict: Return the extracted data and generated lanes. Defaults to ``True``.</span>
+<span class="sd">        **kwargs: Legacy format options ``isCsv``, ``isGeojson``, ``isShp``,</span>
+<span class="sd">            and ``save_vsv``.</span>
 
 <span class="sd">    Example:</span>
-<span class="sd">        &gt;&gt;&gt; import vissim2gmns as vg</span>
-<span class="sd">        &gt;&gt;&gt; path_vissim_inpx = &quot;path/to/vissim.inpx&quot;</span>
-<span class="sd">        &gt;&gt;&gt; output_dir = &quot;path/to/output&quot;</span>
-<span class="sd">        &gt;&gt;&gt; # get the inpx data as a dictionary without saving any output files</span>
-<span class="sd">        &gt;&gt;&gt; inpx_dict = vg.vissim_inpx(path_vissim_inpx)</span>
-<span class="sd">        &gt;&gt;&gt;</span>
-<span class="sd">        &gt;&gt;&gt; # get the inpx data and save csv and geojson files (default) to the output_dir.</span>
-<span class="sd">        &gt;&gt;&gt; inpx_dict = vg.vissim_inpx(path_vissim_inpx, output_dir=output_dir)</span>
-<span class="sd">        &gt;&gt;&gt;</span>
-<span class="sd">        &gt;&gt;&gt; # get the inpx data and control the output file format by setting isShp, isGeojson and isCsv parameters.</span>
-<span class="sd">        &gt;&gt;&gt; inpx_dict = vg.vissim_inpx(path_vissim_inpx, output_dir=output_dir, isShp=True, isGeojson=True, isCsv=True)</span>
+<span class="sd">        &gt;&gt;&gt; from vissim2gmns import vissim_inpx</span>
+<span class="sd">        &gt;&gt;&gt; inpx = vissim_inpx(&quot;network.inpx&quot;, output_dir=&quot;&quot;)</span>
+<span class="sd">        &gt;&gt;&gt; layers = vissim_inpx(&quot;network.inpx&quot;, output_dir=&quot;gis_output&quot;, save_geojson=True)</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict: the inpx data as a dictionary.</span>
+<span class="sd">        The INPX dictionary with a ``lanes`` entry, or ``None`` if</span>
+<span class="sd">        ``return_dict=False``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">inpx_dict</span> <span class="o">=</span> <span class="n">extract_inpx_data</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">,</span> <span class="n">inc_fields</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename_inpx</span><span class="p">)</span>
+    <span class="n">inpx_dict</span> <span class="o">=</span> <span class="n">extract_inpx_data</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="p">),</span> <span class="n">inc_fields</span><span class="o">=</span><span class="n">inc_fields</span><span class="p">)</span>
 
     <span class="c1"># extract refPoint coordinates from inpx file</span>
     <span class="n">ref_point_map</span> <span class="o">=</span> <span class="n">inpx_dict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;netPara&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;refPointMap&quot;</span><span class="p">,</span> <span class="p">{})</span>
@@ -413,7 +471,7 @@
         <span class="c1"># convert LineString to WKT format</span>
         <span class="c1"># link_data[&quot;geom&quot;] = LineString(points_lst)</span>
         <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span><span class="n">points_lst</span><span class="p">)</span>
-        <span class="n">link_data</span><span class="p">[</span><span class="s2">&quot;geom_points&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">points_lst</span>
+        <span class="c1"># link_data[&quot;geom_points&quot;] = points_lst</span>
 
         <span class="c1"># extract lane data and add link_id to each lane</span>
         <span class="c1"># lane index in leftmost to rightmost order with index starting from 1.</span>
@@ -470,60 +528,65 @@
 
     <span class="c1"># add link id column at the first column</span>
     <span class="n">gdf_links</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;link_id&quot;</span><span class="p">,</span> <span class="n">gdf_links</span><span class="p">[</span><span class="s2">&quot;@no&quot;</span><span class="p">])</span>
+    <span class="c1"># rename num_lanes to lanes to match with GMNS link standards</span>
+    <span class="n">gdf_links</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;num_lanes&quot;</span><span class="p">:</span> <span class="s2">&quot;lanes&quot;</span><span class="p">},</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># add lane_num from lane_index column in gdf_lanes to match with GMNS lane standards.</span>
+    <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;lane_num&quot;</span><span class="p">,</span> <span class="n">gdf_lanes</span><span class="p">[</span><span class="s2">&quot;lane_index&quot;</span><span class="p">])</span>
+    <span class="c1"># rename @width to width in gdf_lanes</span>
+    <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;@width&quot;</span><span class="p">:</span> <span class="s2">&quot;width&quot;</span><span class="p">},</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># order columns in gdf_lanes to have first columns as lane_id, link_id, lane_num, and then the rest of the columns</span>
+    <span class="n">lane_cols</span> <span class="o">=</span> <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="n">lane_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">lane_cols</span> <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;lane_id&quot;</span><span class="p">,</span> <span class="s2">&quot;link_id&quot;</span><span class="p">,</span> <span class="s2">&quot;lane_num&quot;</span><span class="p">,</span> <span class="s2">&quot;width&quot;</span><span class="p">]]</span>
+    <span class="n">gdf_lanes</span> <span class="o">=</span> <span class="n">gdf_lanes</span><span class="p">[[</span><span class="s2">&quot;lane_id&quot;</span><span class="p">,</span> <span class="s2">&quot;link_id&quot;</span><span class="p">,</span> <span class="s2">&quot;lane_num&quot;</span><span class="p">,</span> <span class="s2">&quot;width&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">lane_cols</span><span class="p">]</span>
 
-    <span class="c1"># save the results to csv and geojson files if output_dir is specified</span>
+    <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">output_dir</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;output&quot;</span>
     <span class="k">if</span> <span class="n">output_dir</span><span class="p">:</span>
-
-        <span class="n">isCsv</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isCsv&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-        <span class="n">isGeojson</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isGeojson&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-        <span class="n">isShp</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isShp&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">save_csv</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isCsv&quot;</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;save_vsv&quot;</span><span class="p">,</span> <span class="n">save_csv</span><span class="p">))</span>
+        <span class="n">save_geojson</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isGeojson&quot;</span><span class="p">,</span> <span class="n">save_geojson</span><span class="p">)</span>
+        <span class="n">save_shp</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;isShp&quot;</span><span class="p">,</span> <span class="n">save_shp</span><span class="p">)</span>
 
         <span class="n">output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
         <span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-        <span class="c1"># get input inpx file name without suffix to use as output file name</span>
-        <span class="n">output_link</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_inpx_links&quot;</span>
-        <span class="n">output_lane</span> <span class="o">=</span> <span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_inpx_lanes&quot;</span>
+        <span class="n">link_stem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_inpx_links&quot;</span>
+        <span class="n">lane_stem</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2">_inpx_lanes&quot;</span>
 
         <span class="c1"># save to csv file</span>
-        <span class="k">if</span> <span class="n">isCsv</span><span class="p">:</span>
-            <span class="n">output_link_csv</span> <span class="o">=</span> <span class="n">output_link</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_link</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">)</span>
-            <span class="n">output_lane_csv</span> <span class="o">=</span> <span class="n">output_lane</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_lane</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">)</span>
-            <span class="n">gdf_links</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_link_csv</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-            <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_lane_csv</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">save_csv</span><span class="p">:</span>
+            <span class="n">gdf_links</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_stem</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lane_stem</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Successfully saved inpx file to csv: </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
         <span class="c1"># save to geojson file</span>
-        <span class="k">if</span> <span class="n">isGeojson</span><span class="p">:</span>
-            <span class="n">output_link_geojson</span> <span class="o">=</span> <span class="n">output_link</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_link</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">.geojson&quot;</span><span class="p">)</span>
-            <span class="n">output_lane_geojson</span> <span class="o">=</span> <span class="n">output_lane</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_lane</span><span class="o">.</span><span class="n">suffix</span><span class="si">}</span><span class="s2">.geojson&quot;</span><span class="p">)</span>
-
-            <span class="n">gdf_links</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_link_geojson</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;GeoJSON&quot;</span><span class="p">)</span>
-            <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_lane_geojson</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;GeoJSON&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">save_geojson</span><span class="p">:</span>
+            <span class="n">gdf_links</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_stem</span><span class="si">}</span><span class="s2">.geojson&quot;</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;GeoJSON&quot;</span><span class="p">)</span>
+            <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lane_stem</span><span class="si">}</span><span class="s2">.geojson&quot;</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;GeoJSON&quot;</span><span class="p">)</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Successfully saved inpx file to geojson: </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
         <span class="c1"># save to shapefile</span>
-        <span class="k">if</span> <span class="n">isShp</span><span class="p">:</span>
-            <span class="n">output_link_shp</span> <span class="o">=</span> <span class="n">output_link</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">&quot;.shp&quot;</span><span class="p">)</span>
-            <span class="n">output_lane_shp</span> <span class="o">=</span> <span class="n">output_lane</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">&quot;.shp&quot;</span><span class="p">)</span>
-            <span class="n">gdf_links</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_link_shp</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;ESRI Shapefile&quot;</span><span class="p">)</span>
-            <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_lane_shp</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;ESRI Shapefile&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">save_shp</span><span class="p">:</span>
+            <span class="n">gdf_links</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_stem</span><span class="si">}</span><span class="s2">.shp&quot;</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;ESRI Shapefile&quot;</span><span class="p">)</span>
+            <span class="n">gdf_lanes</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">output_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">lane_stem</span><span class="si">}</span><span class="s2">.shp&quot;</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">&quot;ESRI Shapefile&quot;</span><span class="p">)</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Successfully saved inpx file to shapefile: </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="c1"># add lanes data to inpx_dict</span>
     <span class="n">inpx_dict</span><span class="p">[</span><span class="s2">&quot;lanes&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lanes_dict</span>
-    <span class="k">return</span> <span class="n">inpx_dict</span></div>
 
+    <span class="k">if</span> <span class="n">return_dict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">inpx_dict</span></div>
 
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">path_vissim_inpx</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\xyluo25\anaconda3_workspace\001_GitHub\vissim2gmns\datasets\aveiro_port_net\Aveiro_Port_Train_Network_25_03_2026.inpx&quot;</span>
-    <span class="n">inpx_dict</span> <span class="o">=</span> <span class="n">vissim_inpx</span><span class="p">(</span><span class="n">path_vissim_inpx</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+    <span class="n">filename_inpx</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;datasets\aveiro_port_net\Aveiro_Port_Train_Network_25_03_2026.inpx&quot;</span>
+    <span class="n">inpx_dict</span> <span class="o">=</span> <span class="n">vissim_inpx</span><span class="p">(</span><span class="n">filename_inpx</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
 </pre></div>
 
-           </div>
-          </div>
-          <footer>
+        </div>
+        
+        
+      </main>
+      <footer>
 
   <hr/>
 
@@ -537,7 +600,9 @@
    
 
 </footer>
-        </div>
+    </div>
+  
+
       </div>
     </section>
   </div>

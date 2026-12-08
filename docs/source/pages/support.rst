@@ -1,43 +1,38 @@
-================
-Citation Request
-================
+Support and citation
+====================
 
-Please include these citations if you plan to use this library
-    [XiangyongLuo]_
+Citation request
+----------------
 
-If you have an open-ended or a research question, you can contact us via
-    luoxiangyong01@gmail.com
+Please cite vissim2gmns [XiangyongLuo]_ when you use it in research.
 
-==============
-Official Links
-==============
+Official links
+--------------
 
-* Official source code repo: https://github.com/xyluo25/vissim2gmns
-* Official document: https://vissim2gmns.readthedocs.io/
-* Download releases: https://pypi.org/project/vissim2gmns/
-* Issue tracker: https://github.com/xyluo25/vissim2gmns/issues
+* `Source code on GitHub`_
+* `Issue tracker`_
+* `Releases on PyPI`_
 
-=======
+For research questions, contact Xiangyong Luo at luoxiangyong01@gmail.com.
+
 License
-=======
+-------
 
-The project is licensed under `GNU license`_.
+vissim2gmns is distributed under the `MIT License`_.
 
-=========
 Reference
-=========
+---------
 
 .. [XiangyongLuo] Xiangyong Luo. (2025). xyluo25/vissim2gmns: v1.5.6dev (v1.5.6dev). Zenodo. https://doi.org/10.5281/zenodo.15231559
 
-
-================
 Acknowledgements
-================
+----------------
 
-the vissim2gmns project thanks to the following individuals and organizations for their contributions and support:
+The project thanks Prof. Xuesong Simon Zhou (Arizona State University) for
+feedback on traffic simulation and GMNS, and Oak Ridge National Laboratory (National Transportation Research Center) for
+providing datasets used in early development and testing.
 
-    - **Prof. Xuesong Simon Zhou** form Arizona State University, for his valuable feedback and suggestions during the development of the project. His insights on traffic simulation and data formats (GMNS) were instrumental in shaping the direction of this library.
-
-    - **Oak Ridge National Lab (ORNL)** for providing the datasets used in the early development and testing of this library. Their commitment to open data and research collaboration has greatly facilitated this work.
-
-.. _`GNU license`: https://www.gnu.org/licenses/gpl-3.0.en.html
+.. _Source code on GitHub: https://github.com/xyluo25/vissim2gmns
+.. _Issue tracker: https://github.com/xyluo25/vissim2gmns/issues
+.. _Releases on PyPI: https://pypi.org/project/vissim2gmns/
+.. _MIT License: https://github.com/xyluo25/vissim2gmns/blob/main/LICENSE

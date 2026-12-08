@@ -6,28 +6,35 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>API Reference &mdash; vissim2gmns</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>API reference &mdash; vissim2gmns</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=c309799c" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs-content.css?v=2cdd4b0d" />
 
   
-    <link rel="shortcut icon" href="../_static/vissim2gmns.ico"/>
+    <link rel="shortcut icon" href="../_static/vissim2gmns-icon.png"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=674ce552"></script>
+      <script src="../_static/documentation_options.js?v=72d88caf"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../_static/docs-navigation.js?v=9e15adf2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="vissim2gmns.VISSIM2GMNS" href="api/vissim2gmns.VISSIM2GMNS.html" />
-    <link rel="prev" title="Quick Start Guide" href="quick_start.html" /> 
+    <link rel="next" title="vissim2gmns.vissim_gmns" href="api/vissim2gmns.vissim_gmns.html" />
+    <link rel="prev" title="INPX to GMNS field mapping" href="inpx_gmns_mapping.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -37,7 +44,7 @@
           
           <a href="../index.html" class="icon icon-home">
             vissim2gmns
-              <img src="../_static/vissim2gmns.ico" class="logo" alt="Logo"/>
+              <img src="../_static/vissim2gmns-icon.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -47,31 +54,33 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">vissim2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#vissim2gmns-class">VISSIM2GMNS Class</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.VISSIM2GMNS.html">vissim2gmns.VISSIM2GMNS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#conversion-functions">Conversion functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.vissim_gmns.html">vissim2gmns.vissim_gmns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_inpx.html">vissim2gmns.vissim_inpx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fzp.html">vissim2gmns.vissim_fzp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fhz.html">vissim2gmns.vissim_fhz</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#function-library">Function Library</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_inpx.html">vissim2gmns.func_lib.vissim_inpx</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fzp.html">vissim2gmns.func_lib.vissim_fzp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fhz.html">vissim2gmns.func_lib.vissim_fhz</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html">vissim2gmns.func_lib.cvt_vissim_to_wgs1984</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.create_lane_geometries.html">vissim2gmns.func_lib.create_lane_geometries</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.point_on_wkt_line_by_distance.html">vissim2gmns.func_lib.point_on_wkt_line_by_distance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#read-inpx-records">Read INPX records</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.extract_inpx_data.html">vissim2gmns.extract_inpx_data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#geometry-helpers">Geometry helpers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html">vissim2gmns.cvt_vissim_to_wgs1984</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.create_lane_geometries.html">vissim2gmns.create_lane_geometries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/vissim2gmns.func_lib.point_on_wkt_line_by_distance.html">vissim2gmns.point_on_wkt_link_by_distance</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Support and citation</a></li>
 </ul>
 
         </div>
@@ -79,70 +88,115 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../index.html">vissim2gmns</a>
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../index.html">vissim2gmns</a>
+
       </nav>
 
       <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">API Reference</li>
+      <li class="breadcrumb-item active">API reference</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/pages/api_reference.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+      <main id="main-content" tabindex="-1"
+            class="document docs-page-with-outline"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
   <section id="api-reference">
-<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
-<section id="vissim2gmns-class">
-<h2>VISSIM2GMNS Class<a class="headerlink" href="#vissim2gmns-class" title="Link to this heading"></a></h2>
+<h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+<section id="conversion-functions">
+<span id="function-library"></span><h2>Conversion functions<a class="headerlink" href="#conversion-functions" title="Link to this heading"></a></h2>
+<p>Import the conversion functions directly from <code class="docutils literal notranslate"><span class="pre">vissim2gmns</span></code>.
+See the <a class="reference internal" href="inpx_gmns_mapping.html"><span class="doc">INPX to GMNS field mapping</span></a> for the fields
+and optional tables produced by <a class="reference internal" href="api/vissim2gmns.vissim_gmns.html#vissim2gmns.vissim_gmns" title="vissim2gmns.vissim_gmns"><code class="xref py py-func docutils literal notranslate"><span class="pre">vissim_gmns()</span></code></a>.</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.VISSIM2GMNS.html#vissim2gmns.VISSIM2GMNS" title="vissim2gmns.VISSIM2GMNS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VISSIM2GMNS</span></code></a>(input_dir, *[, x_col_name, ...])</p></td>
-<td><p>A tool to convert vissim files to csv, geojson and shp files.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.vissim_gmns.html#vissim2gmns.vissim_gmns" title="vissim2gmns.vissim_gmns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vissim_gmns</span></code></a>(filename_inpx[, output_dir, ...])</p></td>
+<td><p>Generate GMNS network tables from a Vissim INPX network.</p></td>
 </tr>
-</tbody>
-</table>
-</section>
-<section id="function-library">
-<h2>Function Library<a class="headerlink" href="#function-library" title="Link to this heading"></a></h2>
-<table class="autosummary longtable docutils align-default">
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_inpx.html#vissim2gmns.func_lib.vissim_inpx" title="vissim2gmns.func_lib.vissim_inpx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">func_lib.vissim_inpx</span></code></a>(path_vissim_inpx[, ...])</p></td>
-<td><p>Convert vissim inpx file to geopandas dataframe.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_inpx.html#vissim2gmns.vissim_inpx" title="vissim2gmns.vissim_inpx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vissim_inpx</span></code></a>(filename_inpx[, output_dir, ...])</p></td>
+<td><p>Export Vissim link and lane layers in WGS 84.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fzp.html#vissim2gmns.func_lib.vissim_fzp" title="vissim2gmns.func_lib.vissim_fzp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">func_lib.vissim_fzp</span></code></a>(path_vissim_fzp, ...[, ...])</p></td>
-<td><p>Convert vissim fzp file to geopandas dataframe.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fzp.html#vissim2gmns.vissim_fzp" title="vissim2gmns.vissim_fzp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vissim_fzp</span></code></a>(filename_fzp, filename_inpx, *[, ...])</p></td>
+<td><p>Project Vissim FZP vehicle positions onto network lanes.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fhz.html#vissim2gmns.func_lib.vissim_fhz" title="vissim2gmns.func_lib.vissim_fhz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">func_lib.vissim_fhz</span></code></a>(path_vissim_fhz[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.vissim_fhz.html#vissim2gmns.vissim_fhz" title="vissim2gmns.vissim_fhz"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vissim_fhz</span></code></a>(filename_fhz[, output_dir])</p></td>
 <td><p>Convert vissim fhz file to pandas dataframe.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html#vissim2gmns.func_lib.cvt_vissim_to_wgs1984" title="vissim2gmns.func_lib.cvt_vissim_to_wgs1984"><code class="xref py py-obj docutils literal notranslate"><span class="pre">func_lib.cvt_vissim_to_wgs1984</span></code></a>(x_vissim, ...)</p></td>
-<td><p>Convert single coordinate from VISSIM to WGS 1984.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.create_lane_geometries.html#vissim2gmns.func_lib.create_lane_geometries" title="vissim2gmns.func_lib.create_lane_geometries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">func_lib.create_lane_geometries</span></code></a>(...)</p></td>
-<td><p>Create lane centerline geometries from a link geometry.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.point_on_wkt_line_by_distance.html#vissim2gmns.func_lib.point_on_wkt_line_by_distance" title="vissim2gmns.func_lib.point_on_wkt_line_by_distance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">func_lib.point_on_wkt_line_by_distance</span></code></a>(...)</p></td>
-<td><p>Generate a WGS84 point on a line at a given distance from the start.</p></td>
+</tbody>
+</table>
+</section>
+<section id="read-inpx-records">
+<h2>Read INPX records<a class="headerlink" href="#read-inpx-records" title="Link to this heading"></a></h2>
+<p>Use <a class="reference internal" href="api/vissim2gmns.extract_inpx_data.html#vissim2gmns.extract_inpx_data" title="vissim2gmns.extract_inpx_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">extract_inpx_data()</span></code></a> to inspect the records and attributes in an INPX
+network as a dictionary.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.extract_inpx_data.html#vissim2gmns.extract_inpx_data" title="vissim2gmns.extract_inpx_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extract_inpx_data</span></code></a>(path_vissim_inpx[, inc_fields])</p></td>
+<td><p>Read recognized XML records from a Vissim INPX network.</p></td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="geometry-helpers">
+<h2>Geometry helpers<a class="headerlink" href="#geometry-helpers" title="Link to this heading"></a></h2>
+<p>Use these functions to reproject coordinates, derive lane lines, or locate a
+point along a link.</p>
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html#vissim2gmns.cvt_vissim_to_wgs1984" title="vissim2gmns.cvt_vissim_to_wgs1984"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cvt_vissim_to_wgs1984</span></code></a>(x_vissim, y_vissim, ...)</p></td>
+<td><p>Convert single coordinate from VISSIM to WGS 1984.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.create_lane_geometries.html#vissim2gmns.create_lane_geometries" title="vissim2gmns.create_lane_geometries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_lane_geometries</span></code></a>(link_geometry, ...)</p></td>
+<td><p>Derive lane centerlines from a WGS 84 link centerline.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/vissim2gmns.func_lib.point_on_wkt_line_by_distance.html#vissim2gmns.point_on_wkt_link_by_distance" title="vissim2gmns.point_on_wkt_link_by_distance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">point_on_wkt_link_by_distance</span></code></a>(link_geom, ...)</p></td>
+<td><p>Generate a WGS84 point a given distance from a link endpoint.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="quick_start.html" class="btn btn-neutral float-left" title="Quick Start Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api/vissim2gmns.VISSIM2GMNS.html" class="btn btn-neutral float-right" title="vissim2gmns.VISSIM2GMNS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        </div>
+        
+          <aside class="docs-page-outline">
+            <nav aria-label="On this page">
+              <p class="docs-outline-title">On this page</p>
+              <ul>
+<li><a class="reference internal" href="#">API reference</a><ul>
+<li><a class="reference internal" href="#conversion-functions">Conversion functions</a></li>
+<li><a class="reference internal" href="#read-inpx-records">Read INPX records</a></li>
+<li><a class="reference internal" href="#geometry-helpers">Geometry helpers</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+          </aside>
+        
+        
+      </main>
+      <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="inpx_gmns_mapping.html" class="btn btn-neutral float-left" title="INPX to GMNS field mapping" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api/vissim2gmns.vissim_gmns.html" class="btn btn-neutral float-right" title="vissim2gmns.vissim_gmns" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -157,7 +211,9 @@
    
 
 </footer>
-        </div>
+    </div>
+  
+
       </div>
     </section>
   </div>

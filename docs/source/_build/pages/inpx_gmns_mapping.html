@@ -1,0 +1,298 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INPX to GMNS field mapping &mdash; vissim2gmns</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../_static/pygments_dark.css?v=c309799c" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../_static/docs-content.css?v=2cdd4b0d" />
+
+  
+    <link rel="shortcut icon" href="../_static/vissim2gmns-icon.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=72d88caf"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../_static/docs-navigation.js?v=9e15adf2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API reference" href="api_reference.html" />
+    <link rel="prev" title="Quick start" href="quick_start.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            vissim2gmns
+              <img src="../_static/vissim2gmns-icon.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">INPX to GMNS field mapping</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#core-tables">Core tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optional-tables">Optional tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#source-attributes">Source attributes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Support and citation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../index.html">vissim2gmns</a>
+
+      </nav>
+
+      <div class="wy-nav-content">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">INPX to GMNS field mapping</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/pages/inpx_gmns_mapping.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+      <main id="main-content" tabindex="-1"
+            class="document docs-page-with-outline"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
+  <section id="inpx-to-gmns-field-mapping">
+<h1>INPX to GMNS field mapping<a class="headerlink" href="#inpx-to-gmns-field-mapping" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="api/vissim2gmns.vissim_gmns.html#vissim2gmns.vissim_gmns" title="vissim2gmns.vissim_gmns"><code class="xref py py-func docutils literal notranslate"><span class="pre">vissim_gmns()</span></code></a> reads a Vissim INPX network and returns the
+GMNS tables as DataFrames. The same table names are used for the CSVs.
+In the mapping below, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> marks an XML attribute and <code class="docutils literal notranslate"><span class="pre">/</span></code> separates
+nested elements. For example, <code class="docutils literal notranslate"><span class="pre">link/&#64;no</span></code> is the value of <code class="docutils literal notranslate"><span class="pre">no</span></code> on a
+<code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code> element.</p>
+<section id="core-tables">
+<h2>Core tables<a class="headerlink" href="#core-tables" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>INPX records or fields</p></th>
+<th class="head"><p>GMNS table and fields</p></th>
+<th class="head"><p>How the values are set</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">links/link</span></code> geometry, connector attachments, and control positions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">node.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">node_id</span></code>, <code class="docutils literal notranslate"><span class="pre">x_coord</span></code>, <code class="docutils literal notranslate"><span class="pre">y_coord</span></code> · <code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">from_node_id</span></code>, <code class="docutils literal notranslate"><span class="pre">to_node_id</span></code></p></td>
+<td><p>Topology nodes come from link endpoints, connector attachment stations, and supported control positions. Geometry accepts <code class="docutils literal notranslate"><span class="pre">linkPolyPts/linkPolyPoint</span></code> and legacy <code class="docutils literal notranslate"><span class="pre">points3D/point3D</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Geometry point <code class="docutils literal notranslate"><span class="pre">&#64;z</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;zOffset</span></code>, <code class="docutils literal notranslate"><span class="pre">link/&#64;level</span></code>, and <code class="docutils literal notranslate"><span class="pre">levels/level/&#64;zCoord</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">node.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">z_coord</span></code></p></td>
+<td><p>Use absolute point elevations or add point offsets to the level elevation, then interpolate elevation at each node.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nodes/node</span></code> attributes, <code class="docutils literal notranslate"><span class="pre">linkSegs/linkSegment</span></code>, or <code class="docutils literal notranslate"><span class="pre">geometry/points/point</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">node.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">node_type</span></code>, <code class="docutils literal notranslate"><span class="pre">zone_id</span></code></p></td>
+<td><p>A unique match supplies the name and node type from <code class="docutils literal notranslate"><span class="pre">&#64;name</span></code> and a named value such as <code class="docutils literal notranslate"><span class="pre">&#64;nodeType</span></code>. The exporter uses <code class="docutils literal notranslate"><span class="pre">zone_id</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;anmZoneNo</span></code> when the referenced zone is exported.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link/&#64;no</span></code>, <code class="docutils literal notranslate"><span class="pre">link/&#64;name</span></code>, and link geometry</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">link_id</span></code>, <code class="docutils literal notranslate"><span class="pre">vissim_link_id</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code>, <code class="docutils literal notranslate"><span class="pre">directed</span></code>, <code class="docutils literal notranslate"><span class="pre">dir_flag</span></code></p></td>
+<td><p>Roads and connectors become directed links. Split sections use IDs such as <code class="docutils literal notranslate"><span class="pre">3[0]</span></code> and <code class="docutils literal notranslate"><span class="pre">3[1]</span></code> and retain <code class="docutils literal notranslate"><span class="pre">3</span></code> in <code class="docutils literal notranslate"><span class="pre">vissim_link_id</span></code>. Geometry is WKT and lengths are in kilometers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link/&#64;gradient</span></code>, point elevations, and <code class="docutils literal notranslate"><span class="pre">netPara/&#64;linkGradBas</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;useGradFromZCoord</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">grade</span></code></p></td>
+<td><p>Use a valid source grade in percent. Derive the grade from section elevations when requested by the INPX settings or when no source grade is available.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link/&#64;mesoSpeed</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;mesoSpeedModel=&quot;LINKBASED&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">free_speed</span></code></p></td>
+<td><p>Use the link-based mesoscopic speed in km/h when an explicit free-flow speed has not been supplied.</p></td>
+</tr>
+<tr class="row-even"><td><p>Named link attributes or <code class="docutils literal notranslate"><span class="pre">link/uda</span></code> values referenced by <code class="docutils literal notranslate"><span class="pre">userDefinedAttributes/userDefinedAttribute</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">capacity</span></code>, <code class="docutils literal notranslate"><span class="pre">free_speed</span></code>, <code class="docutils literal notranslate"><span class="pre">grade</span></code>, <code class="docutils literal notranslate"><span class="pre">facility_type</span></code>, <code class="docutils literal notranslate"><span class="pre">bike_facility</span></code>, <code class="docutils literal notranslate"><span class="pre">ped_facility</span></code>, <code class="docutils literal notranslate"><span class="pre">parking</span></code>, <code class="docutils literal notranslate"><span class="pre">toll</span></code>, <code class="docutils literal notranslate"><span class="pre">jurisdiction</span></code>, <code class="docutils literal notranslate"><span class="pre">row_width</span></code></p></td>
+<td><p>Match supported GMNS names to source attributes or to the short or long names of stored user-defined fields. Supply values in the GMNS units, such as passenger-car equivalents per hour per lane for <code class="docutils literal notranslate"><span class="pre">capacity</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link/&#64;isPedArea</span></code> and <code class="docutils literal notranslate"><span class="pre">lanes/lane/&#64;width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">lanes</span></code>, <code class="docutils literal notranslate"><span class="pre">facility_type</span></code>, <code class="docutils literal notranslate"><span class="pre">row_width</span></code></p></td>
+<td><p>Export Viswalk pedestrian areas with zero motor vehicle lanes and default the facility type to <code class="docutils literal notranslate"><span class="pre">pedestrian_area</span></code>. Use the sum of the lane widths as a fallback for <code class="docutils literal notranslate"><span class="pre">row_width</span></code> when every width is available.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lanes/lane</span></code> order and <code class="docutils literal notranslate"><span class="pre">lane/&#64;width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lane.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">lane_id</span></code>, <code class="docutils literal notranslate"><span class="pre">link_id</span></code>, <code class="docutils literal notranslate"><span class="pre">lane_num</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p>Number lanes from left to right in GMNS and retain the original Vissim lane index as the lane ID suffix. Widths are in meters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lane/noLnChL/&#64;allVehTypes</span></code>, <code class="docutils literal notranslate"><span class="pre">lane/noLnChR/&#64;allVehTypes</span></code>, or <code class="docutils literal notranslate"><span class="pre">&#64;noLnChLAllVehTypes</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;noLnChRAllVehTypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lane.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">l_barrier</span></code>, <code class="docutils literal notranslate"><span class="pre">r_barrier</span></code></p></td>
+<td><p>Record an all-vehicle lane-change ban as <code class="docutils literal notranslate"><span class="pre">regulatory</span></code>. A valid explicit barrier value takes precedence.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lane/blockedVehClasses</span></code> and named link <code class="docutils literal notranslate"><span class="pre">allowed_uses</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lane.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">link.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">allowed_uses</span></code></p></td>
+<td><p>Derive lane permissions from class restrictions when all vehicle types have use definitions. A link’s named use list must reference exported uses or use groups.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Connector <code class="docutils literal notranslate"><span class="pre">fromLinkEndPt</span></code>, <code class="docutils literal notranslate"><span class="pre">toLinkEndPt</span></code>, lane <code class="docutils literal notranslate"><span class="pre">fromLanes</span></code> and <code class="docutils literal notranslate"><span class="pre">toLanes</span></code> references, and connector <code class="docutils literal notranslate"><span class="pre">&#64;name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">movement.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">mvmt_id</span></code>, <code class="docutils literal notranslate"><span class="pre">node_id</span></code>, <code class="docutils literal notranslate"><span class="pre">ib_link_id</span></code>, <code class="docutils literal notranslate"><span class="pre">ob_link_id</span></code>, <code class="docutils literal notranslate"><span class="pre">start_ib_lane</span></code>, <code class="docutils literal notranslate"><span class="pre">start_ob_lane</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Assign a movement ID to each resolved lane pair at connector attachments, including legacy <code class="docutils literal notranslate"><span class="pre">&#64;lane</span></code> references. Preserve the connector name when available. Through movements connect lanes across sections split from the same link.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signalHead</span></code>, <code class="docutils literal notranslate"><span class="pre">stopSign</span></code>, and unconditional forward <code class="docutils literal notranslate"><span class="pre">priorityRule</span></code> with <code class="docutils literal notranslate"><span class="pre">conflictMarkers</span></code> for all vehicle types</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">movement.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">node.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">ctrl_type</span></code></p></td>
+<td><p>Add control at the affected lane positions and nodes. Values include <code class="docutils literal notranslate"><span class="pre">signal</span></code>, <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">signal_with_RTOR</span></code>, and <code class="docutils literal notranslate"><span class="pre">yield</span></code> where applicable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">network/&#64;name</span></code> or the INPX filename, plus <code class="docutils literal notranslate"><span class="pre">netPara/refPointMap</span></code> and <code class="docutils literal notranslate"><span class="pre">netPara/refPointNet</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">config.csv</span></code> · <code class="docutils literal notranslate"><span class="pre">dataset_name</span></code>, <code class="docutils literal notranslate"><span class="pre">crs</span></code>, <code class="docutils literal notranslate"><span class="pre">geometry_field_format</span></code>, <code class="docutils literal notranslate"><span class="pre">short_length</span></code>, <code class="docutils literal notranslate"><span class="pre">long_length</span></code>, <code class="docutils literal notranslate"><span class="pre">speed</span></code></p></td>
+<td><p>Use WGS 84 (EPSG:4326) with usable reference points and local meter coordinates otherwise. The config records WKT geometry, meters for short lengths and elevations, kilometers for link lengths, and km/h for speeds.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="optional-tables">
+<h2>Optional tables<a class="headerlink" href="#optional-tables" title="Link to this heading"></a></h2>
+<p>A numbered <code class="docutils literal notranslate"><span class="pre">signalController</span></code> creates all six signal CSVs. Individual files can contain just headers when the row conditions below are unmet. Detector records can also produce a header-only <code class="docutils literal notranslate"><span class="pre">location.csv</span></code> when every location is skipped.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GMNS table</p></th>
+<th class="head"><p>INPX records or fields</p></th>
+<th class="head"><p>Output fields and row conditions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signal_controller.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">signalControllers/signalController</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;no</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;name</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;active</span></code></p></td>
+<td><p>A numbered controller supplies <code class="docutils literal notranslate"><span class="pre">controller_id</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">vissim_type</span></code>, and <code class="docutils literal notranslate"><span class="pre">active</span></code>. Inactive controllers are included.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal_timing_plan.csv</span></code></p></td>
+<td><p>Active <code class="docutils literal notranslate"><span class="pre">signalController</span></code> records, embedded Vissig data or <code class="docutils literal notranslate"><span class="pre">.sig</span></code> files for fixed-time controllers, or JSON <code class="docutils literal notranslate"><span class="pre">.prbc</span></code> files for ring-barrier controllers</p></td>
+<td><p>An active controller supplies plans from the selected program or falls back to native INPX settings. The plan supplies <code class="docutils literal notranslate"><span class="pre">cycle_length</span></code> and <code class="docutils literal notranslate"><span class="pre">time_day</span></code> when available.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signal_timing_phase.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">signalController/sgs/signalGroup</span></code> or <code class="docutils literal notranslate"><span class="pre">sGs/signalGroup</span></code>, loaded program phases, and valid <code class="docutils literal notranslate"><span class="pre">signalHead/&#64;sg</span></code> references</p></td>
+<td><p>Each resolved <code class="docutils literal notranslate"><span class="pre">signal_phase_num</span></code> is assigned to a timing plan. Group-based programs can supply fields such as <code class="docutils literal notranslate"><span class="pre">min_green</span></code> and <code class="docutils literal notranslate"><span class="pre">clearance</span></code>. Missing <code class="docutils literal notranslate"><span class="pre">ring</span></code>, <code class="docutils literal notranslate"><span class="pre">barrier</span></code>, or <code class="docutils literal notranslate"><span class="pre">position</span></code> values default to zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal_phase_mvmt.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">signalHeads/signalHead</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;sg</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;lane</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;pos</span></code></p></td>
+<td><p>A valid road head associates <code class="docutils literal notranslate"><span class="pre">timing_phase_id</span></code> with the controlled <code class="docutils literal notranslate"><span class="pre">mvmt_id</span></code>. A valid pedestrian head associates the phase with its <code class="docutils literal notranslate"><span class="pre">link_id</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signal_coordination.csv</span></code></p></td>
+<td><p>Native controller offset or offset from the loaded timing program</p></td>
+<td><p>A timing plan supplies a valid <code class="docutils literal notranslate"><span class="pre">offset</span></code> in seconds. Selected stage-based Vissig programs can supply cycle length and offset.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal_detector.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">detectors/detector</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;sc</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;portNo</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;lane</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;pos</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">&#64;length</span></code></p></td>
+<td><p>The controller and port resolve to an exported <code class="docutils literal notranslate"><span class="pre">signal_phase_num</span></code>. A downstream head for the same controller and lane anchors the detector’s distance <code class="docutils literal notranslate"><span class="pre">det_zone_lr</span></code> from the stop line.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">location.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">detector</span></code>, <code class="docutils literal notranslate"><span class="pre">stopSign</span></code>, <code class="docutils literal notranslate"><span class="pre">priorityRule</span></code>, <code class="docutils literal notranslate"><span class="pre">parkingLot</span></code>, <code class="docutils literal notranslate"><span class="pre">ptStop</span></code>, <code class="docutils literal notranslate"><span class="pre">dataCollectionPoint</span></code>, <code class="docutils literal notranslate"><span class="pre">desSpeedDecision</span></code>, <code class="docutils literal notranslate"><span class="pre">reducedSpeedArea</span></code>, and <code class="docutils literal notranslate"><span class="pre">vehicleTravelTimeMeasurement/start</span></code> and <code class="docutils literal notranslate"><span class="pre">end</span></code></p></td>
+<td><p>Resolve <code class="docutils literal notranslate"><span class="pre">&#64;pos</span></code> on the source <code class="docutils literal notranslate"><span class="pre">&#64;lane</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;link</span></code> to a GMNS <code class="docutils literal notranslate"><span class="pre">link_id</span></code>. <code class="docutils literal notranslate"><span class="pre">ref_node_id</span></code> identifies the link’s start node, and <code class="docutils literal notranslate"><span class="pre">lr</span></code> is the distance in meters from that node. A valid detector can appear here without a signal phase assignment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zone.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">zones/zone/&#64;no</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;name</span></code>, or a <code class="docutils literal notranslate"><span class="pre">parkingLot/&#64;zone</span></code> reference</p></td>
+<td><p>A numbered zone supplies <code class="docutils literal notranslate"><span class="pre">zone_id</span></code> and <code class="docutils literal notranslate"><span class="pre">name</span></code>. A located parking lot can also supply a positive <code class="docutils literal notranslate"><span class="pre">zone_id</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">segment.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">desSpeedDecision</span></code> and <code class="docutils literal notranslate"><span class="pre">reducedSpeedArea</span></code> tied to <code class="docutils literal notranslate"><span class="pre">desSpeedDistribution</span></code>, lane and class assignments, and simulation timing</p></td>
+<td><p>The same median desired speed must apply to every lane and defined vehicle type throughout the simulation. A local <code class="docutils literal notranslate"><span class="pre">free_speed</span></code> override uses <code class="docutils literal notranslate"><span class="pre">start_lr</span></code> and <code class="docutils literal notranslate"><span class="pre">end_lr</span></code> measured from the GMNS link’s start node. A full-section speed can populate <code class="docutils literal notranslate"><span class="pre">link.free_speed</span></code> directly.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">use_definition.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vehicleTypes/vehicleType</span></code> with named <code class="docutils literal notranslate"><span class="pre">persons_per_vehicle</span></code> and <code class="docutils literal notranslate"><span class="pre">pce</span></code> values</p></td>
+<td><p>A numbered vehicle type with valid nonnegative values for persons per vehicle and passenger-car equivalents produces a <code class="docutils literal notranslate"><span class="pre">use</span></code> ID. Stored user-defined attributes can supply either value.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">use_group.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vehicleClasses/vehicleClass</span></code> with member references in <code class="docutils literal notranslate"><span class="pre">vehTypes</span></code></p></td>
+<td><p>A class with at least one member produces a <code class="docutils literal notranslate"><span class="pre">use_group</span></code> and its <code class="docutils literal notranslate"><span class="pre">uses</span></code> list when each member has an exported use definition.</p></td>
+</tr>
+</tbody>
+</table>
+<p>When timing supply is unavailable, controller, group, and head records can still produce signal associations with blank timing fields.</p>
+</section>
+<section id="source-attributes">
+<h2>Source attributes<a class="headerlink" href="#source-attributes" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">inc_fields=True</span></code>, source attributes are appended after the GMNS columns in both the CSVs and the returned DataFrames. Nested XML is stored as JSON, and source names that collide with output columns get an <code class="docutils literal notranslate"><span class="pre">inpx_</span></code> prefix. On split link and lane rows, <code class="docutils literal notranslate"><span class="pre">geom</span></code> retains the unsplit source WKT. <code class="docutils literal notranslate"><span class="pre">lane_index</span></code> retains the Vissim lane number. The location records preserve the original lane-, class-, or time-specific speed controls as source attributes. Both export modes use the same standard values, and optional fields without a valid source value stay blank.</p>
+<p>See the <a class="reference internal" href="quick_start.html#export-the-network-to-gmns"><span class="std std-ref">network export example</span></a> and the
+<a class="reference external" href="https://zephyr-data-specs.github.io/GMNS/">GMNS specification</a>.</p>
+</section>
+</section>
+
+
+        </div>
+        
+          <aside class="docs-page-outline">
+            <nav aria-label="On this page">
+              <p class="docs-outline-title">On this page</p>
+              <ul>
+<li><a class="reference internal" href="#">INPX to GMNS field mapping</a><ul>
+<li><a class="reference internal" href="#core-tables">Core tables</a></li>
+<li><a class="reference internal" href="#optional-tables">Optional tables</a></li>
+<li><a class="reference internal" href="#source-attributes">Source attributes</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+          </aside>
+        
+        
+      </main>
+      <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quick_start.html" class="btn btn-neutral float-left" title="Quick start" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="api_reference.html" class="btn btn-neutral float-right" title="API reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 - 2026 Xiangyong Luo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+    </div>
+  
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,856 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vissim2gmns.gmns.create_gmns &mdash; vissim2gmns</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../../_static/pygments_dark.css?v=c309799c" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/docs-content.css?v=2cdd4b0d" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/vissim2gmns.ico"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=72d88caf"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../../../_static/docs-navigation.js?v=9e15adf2"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            vissim2gmns
+              <img src="../../../_static/intersection-preview.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Support and citation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../../../index.html">vissim2gmns</a>
+
+      </nav>
+
+      <div class="wy-nav-content">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">vissim2gmns.gmns.create_gmns</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+      <main id="main-content" tabindex="-1"
+            class="document"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
+  <h1>Source code for vissim2gmns.gmns.create_gmns</h1><div class="highlight"><pre>
+<span></span><span class="c1">##############################################################</span>
+<span class="c1"># Created Date: Tuesday, December 8th 2026</span>
+<span class="c1"># Contact Info: luoxiangyong01@gmail.com</span>
+<span class="c1"># Author/Copyright: Mr. Xiangyong Luo</span>
+<span class="c1">##############################################################</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExitStack</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isfinite</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">linemerge</span><span class="p">,</span> <span class="n">substring</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns.func_lib.cvt_inpx</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_inpx_records</span><span class="p">,</span>
+    <span class="n">_offset_lane_geometries</span><span class="p">,</span>
+    <span class="n">_read_inpx_network</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns.func_lib.geocoding_vissim_coord</span><span class="w"> </span><span class="kn">import</span> <span class="n">cvt_vissim_to_wgs1984</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns.gmns._convert_attributes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_number</span><span class="p">,</span>
+    <span class="n">add_locations_and_zones</span><span class="p">,</span>
+    <span class="n">add_node_metadata</span><span class="p">,</span>
+    <span class="n">apply_location_controls</span><span class="p">,</span>
+    <span class="n">lane_fields</span><span class="p">,</span>
+    <span class="n">link_fields</span><span class="p">,</span>
+    <span class="n">location_control</span><span class="p">,</span>
+    <span class="n">read_locations</span><span class="p">,</span>
+    <span class="n">source_fields</span><span class="p">,</span>
+    <span class="n">uda_names</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns.gmns._convert_signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">convert_signals</span><span class="p">,</span> <span class="n">read_signal_heads</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns.gmns._convert_speed</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_speed_fields</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns.gmns._convert_uses</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_use_fields</span>
+
+
+<span class="n">STATION_TOLERANCE_M</span> <span class="o">=</span> <span class="mf">0.001</span>
+<span class="n">LOCAL_CRS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s1">&#39;LOCAL_CS[&quot;Vissim local&quot;,LOCAL_DATUM[&quot;Vissim local&quot;,0],UNIT[&quot;metre&quot;,1],&#39;</span>
+    <span class="s1">&#39;AXIS[&quot;x&quot;,EAST],AXIS[&quot;y&quot;,NORTH]]&#39;</span>
+<span class="p">)</span>
+<span class="c1"># Include optional headers so the CSVs can use the published table schemas.</span>
+<span class="n">TABLE_COLUMNS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;node&quot;</span><span class="p">:</span> <span class="s2">&quot;node_id name x_coord y_coord z_coord node_type ctrl_type zone_id parent_node_id&quot;</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span>
+    <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;link_id name from_node_id to_node_id directed geometry_id geometry parent_link_id &quot;</span>
+        <span class="s2">&quot;dir_flag length grade facility_type capacity free_speed lanes bike_facility &quot;</span>
+        <span class="s2">&quot;ped_facility parking allowed_uses toll jurisdiction row_width vissim_link_id&quot;</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span>
+    <span class="s2">&quot;lane&quot;</span><span class="p">:</span> <span class="s2">&quot;lane_id link_id lane_num allowed_uses r_barrier l_barrier width&quot;</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span>
+    <span class="s2">&quot;movement&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;mvmt_id node_id name ib_link_id start_ib_lane end_ib_lane ob_link_id start_ob_lane &quot;</span>
+        <span class="s2">&quot;end_ob_lane type penalty capacity ctrl_type mvmt_code allowed_uses geometry&quot;</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span>
+    <span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">&quot;dataset_name short_length long_length speed crs geometry_field_format currency &quot;</span>
+        <span class="s2">&quot;version_number id_type&quot;</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span>
+<span class="p">}</span>
+
+<span class="n">Port</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+<span class="n">MapReference</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Attachment</span><span class="p">:</span>
+    <span class="n">port</span><span class="p">:</span> <span class="n">Port</span>
+    <span class="n">lane_pairs</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_links</span><span class="p">(</span>
+    <span class="n">links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span>
+    <span class="n">level_heights</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LineString</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LineString</span><span class="p">]]:</span>
+    <span class="n">shapes</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">lanes</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">profiles</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">geometry</span> <span class="o">=</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;geometry&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="s2">&quot;linkPolyPts&quot;</span> <span class="ow">in</span> <span class="n">geometry</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="p">(</span><span class="n">geometry</span><span class="p">[</span><span class="s2">&quot;linkPolyPts&quot;</span><span class="p">]</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;linkPolyPoint&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="p">(</span><span class="n">geometry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;points3D&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;point3D&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> needs at least two geometry points.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">coordinates</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="s2">&quot;@x&quot;</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="s2">&quot;@y&quot;</span><span class="p">]))</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">points</span><span class="p">]</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> has an invalid geometry point.&quot;</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span> <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">coordinates</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">point</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> has non-finite coordinates.&quot;</span><span class="p">)</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">shape</span><span class="o">.</span><span class="n">length</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> needs a positive, finite length.&quot;</span><span class="p">)</span>
+        <span class="n">shapes</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">shape</span>
+
+        <span class="n">level</span> <span class="o">=</span> <span class="n">level_heights</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@level&quot;</span><span class="p">))</span>
+        <span class="n">elevations</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">points</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">&quot;@z&quot;</span> <span class="ow">in</span> <span class="n">point</span><span class="p">:</span>
+                <span class="n">elevation</span> <span class="o">=</span> <span class="n">_number</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="s2">&quot;@z&quot;</span><span class="p">],</span> <span class="n">minimum</span><span class="o">=-</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="s2">&quot;@zOffset&quot;</span> <span class="ow">in</span> <span class="n">point</span><span class="p">:</span>
+                <span class="n">offset</span> <span class="o">=</span> <span class="n">_number</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="s2">&quot;@zOffset&quot;</span><span class="p">],</span> <span class="n">minimum</span><span class="o">=-</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">))</span>
+                <span class="n">elevation</span> <span class="o">=</span> <span class="p">(</span><span class="n">level</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">offset</span> <span class="k">if</span> <span class="n">offset</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">elevation</span> <span class="o">=</span> <span class="n">level</span>
+            <span class="k">if</span> <span class="n">elevation</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">elevation</span><span class="p">):</span>
+                <span class="k">break</span>
+            <span class="n">elevations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">elevations</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">coordinates</span><span class="p">):</span>
+            <span class="n">profiles</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span>
+                <span class="p">[</span>
+                    <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">elevation</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">elevation</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">coordinates</span><span class="p">,</span> <span class="n">elevations</span><span class="p">)</span>
+                <span class="p">]</span>
+            <span class="p">)</span>
+
+        <span class="n">lane_elements</span> <span class="o">=</span> <span class="p">(</span><span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lanes&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lane&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lane_elements</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">lane_elements</span> <span class="o">=</span> <span class="p">[</span><span class="n">lane_elements</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">lane_elements</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> has no lanes.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lane_elements</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10</span> <span class="ow">and</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@isPedArea&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">&quot;true&quot;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lane_elements</span><span class="p">)</span><span class="si">}</span><span class="s2"> lanes. &quot;</span>
+                <span class="s2">&quot;GMNS numbering from the left shoulder supports at most 10 lanes.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">lane</span> <span class="ow">or</span> <span class="p">{}</span> <span class="k">for</span> <span class="n">lane</span> <span class="ow">in</span> <span class="n">lane_elements</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">lanes</span><span class="p">,</span> <span class="n">profiles</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_attachment</span><span class="p">(</span>
+    <span class="n">endpoint</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">connector_lanes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span>
+    <span class="n">lengths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
+    <span class="n">lanes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">departure</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_Attachment</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">&quot;@link&quot;</span> <span class="ow">in</span> <span class="n">endpoint</span><span class="p">:</span>
+        <span class="n">link_id</span> <span class="o">=</span> <span class="n">endpoint</span><span class="p">[</span><span class="s2">&quot;@link&quot;</span><span class="p">]</span>
+        <span class="n">reference_key</span> <span class="o">=</span> <span class="s2">&quot;fromLanes&quot;</span> <span class="k">if</span> <span class="n">departure</span> <span class="k">else</span> <span class="s2">&quot;toLanes&quot;</span>
+        <span class="n">lane_pairs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">connector_lane</span><span class="p">,</span> <span class="n">lane</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">connector_lanes</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">references</span> <span class="o">=</span> <span class="p">(</span><span class="n">lane</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">reference_key</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;objectRef&quot;</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">references</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                <span class="n">references</span> <span class="o">=</span> <span class="p">[</span><span class="n">references</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">reference</span> <span class="ow">in</span> <span class="n">references</span><span class="p">:</span>
+                <span class="n">referenced_link</span><span class="p">,</span> <span class="n">lane_number</span> <span class="o">=</span> <span class="n">reference</span><span class="p">[</span><span class="s2">&quot;@key&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">referenced_link</span> <span class="o">!=</span> <span class="n">link_id</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;Lane reference </span><span class="si">{</span><span class="n">reference</span><span class="p">[</span><span class="s1">&#39;@key&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> is outside link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">.&quot;</span>
+                    <span class="p">)</span>
+                <span class="n">lane_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">lane_number</span><span class="p">),</span> <span class="n">connector_lane</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">link_id</span><span class="p">,</span> <span class="n">first_lane</span> <span class="o">=</span> <span class="n">endpoint</span><span class="p">[</span><span class="s2">&quot;@lane&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="n">lane_pairs</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">first_lane</span><span class="p">)</span> <span class="o">+</span> <span class="n">index</span><span class="p">,</span> <span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">connector_lanes</span><span class="p">))</span>
+        <span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">link_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lengths</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+    <span class="n">lane_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">lane_pairs</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">number</span> <span class="o">&lt;=</span> <span class="n">lane_count</span> <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">lane_pairs</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid lane references on link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Vissim counts from the right. GMNS counts from the left in the travel direction.</span>
+    <span class="n">gmns_pairs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">lane_count</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">number</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">connector_lanes</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">connector_lane</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">connector_lane</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">lane_pairs</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">departure</span><span class="p">:</span>
+        <span class="n">gmns_pairs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">connector_lane</span><span class="p">,</span> <span class="n">number</span><span class="p">)</span> <span class="k">for</span> <span class="n">number</span><span class="p">,</span> <span class="n">connector_lane</span> <span class="ow">in</span> <span class="n">gmns_pairs</span>
+        <span class="p">)</span>
+
+    <span class="n">length_m</span> <span class="o">=</span> <span class="n">lengths</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span>
+    <span class="n">station_m</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">endpoint</span><span class="p">[</span><span class="s2">&quot;@pos&quot;</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="o">-</span><span class="n">STATION_TOLERANCE_M</span> <span class="o">&lt;=</span> <span class="n">station_m</span> <span class="o">&lt;=</span> <span class="n">length_m</span> <span class="o">+</span> <span class="n">STATION_TOLERANCE_M</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Station </span><span class="si">{</span><span class="n">station_m</span><span class="si">}</span><span class="s2"> m is outside link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">length_m</span><span class="si">}</span><span class="s2"> m).&quot;</span>
+        <span class="p">)</span>
+
+    <span class="c1"># A departure at the origin or arrival at the end still needs a section on</span>
+    <span class="c1"># its travel side of the node. Reserve up to one millimetre in those cases.</span>
+    <span class="n">margin</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">STATION_TOLERANCE_M</span><span class="p">,</span> <span class="n">length_m</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">station_m</span> <span class="o">&lt;=</span> <span class="n">margin</span><span class="p">:</span>
+        <span class="n">station_m</span> <span class="o">=</span> <span class="n">margin</span> <span class="k">if</span> <span class="n">departure</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="k">elif</span> <span class="n">station_m</span> <span class="o">&gt;=</span> <span class="n">length_m</span> <span class="o">-</span> <span class="n">margin</span><span class="p">:</span>
+        <span class="n">station_m</span> <span class="o">=</span> <span class="n">length_m</span> <span class="k">if</span> <span class="n">departure</span> <span class="k">else</span> <span class="n">length_m</span> <span class="o">-</span> <span class="n">margin</span>
+
+    <span class="k">return</span> <span class="n">_Attachment</span><span class="p">((</span><span class="n">link_id</span><span class="p">,</span> <span class="n">station_m</span><span class="p">),</span> <span class="n">gmns_pairs</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_connectors</span><span class="p">(</span>
+    <span class="n">links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span> <span class="n">lengths</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">lanes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">_Attachment</span><span class="p">,</span> <span class="n">_Attachment</span><span class="p">]]:</span>
+    <span class="n">connectors</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="s2">&quot;fromLinkEndPt&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">link</span> <span class="ow">and</span> <span class="s2">&quot;toLinkEndPt&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">link</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;fromLinkEndPt&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;toLinkEndPt&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Vissim connector </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> needs both endpoint attachments.&quot;</span>
+            <span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">_read_attachment</span><span class="p">(</span>
+                <span class="n">link</span><span class="p">[</span><span class="s2">&quot;fromLinkEndPt&quot;</span><span class="p">],</span> <span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">],</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">lanes</span><span class="p">,</span> <span class="n">departure</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">_read_attachment</span><span class="p">(</span>
+                <span class="n">link</span><span class="p">[</span><span class="s2">&quot;toLinkEndPt&quot;</span><span class="p">],</span> <span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">],</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">lanes</span><span class="p">,</span> <span class="n">departure</span><span class="o">=</span><span class="kc">False</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid Vissim connector </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="n">links</span><span class="p">[</span><span class="n">connected_id</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@isPedArea&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span>
+            <span class="k">for</span> <span class="n">connected_id</span> <span class="ow">in</span> <span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">start</span><span class="o">.</span><span class="n">port</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">end</span><span class="o">.</span><span class="n">port</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Vissim connector </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> references a pedestrian area.&quot;</span>
+            <span class="p">)</span>
+        <span class="n">connectors</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">connectors</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_root_port</span><span class="p">(</span><span class="n">port</span><span class="p">:</span> <span class="n">Port</span><span class="p">,</span> <span class="n">parents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Port</span><span class="p">,</span> <span class="n">Port</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Port</span><span class="p">:</span>
+    <span class="k">while</span> <span class="n">port</span> <span class="ow">in</span> <span class="n">parents</span><span class="p">:</span>
+        <span class="n">parent</span> <span class="o">=</span> <span class="n">parents</span><span class="p">[</span><span class="n">port</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">parent</span> <span class="ow">in</span> <span class="n">parents</span><span class="p">:</span>
+            <span class="n">parents</span><span class="p">[</span><span class="n">port</span><span class="p">]</span> <span class="o">=</span> <span class="n">parents</span><span class="p">[</span><span class="n">parent</span><span class="p">]</span>
+        <span class="n">port</span> <span class="o">=</span> <span class="n">parents</span><span class="p">[</span><span class="n">port</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">port</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_map_reference</span><span class="p">(</span><span class="n">parameters</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MapReference</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">map_x</span><span class="p">,</span> <span class="n">map_y</span><span class="p">,</span> <span class="n">net_x</span><span class="p">,</span> <span class="n">net_y</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">float</span><span class="p">(</span><span class="n">parameters</span><span class="p">[</span><span class="n">point</span><span class="p">][</span><span class="n">axis</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;refPointMap&quot;</span><span class="p">,</span> <span class="s2">&quot;refPointNet&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;@x&quot;</span><span class="p">,</span> <span class="s2">&quot;@y&quot;</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">reference</span> <span class="o">=</span> <span class="p">(</span><span class="n">map_x</span><span class="p">,</span> <span class="n">map_y</span><span class="p">,</span> <span class="n">net_x</span><span class="p">,</span> <span class="n">net_y</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">reference</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">map_x</span><span class="p">,</span> <span class="n">map_y</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
+            <span class="n">net_x</span><span class="p">,</span>
+            <span class="n">net_y</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">longitude</span><span class="p">,</span> <span class="n">latitude</span> <span class="o">=</span> <span class="n">cvt_vissim_to_wgs1984</span><span class="p">(</span><span class="n">net_x</span><span class="p">,</span> <span class="n">net_y</span><span class="p">,</span> <span class="o">*</span><span class="n">reference</span><span class="p">)</span>
+        <span class="k">if</span> <span class="o">-</span><span class="mi">180</span> <span class="o">&lt;=</span> <span class="n">longitude</span> <span class="o">&lt;=</span> <span class="mi">180</span> <span class="ow">and</span> <span class="o">-</span><span class="mi">90</span> <span class="o">&lt;</span> <span class="n">latitude</span> <span class="o">&lt;</span> <span class="mi">90</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">reference</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OverflowError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_append_inpx_fields</span><span class="p">(</span>
+    <span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>
+    <span class="n">links</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">],</span>
+    <span class="n">lanes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]],</span>
+    <span class="n">shapes</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">LineString</span><span class="p">],</span>
+    <span class="n">reference</span><span class="p">:</span> <span class="n">MapReference</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Attach each source link and lane&#39;s attributes to its GMNS sections.&quot;&quot;&quot;</span>
+    <span class="n">link_columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">TABLE_COLUMNS</span><span class="p">[</span><span class="s2">&quot;link&quot;</span><span class="p">])</span> <span class="o">|</span> <span class="p">{</span><span class="s2">&quot;num_lanes&quot;</span><span class="p">,</span> <span class="s2">&quot;geom&quot;</span><span class="p">}</span>
+    <span class="n">lane_columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">TABLE_COLUMNS</span><span class="p">[</span><span class="s2">&quot;lane&quot;</span><span class="p">])</span> <span class="o">|</span> <span class="p">{</span><span class="s2">&quot;lane_index&quot;</span><span class="p">,</span> <span class="s2">&quot;geom&quot;</span><span class="p">}</span>
+    <span class="n">source_links</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">source_lanes</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">lane_definitions</span> <span class="o">=</span> <span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span>
+        <span class="n">lane_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lane_definitions</span><span class="p">)</span>
+        <span class="n">centerline</span> <span class="o">=</span> <span class="n">shapes</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span>
+        <span class="n">geometries</span> <span class="o">=</span> <span class="n">_offset_lane_geometries</span><span class="p">(</span>
+            <span class="n">centerline</span><span class="p">,</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">lane</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@width&quot;</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">lane</span> <span class="ow">in</span> <span class="n">lane_definitions</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">lane_num</span><span class="p">,</span> <span class="n">geometry</span> <span class="ow">in</span> <span class="n">geometries</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">geometry</span><span class="o">.</span><span class="n">is_empty</span><span class="p">:</span>
+                <span class="n">geometry</span> <span class="o">=</span> <span class="n">centerline</span>
+            <span class="k">if</span> <span class="n">reference</span><span class="p">:</span>
+                <span class="n">geometry</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">(</span>
+                    <span class="p">[</span>
+                        <span class="n">cvt_vissim_to_wgs1984</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">reference</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">geometry</span><span class="o">.</span><span class="n">coords</span>
+                    <span class="p">]</span>
+                <span class="p">)</span>
+            <span class="n">geometries</span><span class="p">[</span><span class="n">lane_num</span><span class="p">]</span> <span class="o">=</span> <span class="n">geometry</span>
+
+        <span class="n">link_geometry</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">geometries</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">lane_count</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">linemerge</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">geometries</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+        <span class="p">)</span>
+        <span class="n">source_links</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">source_fields</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="n">link_columns</span><span class="p">)</span>
+        <span class="n">source_links</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">num_lanes</span><span class="o">=</span><span class="n">lane_count</span><span class="p">,</span> <span class="n">geom</span><span class="o">=</span><span class="n">link_geometry</span><span class="o">.</span><span class="n">wkt</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">lane_index</span><span class="p">,</span> <span class="n">lane</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lane_definitions</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="n">lane_num</span> <span class="o">=</span> <span class="n">lane_count</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">lane_index</span>
+            <span class="n">attributes</span> <span class="o">=</span> <span class="n">source_fields</span><span class="p">(</span><span class="n">lane</span><span class="p">,</span> <span class="n">lane_columns</span><span class="p">)</span>
+            <span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">lane_index</span><span class="o">=</span><span class="n">lane_index</span><span class="p">,</span> <span class="n">geom</span><span class="o">=</span><span class="n">geometries</span><span class="p">[</span><span class="n">lane_num</span><span class="p">]</span><span class="o">.</span><span class="n">wkt</span><span class="p">)</span>
+            <span class="n">source_lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">,</span> <span class="n">lane_num</span><span class="p">]</span> <span class="o">=</span> <span class="n">attributes</span>
+
+    <span class="n">link_table</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;link&quot;</span><span class="p">]</span>
+    <span class="n">lane_table</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;lane&quot;</span><span class="p">]</span>
+    <span class="n">source_link_by_section</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="nb">zip</span><span class="p">(</span><span class="n">link_table</span><span class="p">[</span><span class="s2">&quot;link_id&quot;</span><span class="p">],</span> <span class="n">link_table</span><span class="p">[</span><span class="s2">&quot;vissim_link_id&quot;</span><span class="p">])</span>
+    <span class="p">)</span>
+    <span class="n">link_metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">source_links</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span> <span class="k">for</span> <span class="n">link_id</span> <span class="ow">in</span> <span class="n">link_table</span><span class="p">[</span><span class="s2">&quot;vissim_link_id&quot;</span><span class="p">]]</span>
+    <span class="p">)</span>
+    <span class="n">source_lane_columns</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span>
+        <span class="n">key</span> <span class="k">for</span> <span class="n">attributes</span> <span class="ow">in</span> <span class="n">source_lanes</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">attributes</span>
+    <span class="p">)</span>
+    <span class="n">lane_metadata</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">source_lanes</span><span class="p">[</span><span class="n">source_link_by_section</span><span class="p">[</span><span class="n">link_id</span><span class="p">],</span> <span class="n">lane_num</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">lane_num</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lane_table</span><span class="p">[</span><span class="s2">&quot;link_id&quot;</span><span class="p">],</span> <span class="n">lane_table</span><span class="p">[</span><span class="s2">&quot;lane_num&quot;</span><span class="p">])</span>
+        <span class="p">],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">source_lane_columns</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;link&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">link_table</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">link_metadata</span><span class="p">)</span>
+    <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;lane&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">lane_table</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lane_metadata</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_tables</span><span class="p">(</span><span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span> <span class="n">destination</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">destination</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">ExitStack</span><span class="p">()</span> <span class="k">as</span> <span class="n">rollback</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">destination</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv&quot;</span>
+            <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">csv_file</span><span class="p">:</span>
+                <span class="n">rollback</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">unlink</span><span class="p">,</span> <span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">table</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">csv_file</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">rollback</span><span class="o">.</span><span class="n">pop_all</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="vissim_gmns">
+<a class="viewcode-back" href="../../../pages/api/vissim2gmns.vissim_gmns.html#vissim2gmns.vissim_gmns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">vissim_gmns</span><span class="p">(</span>
+    <span class="n">filename_inpx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">inc_fields</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate GMNS network tables from a Vissim INPX network.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        filename_inpx: Source INPX file.</span>
+<span class="sd">        output_dir: CSV destination. Defaults to the ``gmns_output`` subfolder</span>
+<span class="sd">            of the INPX file&#39;s directory. Pass an empty string for an in-memory</span>
+<span class="sd">            export. The CSV filenames must be available in the destination.</span>
+<span class="sd">        inc_fields: Append INPX attributes to the tables that have matching</span>
+<span class="sd">            source objects. The link and lane tables also include unsplit</span>
+<span class="sd">            source geometries. Nested attributes are serialized as JSON.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        DataFrames keyed by ``node``, ``link``, ``lane``, ``movement``, and</span>
+<span class="sd">        ``config``, plus the optional tables listed below. Each key is the</span>
+<span class="sd">        CSV filename stem. The configuration records the CRS and units.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">        A numbered ``signalController`` creates all six signal tables, even</span>
+<span class="sd">        when some have zero rows. Detector records can also create a</span>
+<span class="sd">        header-only ``location.csv`` when every location is skipped.</span>
+
+<span class="sd">        .. list-table:: INPX records that populate optional GMNS tables</span>
+<span class="sd">           :header-rows: 1</span>
+<span class="sd">           :widths: 28 72</span>
+
+<span class="sd">           * - GMNS table</span>
+<span class="sd">             - INPX records and conditions for rows</span>
+<span class="sd">           * - ``signal_controller.csv``</span>
+<span class="sd">             - Numbered ``signalControllers/signalController`` records,</span>
+<span class="sd">               including inactive controllers.</span>
+<span class="sd">           * - ``signal_timing_plan.csv``</span>
+<span class="sd">             - Active ``signalController`` records supply plans from embedded</span>
+<span class="sd">               Vissig data or referenced ``.sig`` or ``.prbc`` files. The</span>
+<span class="sd">               controller&#39;s own INPX timing attributes supply the fallback.</span>
+<span class="sd">           * - ``signal_timing_phase.csv``</span>
+<span class="sd">             - Controller ``sgs/signalGroup`` or ``sGs/signalGroup`` records,</span>
+<span class="sd">               phases from loaded plans, and groups referenced by valid heads.</span>
+<span class="sd">           * - ``signal_phase_mvmt.csv``</span>
+<span class="sd">             - ``signalHeads/signalHead`` with a valid controller group</span>
+<span class="sd">               reference in ``@sg`` and a resolvable position. Road heads</span>
+<span class="sd">               bind phases to movements, and pedestrian heads bind to links.</span>
+<span class="sd">           * - ``signal_coordination.csv``</span>
+<span class="sd">             - Timing plans with a valid offset from ``signalController``</span>
+<span class="sd">               attributes or the loaded timing program.</span>
+<span class="sd">           * - ``signal_detector.csv``</span>
+<span class="sd">             - ``detectors/detector`` with a controller and port assignment</span>
+<span class="sd">               (``@sc`` and ``@portNo``) that resolves to an exported phase.</span>
+<span class="sd">               The detector needs a valid length (zero by default) and a</span>
+<span class="sd">               downstream head for the same controller and lane.</span>
+<span class="sd">           * - ``location.csv``</span>
+<span class="sd">             - Resolvable ``detector``, ``stopSign``, ``priorityRule``,</span>
+<span class="sd">               ``parkingLot``, ``ptStop``, ``dataCollectionPoint``,</span>
+<span class="sd">               ``desSpeedDecision``, and ``reducedSpeedArea`` records, plus</span>
+<span class="sd">               ``start`` and ``end`` positions on ``vehicleTravelTimeMeasurement``.</span>
+<span class="sd">               Detector locations are available independently of signal plans.</span>
+<span class="sd">           * - ``zone.csv``</span>
+<span class="sd">             - Numbered ``zones/zone`` records and positive ``@zone`` values</span>
+<span class="sd">               from parking lots that have a resolvable location.</span>
+<span class="sd">           * - ``segment.csv``</span>
+<span class="sd">             - ``desSpeedDecision`` and ``reducedSpeedArea`` records linked</span>
+<span class="sd">               to ``desSpeedDistribution`` records. The same median speed</span>
+<span class="sd">               must apply to every lane and defined vehicle type throughout</span>
+<span class="sd">               the simulation. A segment row records a local speed override.</span>
+<span class="sd">               Full-section values can populate ``link.free_speed``.</span>
+<span class="sd">           * - ``use_definition.csv``</span>
+<span class="sd">             - ``vehicleTypes/vehicleType`` records with a valid</span>
+<span class="sd">               ``persons_per_vehicle`` and passenger-car equivalent (``pce``),</span>
+<span class="sd">               including values stored as user-defined attributes.</span>
+<span class="sd">           * - ``use_group.csv``</span>
+<span class="sd">             - ``vehicleClasses/vehicleClass`` records with one or more member</span>
+<span class="sd">               types in ``vehTypes``. Each member must have an exported use</span>
+<span class="sd">               definition.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        FileNotFoundError: The source INPX file is missing.</span>
+<span class="sd">        ValueError: The source network has no links or has invalid topology.</span>
+<span class="sd">        FileExistsError: A destination CSV already exists.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">source</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filename_inpx</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Vissim INPX file not found: </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">inpx_data</span> <span class="o">=</span> <span class="n">_read_inpx_network</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+    <span class="n">links</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">link</span><span class="p">[</span><span class="s2">&quot;@no&quot;</span><span class="p">]:</span> <span class="n">link</span>
+        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">_inpx_records</span><span class="p">(</span><span class="n">inpx_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;links&quot;</span><span class="p">),</span> <span class="s2">&quot;link&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@no&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">links</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No Vissim links found in </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+    <span class="n">level_heights</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">level</span><span class="p">[</span><span class="s2">&quot;@no&quot;</span><span class="p">]:</span> <span class="n">height</span>
+        <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">_inpx_records</span><span class="p">(</span><span class="n">inpx_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;levels&quot;</span><span class="p">),</span> <span class="s2">&quot;level&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@no&quot;</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="p">(</span>
+            <span class="n">height</span> <span class="o">:=</span> <span class="n">_number</span><span class="p">(</span>
+                <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@zCoord&quot;</span><span class="p">,</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@height&quot;</span><span class="p">)),</span> <span class="n">minimum</span><span class="o">=-</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="p">}</span>
+    <span class="n">shapes</span><span class="p">,</span> <span class="n">lanes</span><span class="p">,</span> <span class="n">profiles</span> <span class="o">=</span> <span class="n">_read_links</span><span class="p">(</span><span class="n">links</span><span class="p">,</span> <span class="n">level_heights</span><span class="p">)</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="n">shape</span><span class="o">.</span><span class="n">length</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">shapes</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">lane_counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">lane_list</span><span class="p">)</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">lane_list</span> <span class="ow">in</span> <span class="n">lanes</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">pedestrian_links</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">link_id</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">link</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@isPedArea&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span>
+    <span class="p">}</span>
+    <span class="n">connectors</span> <span class="o">=</span> <span class="n">_read_connectors</span><span class="p">(</span><span class="n">links</span><span class="p">,</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">lanes</span><span class="p">)</span>
+    <span class="n">controllers</span><span class="p">,</span> <span class="n">signal_heads</span> <span class="o">=</span> <span class="n">read_signal_heads</span><span class="p">(</span>
+        <span class="n">inpx_data</span><span class="p">,</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">lane_counts</span><span class="p">,</span> <span class="n">pedestrian_links</span><span class="p">,</span> <span class="n">STATION_TOLERANCE_M</span>
+    <span class="p">)</span>
+    <span class="n">locations</span> <span class="o">=</span> <span class="n">read_locations</span><span class="p">(</span>
+        <span class="n">inpx_data</span><span class="p">,</span> <span class="n">lengths</span><span class="p">,</span> <span class="n">lane_counts</span><span class="p">,</span> <span class="n">pedestrian_links</span><span class="p">,</span> <span class="n">STATION_TOLERANCE_M</span>
+    <span class="p">)</span>
+    <span class="n">stations</span> <span class="o">=</span> <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="p">{</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">length</span><span class="p">}</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">length</span> <span class="ow">in</span> <span class="n">lengths</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">parents</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Port</span><span class="p">,</span> <span class="n">Port</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># An INPX attachment identifies the node shared by the connector and its</span>
+    <span class="c1"># neighbor. Coincident coordinates alone do not imply a connection.</span>
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="ow">in</span> <span class="n">connectors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">attachment</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">start</span><span class="p">),</span> <span class="p">(</span><span class="n">lengths</span><span class="p">[</span><span class="n">link_id</span><span class="p">],</span> <span class="n">end</span><span class="p">)):</span>
+            <span class="n">attached_link</span><span class="p">,</span> <span class="n">station</span> <span class="o">=</span> <span class="n">attachment</span><span class="o">.</span><span class="n">port</span>
+            <span class="n">stations</span><span class="p">[</span><span class="n">attached_link</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
+            <span class="n">port_root</span> <span class="o">=</span> <span class="n">_root_port</span><span class="p">((</span><span class="n">link_id</span><span class="p">,</span> <span class="n">endpoint</span><span class="p">),</span> <span class="n">parents</span><span class="p">)</span>
+            <span class="n">attached_root</span> <span class="o">=</span> <span class="n">_root_port</span><span class="p">(</span><span class="n">attachment</span><span class="o">.</span><span class="n">port</span><span class="p">,</span> <span class="n">parents</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">port_root</span> <span class="o">!=</span> <span class="n">attached_root</span><span class="p">:</span>
+                <span class="n">parents</span><span class="p">[</span><span class="n">port_root</span><span class="p">]</span> <span class="o">=</span> <span class="n">attached_root</span>
+
+    <span class="k">for</span> <span class="n">head</span> <span class="ow">in</span> <span class="n">signal_heads</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">head</span><span class="o">.</span><span class="n">lane_num</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">stations</span><span class="p">[</span><span class="n">head</span><span class="o">.</span><span class="n">link_id</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">station_m</span><span class="p">)</span>
+
+    <span class="n">controls</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">location</span> <span class="ow">in</span> <span class="n">locations</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">control</span> <span class="o">:=</span> <span class="n">location_control</span><span class="p">(</span><span class="n">location</span><span class="p">,</span> <span class="n">controllers</span><span class="p">):</span>
+            <span class="n">length</span> <span class="o">=</span> <span class="n">lengths</span><span class="p">[</span><span class="n">location</span><span class="o">.</span><span class="n">link_id</span><span class="p">]</span>
+            <span class="n">margin</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">STATION_TOLERANCE_M</span><span class="p">,</span> <span class="n">length</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+            <span class="n">station</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">location</span><span class="o">.</span><span class="n">station_m</span><span class="p">,</span> <span class="n">margin</span><span class="p">),</span> <span class="n">length</span> <span class="o">-</span> <span class="n">margin</span><span class="p">)</span>
+            <span class="n">stations</span><span class="p">[</span><span class="n">location</span><span class="o">.</span><span class="n">link_id</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
+            <span class="n">controls</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">location</span><span class="p">,</span> <span class="n">station</span><span class="p">,</span> <span class="n">control</span><span class="p">))</span>
+
+    <span class="n">parameters</span> <span class="o">=</span> <span class="n">inpx_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;netPara&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">reference</span> <span class="o">=</span> <span class="n">_map_reference</span><span class="p">(</span><span class="n">parameters</span><span class="p">)</span>
+    <span class="n">gradient_from_z</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@linkGradBas&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;ZCOORDINATES&quot;</span>
+        <span class="ow">or</span> <span class="n">parameters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@useGradFromZCoord&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span>
+    <span class="p">)</span>
+    <span class="n">link_udas</span> <span class="o">=</span> <span class="n">uda_names</span><span class="p">(</span><span class="n">inpx_data</span><span class="p">,</span> <span class="s2">&quot;LINK&quot;</span><span class="p">)</span>
+    <span class="n">cuts_by_link</span> <span class="o">=</span> <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">cuts</span><span class="p">)</span> <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">cuts</span> <span class="ow">in</span> <span class="n">stations</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">node_ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Port</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">node_coordinates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">local_coordinates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">node_rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">cuts</span> <span class="ow">in</span> <span class="n">cuts_by_link</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">station</span> <span class="ow">in</span> <span class="n">cuts</span><span class="p">:</span>
+            <span class="n">port</span> <span class="o">=</span> <span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">station</span><span class="p">)</span>
+            <span class="n">root</span> <span class="o">=</span> <span class="n">_root_port</span><span class="p">(</span><span class="n">port</span><span class="p">,</span> <span class="n">parents</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">root</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">node_ids</span><span class="p">:</span>
+                <span class="n">root_link</span><span class="p">,</span> <span class="n">root_station</span> <span class="o">=</span> <span class="n">root</span>
+                <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">shapes</span><span class="p">[</span><span class="n">root_link</span><span class="p">]</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">root_station</span><span class="p">)</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+                <span class="n">node_id</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">node_coordinates</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+                <span class="n">node_ids</span><span class="p">[</span><span class="n">root</span><span class="p">]</span> <span class="o">=</span> <span class="n">node_id</span>
+                <span class="n">local_coordinates</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+                <span class="n">node_coordinates</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="n">cvt_vissim_to_wgs1984</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">reference</span><span class="p">)</span> <span class="k">if</span> <span class="n">reference</span> <span class="k">else</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+                <span class="p">)</span>
+                <span class="n">node_x</span><span class="p">,</span> <span class="n">node_y</span> <span class="o">=</span> <span class="n">node_coordinates</span><span class="p">[</span><span class="n">node_id</span><span class="p">]</span>
+                <span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;node_id&quot;</span><span class="p">:</span> <span class="n">node_id</span><span class="p">,</span> <span class="s2">&quot;x_coord&quot;</span><span class="p">:</span> <span class="n">node_x</span><span class="p">,</span> <span class="s2">&quot;y_coord&quot;</span><span class="p">:</span> <span class="n">node_y</span><span class="p">}</span>
+                <span class="k">if</span> <span class="n">root_link</span> <span class="ow">in</span> <span class="n">profiles</span><span class="p">:</span>
+                    <span class="n">row</span><span class="p">[</span><span class="s2">&quot;z_coord&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">profiles</span><span class="p">[</span><span class="n">root_link</span><span class="p">]</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">root_station</span><span class="p">)</span><span class="o">.</span><span class="n">z</span>
+                <span class="k">if</span> <span class="n">inc_fields</span><span class="p">:</span>
+                    <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">vissim_link_id</span><span class="o">=</span><span class="n">root_link</span><span class="p">,</span> <span class="n">vissim_link_pos_m</span><span class="o">=</span><span class="n">root_station</span><span class="p">)</span>
+                <span class="n">node_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+            <span class="n">node_ids</span><span class="p">[</span><span class="n">port</span><span class="p">]</span> <span class="o">=</span> <span class="n">node_ids</span><span class="p">[</span><span class="n">root</span><span class="p">]</span>
+
+    <span class="n">link_rows</span><span class="p">,</span> <span class="n">lane_rows</span><span class="p">,</span> <span class="n">movement_rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">incoming</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Port</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">outgoing</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Port</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">cuts</span> <span class="ow">in</span> <span class="n">cuts_by_link</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">lane_count</span> <span class="o">=</span> <span class="n">lane_counts</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span>
+        <span class="n">is_pedestrian_area</span> <span class="o">=</span> <span class="n">link_id</span> <span class="ow">in</span> <span class="n">pedestrian_links</span>
+        <span class="n">source_link_fields</span> <span class="o">=</span> <span class="n">link_fields</span><span class="p">(</span><span class="n">links</span><span class="p">[</span><span class="n">link_id</span><span class="p">],</span> <span class="n">link_udas</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">widths</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">lane</span><span class="p">[</span><span class="s2">&quot;@width&quot;</span><span class="p">])</span> <span class="k">if</span> <span class="s2">&quot;@width&quot;</span> <span class="ow">in</span> <span class="n">lane</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="k">for</span> <span class="n">lane</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">])</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+                <span class="n">width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">width</span><span class="p">)</span> <span class="ow">or</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">width</span> <span class="ow">in</span> <span class="n">widths</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Lane widths must be finite and non-negative.&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;Vissim link </span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2"> has an invalid lane width.&quot;</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">start_m</span><span class="p">,</span> <span class="n">end_m</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">cuts</span><span class="p">,</span> <span class="n">cuts</span><span class="p">[</span><span class="mi">1</span><span class="p">:])):</span>
+            <span class="n">from_port</span><span class="p">,</span> <span class="n">to_port</span> <span class="o">=</span> <span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">start_m</span><span class="p">),</span> <span class="p">(</span><span class="n">link_id</span><span class="p">,</span> <span class="n">end_m</span><span class="p">)</span>
+            <span class="n">from_node</span><span class="p">,</span> <span class="n">to_node</span> <span class="o">=</span> <span class="n">node_ids</span><span class="p">[</span><span class="n">from_port</span><span class="p">],</span> <span class="n">node_ids</span><span class="p">[</span><span class="n">to_port</span><span class="p">]</span>
+            <span class="n">section_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">link_id</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">]&quot;</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cuts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">link_id</span>
+            <span class="n">line</span> <span class="o">=</span> <span class="n">substring</span><span class="p">(</span><span class="n">shapes</span><span class="p">[</span><span class="n">link_id</span><span class="p">],</span> <span class="n">start_m</span><span class="p">,</span> <span class="n">end_m</span><span class="p">)</span>
+            <span class="n">coordinates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">coords</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">reference</span><span class="p">:</span>
+                <span class="n">coordinates</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="n">cvt_vissim_to_wgs1984</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">*</span><span class="n">reference</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">coordinates</span>
+                <span class="p">]</span>
+
+            <span class="c1"># Connector shapes can start at a lane centerline away from the node.</span>
+            <span class="k">if</span> <span class="n">coordinates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">node_coordinates</span><span class="p">[</span><span class="n">from_node</span><span class="p">]:</span>
+                <span class="n">coordinates</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">node_coordinates</span><span class="p">[</span><span class="n">from_node</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">coordinates</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">node_coordinates</span><span class="p">[</span><span class="n">to_node</span><span class="p">]:</span>
+                <span class="n">coordinates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node_coordinates</span><span class="p">[</span><span class="n">to_node</span><span class="p">])</span>
+
+            <span class="n">link_row</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s2">&quot;link_id&quot;</span><span class="p">:</span> <span class="n">section_id</span><span class="p">,</span>
+                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">links</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span>
+                <span class="s2">&quot;from_node_id&quot;</span><span class="p">:</span> <span class="n">from_node</span><span class="p">,</span>
+                <span class="s2">&quot;to_node_id&quot;</span><span class="p">:</span> <span class="n">to_node</span><span class="p">,</span>
+                <span class="s2">&quot;directed&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="s2">&quot;dir_flag&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">&quot;length&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">end_m</span> <span class="o">-</span> <span class="n">start_m</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span>
+                <span class="s2">&quot;lanes&quot;</span><span class="p">:</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">is_pedestrian_area</span> <span class="k">else</span> <span class="n">lane_count</span><span class="p">,</span>
+                <span class="s2">&quot;geometry&quot;</span><span class="p">:</span> <span class="n">LineString</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span><span class="o">.</span><span class="n">wkt</span><span class="p">,</span>
+                <span class="s2">&quot;vissim_link_id&quot;</span><span class="p">:</span> <span class="n">link_id</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">source_link_fields</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="k">if</span> <span class="n">link_id</span> <span class="ow">in</span> <span class="n">profiles</span> <span class="ow">and</span> <span class="p">(</span><span class="n">gradient_from_z</span> <span class="ow">or</span> <span class="n">link_row</span><span class="p">[</span><span class="s2">&quot;grade&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+                <span class="n">profile</span> <span class="o">=</span> <span class="n">profiles</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span>
+                <span class="n">gain</span> <span class="o">=</span> <span class="n">profile</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">end_m</span><span class="p">)</span><span class="o">.</span><span class="n">z</span> <span class="o">-</span> <span class="n">profile</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">start_m</span><span class="p">)</span><span class="o">.</span><span class="n">z</span>
+                <span class="n">link_row</span><span class="p">[</span><span class="s2">&quot;grade&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">_number</span><span class="p">(</span>
+                    <span class="mi">100</span> <span class="o">*</span> <span class="n">gain</span> <span class="o">/</span> <span class="p">(</span><span class="n">end_m</span> <span class="o">-</span> <span class="n">start_m</span><span class="p">),</span> <span class="n">minimum</span><span class="o">=-</span><span class="mi">100</span><span class="p">,</span> <span class="n">maximum</span><span class="o">=</span><span class="mi">100</span>
+                <span class="p">)</span>
+            <span class="n">link_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">link_row</span><span class="p">)</span>
+            <span class="n">outgoing</span><span class="p">[</span><span class="n">from_port</span><span class="p">]</span> <span class="o">=</span> <span class="n">section_id</span>
+            <span class="n">incoming</span><span class="p">[</span><span class="n">to_port</span><span class="p">]</span> <span class="o">=</span> <span class="n">section_id</span>
+            <span class="k">if</span> <span class="n">is_pedestrian_area</span><span class="p">:</span>
+                <span class="c1"># Viswalk uses these widths to define the extent of the area.</span>
+                <span class="n">link_row</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;facility_type&quot;</span><span class="p">,</span> <span class="s2">&quot;pedestrian_area&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="s2">&quot;row_width&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">link_row</span> <span class="ow">and</span> <span class="kc">None</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">widths</span><span class="p">:</span>
+                    <span class="n">link_row</span><span class="p">[</span><span class="s2">&quot;row_width&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+                        <span class="n">width</span> <span class="k">for</span> <span class="n">width</span> <span class="ow">in</span> <span class="n">widths</span> <span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                    <span class="p">)</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">lane_number</span><span class="p">,</span> <span class="n">width</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">widths</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+                <span class="n">vissim_lane</span> <span class="o">=</span> <span class="n">lane_count</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">lane_number</span>
+                <span class="n">lane_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="p">{</span>
+                        <span class="s2">&quot;lane_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">section_id</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">vissim_lane</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;link_id&quot;</span><span class="p">:</span> <span class="n">section_id</span><span class="p">,</span>
+                        <span class="s2">&quot;lane_num&quot;</span><span class="p">:</span> <span class="n">lane_number</span><span class="p">,</span>
+                        <span class="s2">&quot;width&quot;</span><span class="p">:</span> <span class="n">width</span><span class="p">,</span>
+                        <span class="o">**</span><span class="n">lane_fields</span><span class="p">(</span><span class="n">lanes</span><span class="p">[</span><span class="n">link_id</span><span class="p">][</span><span class="n">vissim_lane</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span>
+                    <span class="p">}</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="n">index</span><span class="p">:</span>
+                    <span class="n">movement_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="p">(</span>
+                            <span class="n">from_node</span><span class="p">,</span>
+                            <span class="n">incoming</span><span class="p">[</span><span class="n">from_port</span><span class="p">],</span>
+                            <span class="n">lane_number</span><span class="p">,</span>
+                            <span class="n">section_id</span><span class="p">,</span>
+                            <span class="n">lane_number</span><span class="p">,</span>
+                            <span class="s2">&quot;thru&quot;</span><span class="p">,</span>
+                            <span class="kc">None</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">link_id</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="ow">in</span> <span class="n">connectors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">movements</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">incoming</span><span class="p">[</span><span class="n">start</span><span class="o">.</span><span class="n">port</span><span class="p">],</span> <span class="n">outgoing</span><span class="p">[</span><span class="n">link_id</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span>
+            <span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">incoming</span><span class="p">[</span><span class="n">link_id</span><span class="p">,</span> <span class="n">lengths</span><span class="p">[</span><span class="n">link_id</span><span class="p">]],</span> <span class="n">outgoing</span><span class="p">[</span><span class="n">end</span><span class="o">.</span><span class="n">port</span><span class="p">]),</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">attachment</span><span class="p">,</span> <span class="n">inbound</span><span class="p">,</span> <span class="n">outbound</span> <span class="ow">in</span> <span class="n">movements</span><span class="p">:</span>
+            <span class="n">movement_rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                <span class="p">(</span>
+                    <span class="n">node_ids</span><span class="p">[</span><span class="n">attachment</span><span class="o">.</span><span class="n">port</span><span class="p">],</span>
+                    <span class="n">inbound</span><span class="p">,</span>
+                    <span class="n">from_lane</span><span class="p">,</span>
+                    <span class="n">outbound</span><span class="p">,</span>
+                    <span class="n">to_lane</span><span class="p">,</span>
+                    <span class="kc">None</span><span class="p">,</span>
+                    <span class="n">link_id</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">from_lane</span><span class="p">,</span> <span class="n">to_lane</span> <span class="ow">in</span> <span class="n">attachment</span><span class="o">.</span><span class="n">lane_pairs</span>
+            <span class="p">)</span>
+
+    <span class="n">movement</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="n">movement_rows</span><span class="p">,</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">[</span>
+            <span class="s2">&quot;node_id&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;ib_link_id&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;start_ib_lane&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;ob_link_id&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;start_ob_lane&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;type&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vissim_connector_id&quot;</span><span class="p">,</span>
+        <span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">movement</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;mvmt_id&quot;</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">movement</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">movement</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">movement</span><span class="p">[</span><span class="s2">&quot;vissim_connector_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+        <span class="p">{</span><span class="n">link_id</span><span class="p">:</span> <span class="n">links</span><span class="p">[</span><span class="n">link_id</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@name&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">link_id</span> <span class="ow">in</span> <span class="n">connectors</span><span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;dataset_name&quot;</span><span class="p">:</span> <span class="n">inpx_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;@name&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">source</span><span class="o">.</span><span class="n">stem</span><span class="p">,</span>
+        <span class="s2">&quot;short_length&quot;</span><span class="p">:</span> <span class="s2">&quot;m&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;long_length&quot;</span><span class="p">:</span> <span class="s2">&quot;km&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;speed&quot;</span><span class="p">:</span> <span class="s2">&quot;km/h&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;crs&quot;</span><span class="p">:</span> <span class="s2">&quot;EPSG:4326&quot;</span> <span class="k">if</span> <span class="n">reference</span> <span class="k">else</span> <span class="n">LOCAL_CRS</span><span class="p">,</span>
+        <span class="s2">&quot;geometry_field_format&quot;</span><span class="p">:</span> <span class="s2">&quot;WKT&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">tables</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;node&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">node_rows</span><span class="p">),</span>
+        <span class="s2">&quot;link&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">link_rows</span><span class="p">),</span>
+        <span class="s2">&quot;lane&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">lane_rows</span><span class="p">),</span>
+        <span class="s2">&quot;movement&quot;</span><span class="p">:</span> <span class="n">movement</span><span class="p">,</span>
+        <span class="s2">&quot;config&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">config</span><span class="p">]),</span>
+    <span class="p">}</span>
+    <span class="n">tables</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">name</span><span class="p">:</span> <span class="n">table</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">TABLE_COLUMNS</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="n">inc_fields</span><span class="p">:</span>
+        <span class="n">_append_inpx_fields</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">lanes</span><span class="p">,</span> <span class="n">shapes</span><span class="p">,</span> <span class="n">reference</span><span class="p">)</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;node&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;node&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">node_rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;vissim_link_id&quot;</span><span class="p">,</span> <span class="s2">&quot;vissim_link_pos_m&quot;</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">connectors</span><span class="p">:</span>
+            <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;movement&quot;</span><span class="p">][</span><span class="s2">&quot;vissim_connector_id&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">movement</span><span class="p">[</span><span class="s2">&quot;vissim_connector_id&quot;</span><span class="p">]</span>
+        <span class="n">config_records</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;netPara&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;simulation&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;userDefinedAttributes&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vehicleTypes&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;vehicleClasses&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;desSpeedDistributions&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;linkBehaviorTypes&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;laneMarkingTypes&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;levels&quot;</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">config_source</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">name</span><span class="p">:</span> <span class="n">value</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">inpx_data</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;@&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">config_records</span>
+        <span class="p">}</span>
+        <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;config&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;config&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+            <span class="o">**</span><span class="n">source_fields</span><span class="p">(</span><span class="n">config_source</span><span class="p">,</span> <span class="n">TABLE_COLUMNS</span><span class="p">[</span><span class="s2">&quot;config&quot;</span><span class="p">])</span>
+        <span class="p">)</span>
+
+    <span class="n">detectors</span> <span class="o">=</span> <span class="n">_inpx_records</span><span class="p">(</span><span class="n">inpx_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;detectors&quot;</span><span class="p">),</span> <span class="s2">&quot;detector&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">controllers</span> <span class="ow">or</span> <span class="n">detectors</span><span class="p">:</span>
+        <span class="n">tables</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+            <span class="n">convert_signals</span><span class="p">(</span>
+                <span class="n">source</span><span class="p">,</span>
+                <span class="n">controllers</span><span class="p">,</span>
+                <span class="n">signal_heads</span><span class="p">,</span>
+                <span class="n">detectors</span><span class="p">,</span>
+                <span class="n">cuts_by_link</span><span class="p">,</span>
+                <span class="n">outgoing</span><span class="p">,</span>
+                <span class="n">tables</span><span class="p">,</span>
+                <span class="n">inc_fields</span><span class="o">=</span><span class="n">inc_fields</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+    <span class="n">apply_location_controls</span><span class="p">(</span><span class="n">controls</span><span class="p">,</span> <span class="n">incoming</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">inc_fields</span><span class="p">)</span>
+    <span class="n">add_locations_and_zones</span><span class="p">(</span>
+        <span class="n">inpx_data</span><span class="p">,</span> <span class="n">locations</span><span class="p">,</span> <span class="n">cuts_by_link</span><span class="p">,</span> <span class="n">outgoing</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">inc_fields</span>
+    <span class="p">)</span>
+    <span class="n">add_node_metadata</span><span class="p">(</span>
+        <span class="n">inpx_data</span><span class="p">,</span> <span class="n">cuts_by_link</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">,</span> <span class="n">local_coordinates</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">inc_fields</span>
+    <span class="p">)</span>
+    <span class="n">add_speed_fields</span><span class="p">(</span>
+        <span class="n">inpx_data</span><span class="p">,</span> <span class="n">locations</span><span class="p">,</span> <span class="n">cuts_by_link</span><span class="p">,</span> <span class="n">lane_counts</span><span class="p">,</span> <span class="n">outgoing</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">inc_fields</span>
+    <span class="p">)</span>
+    <span class="n">add_use_fields</span><span class="p">(</span><span class="n">inpx_data</span><span class="p">,</span> <span class="n">links</span><span class="p">,</span> <span class="n">lanes</span><span class="p">,</span> <span class="n">tables</span><span class="p">,</span> <span class="n">inc_fields</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">output_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">output_dir</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;gmns_output&quot;</span>
+    <span class="k">if</span> <span class="n">output_dir</span><span class="p">:</span>
+        <span class="n">_write_tables</span><span class="p">(</span><span class="n">tables</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">tables</span></div>
+
+</pre></div>
+
+        </div>
+        
+        
+      </main>
+      <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2022 - 2026 Xiangyong Luo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+    </div>
+  
+
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

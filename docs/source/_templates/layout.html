@@ -1,0 +1,46 @@
+{% extends "!layout.html" %}
+
+{% block extrabody %}
+  {{ super() }}
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+{% endblock %}
+
+{% block mobile_nav %}
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="{{ pathto(root_doc) }}">{{ project }}</a>
+{% endblock %}
+
+{% block content %}
+  {% if theme_style_external_links is not defined %}
+    {# EPUB uses its own layout and has no Read the Docs breadcrumbs. #}
+    {{ super() }}
+  {% else %}
+    {% set has_outline = display_toc and pagename != root_doc %}
+    <div class="rst-content{% if theme_style_external_links|tobool %} style-external-links{% endif %}">
+      {% include "breadcrumbs.html" %}
+      <main id="main-content" tabindex="-1"
+            class="document{% if has_outline %} docs-page-with-outline{% endif %}"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          {% block body %}{% endblock %}
+        </div>
+        {% if has_outline %}
+          <aside class="docs-page-outline">
+            <nav aria-label="{{ _('On this page') }}">
+              <p class="docs-outline-title">{{ _('On this page') }}</p>
+              {{ toc }}
+            </nav>
+          </aside>
+        {% endif %}
+        {% if self.comments()|trim %}
+          <div class="articleComments">{% block comments %}{% endblock %}</div>
+        {% endif %}
+      </main>
+      {% include "footer.html" %}
+    </div>
+  {% endif %}
+{% endblock %}

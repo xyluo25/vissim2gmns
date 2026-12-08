@@ -6,28 +6,35 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vissim2gmns.func_lib.point_on_wkt_line_by_distance &mdash; vissim2gmns</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+  <title>vissim2gmns.point_on_wkt_link_by_distance &mdash; vissim2gmns</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../_static/pygments_dark.css?v=c309799c" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../../_static/docs-content.css?v=2cdd4b0d" />
 
   
-    <link rel="shortcut icon" href="../../_static/vissim2gmns.ico"/>
+    <link rel="shortcut icon" href="../../_static/vissim2gmns-icon.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=674ce552"></script>
+      <script src="../../_static/documentation_options.js?v=72d88caf"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../../_static/docs-navigation.js?v=9e15adf2"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Citation Request" href="../support.html" />
-    <link rel="prev" title="vissim2gmns.func_lib.create_lane_geometries" href="vissim2gmns.func_lib.create_lane_geometries.html" /> 
+    <link rel="next" title="Support and citation" href="../support.html" />
+    <link rel="prev" title="Lane geometry helper" href="vissim2gmns.create_lane_geometries.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -37,7 +44,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             vissim2gmns
-              <img src="../../_static/vissim2gmns.ico" class="logo" alt="Logo"/>
+              <img src="../../_static/vissim2gmns-icon.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -47,31 +54,24 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">vissim2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../api_reference.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../api_reference.html#vissim2gmns-class">VISSIM2GMNS Class</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../api_reference.html#function-library">Function Library</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.vissim_inpx.html">vissim2gmns.func_lib.vissim_inpx</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.vissim_fzp.html">vissim2gmns.func_lib.vissim_fzp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.vissim_fhz.html">vissim2gmns.func_lib.vissim_fhz</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html">vissim2gmns.func_lib.cvt_vissim_to_wgs1984</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.create_lane_geometries.html">vissim2gmns.func_lib.create_lane_geometries</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">vissim2gmns.func_lib.point_on_wkt_line_by_distance</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#vissim2gmns.func_lib.point_on_wkt_line_by_distance"><code class="docutils literal notranslate"><span class="pre">point_on_wkt_line_by_distance()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../api_reference.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../api_reference.html#conversion-functions">Conversion functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api_reference.html#read-inpx-records">Read INPX records</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../api_reference.html#geometry-helpers">Geometry helpers</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html">vissim2gmns.cvt_vissim_to_wgs1984</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.create_lane_geometries.html">Lane geometry helper</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">vissim2gmns.point_on_wkt_link_by_distance</a></li>
 </ul>
 </li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support and citation</a></li>
 </ul>
 
         </div>
@@ -79,57 +79,60 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">vissim2gmns</a>
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../../index.html">vissim2gmns</a>
+
       </nav>
 
       <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../api_reference.html">API Reference</a></li>
-      <li class="breadcrumb-item active">vissim2gmns.func_lib.point_on_wkt_line_by_distance</li>
+          <li class="breadcrumb-item"><a href="../api_reference.html">API reference</a></li>
+      <li class="breadcrumb-item active">vissim2gmns.point_on_wkt_link_by_distance</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../_sources/pages/api/vissim2gmns.func_lib.point_on_wkt_line_by_distance.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="vissim2gmns-func-lib-point-on-wkt-line-by-distance">
-<h1>vissim2gmns.func_lib.point_on_wkt_line_by_distance<a class="headerlink" href="#vissim2gmns-func-lib-point-on-wkt-line-by-distance" title="Link to this heading"></a></h1>
-<dl class="py function">
-<dt class="sig sig-object py" id="vissim2gmns.func_lib.point_on_wkt_line_by_distance">
-<span class="sig-prename descclassname"><span class="pre">vissim2gmns.func_lib.</span></span><span class="sig-name descname"><span class="pre">point_on_wkt_line_by_distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link_geom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">LineString</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">MultiLineString</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_in_meters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Point</span></span></span><a class="reference internal" href="../../_modules/vissim2gmns/func_lib/link_projection.html#point_on_wkt_line_by_distance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vissim2gmns.func_lib.point_on_wkt_line_by_distance" title="Link to this definition"></a></dt>
-<dd><p>Generate a WGS84 point on a line at a given distance from the start.</p>
+      <main id="main-content" tabindex="-1"
+            class="document docs-page-with-outline"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
+  <section id="vissim2gmns-point-on-wkt-link-by-distance">
+<h1>vissim2gmns.point_on_wkt_link_by_distance<a class="headerlink" href="#vissim2gmns-point-on-wkt-link-by-distance" title="Link to this heading"></a></h1>
+<span id="vissim2gmns.func_lib.point_on_wkt_line_by_distance"></span><dl class="py function">
+<dt class="sig sig-object py" id="vissim2gmns.point_on_wkt_link_by_distance">
+<span class="sig-prename descclassname"><span class="pre">vissim2gmns.</span></span><span class="sig-name descname"><span class="pre">point_on_wkt_link_by_distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link_geom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">LineString</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">MultiLineString</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_in_meters</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'start'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Point</span></span></span><a class="reference internal" href="../../_modules/vissim2gmns/func_lib/link_projection.html#point_on_wkt_link_by_distance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vissim2gmns.point_on_wkt_link_by_distance" title="Link to this definition"></a></dt>
+<dd><p>Generate a WGS84 point a given distance from a link endpoint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>link_geom</strong> (<em>str</em><em> | </em><em>LineString</em><em> | </em><em>MultiLineString</em>) – WKT string or Shapely geometry representing a LINESTRING or mergeable MULTILINESTRING.</p></li>
-<li><p><strong>distance_in_meters</strong> (<em>float</em>) – Distance along the line in meters from the start point.</p></li>
+<li><p><strong>link_geom</strong> – A WKT or Shapely LINESTRING or mergeable MULTILINESTRING.</p></li>
+<li><p><strong>distance_in_meters</strong> – Distance in meters along the link from the selected endpoint.</p></li>
+<li><p><strong>start_end</strong> – Measure from the first coordinate with <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code> or the
+last coordinate with <code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<ul class="simple">
-<li><dl class="simple">
-<dt>link_geom can be provided as a WKT string or as a Shapely LineString or MultiLineString object.</dt><dd><p>If a MultiLineString is provided, it will be merged into a single LineString if possible.</p>
-</dd>
-</dl>
-</li>
-<li><p>If the distance is negative, it will be treated as 0 (the start point).</p></li>
-<li><p>If the distance exceeds the total length of the line, the last point of the line will be returned.</p></li>
-<li><p>The function uses geodesic calculations to account for the curvature of the Earth, ensuring accurate distance measurements in WGS84 coordinates.</p></li>
-</ul>
+<p>A MultiLineString is merged before choosing the endpoint. Distances
+are geodesic and clamp to the selected endpoint at zero or below and
+to the opposite endpoint beyond the full link length.</p>
 <p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span> <span class="nn">vissim2gmns</span> <span class="k">as</span> <span class="nn">vg</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vissim2gmns</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">link_wkt</span> <span class="o">=</span> <span class="s2">&quot;LINESTRING (-111.935 33.421, -111.934 33.422, -111.933 33.423)&quot;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">distance_in_meters</span> <span class="o">=</span> <span class="mi">120</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="c1"># Get the point on the line at the specified distance.</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">point_on_wkt_line_by_distance</span><span class="p">(</span><span class="n">link_wkt</span><span class="p">,</span> <span class="n">distance_in_meters</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pt</span> <span class="o">=</span> <span class="n">vg</span><span class="o">.</span><span class="n">point_on_wkt_link_by_distance</span><span class="p">(</span><span class="n">link_wkt</span><span class="p">,</span> <span class="n">distance_in_meters</span><span class="p">,</span> <span class="n">start_end</span><span class="o">=</span><span class="s2">&quot;start&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">pt</span><span class="p">)</span>         <span class="c1"># POINT (lon lat)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">wkt</span><span class="p">)</span>     <span class="c1"># WKT format</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">pt</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># longitude, latitude</span>
@@ -137,13 +140,14 @@
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A Shapely Point object representing the location on the line at the specified distance.</p>
+<dd class="field-odd"><p>A Shapely Point object representing the location on the link at the specified distance.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>Point</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If the input WKT is not a valid LINESTRING or mergeable MULTILINESTRING, or if the distance is negative or exceeds the line length.</p>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">start_end</span></code> is invalid or the geometry cannot form a
+    LineString with at least two coordinates.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -151,11 +155,26 @@
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="vissim2gmns.func_lib.create_lane_geometries.html" class="btn btn-neutral float-left" title="vissim2gmns.func_lib.create_lane_geometries" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../support.html" class="btn btn-neutral float-right" title="Citation Request" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        </div>
+        
+          <aside class="docs-page-outline">
+            <nav aria-label="On this page">
+              <p class="docs-outline-title">On this page</p>
+              <ul>
+<li><a class="reference internal" href="#">vissim2gmns.point_on_wkt_link_by_distance</a><ul>
+<li><a class="reference internal" href="#vissim2gmns.point_on_wkt_link_by_distance"><code class="docutils literal notranslate"><span class="pre">point_on_wkt_link_by_distance()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+          </aside>
+        
+        
+      </main>
+      <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="vissim2gmns.create_lane_geometries.html" class="btn btn-neutral float-left" title="Lane geometry helper" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../support.html" class="btn btn-neutral float-right" title="Support and citation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -170,7 +189,9 @@
    
 
 </footer>
-        </div>
+    </div>
+  
+
       </div>
     </section>
   </div>

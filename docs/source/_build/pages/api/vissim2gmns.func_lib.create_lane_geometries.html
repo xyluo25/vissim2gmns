@@ -6,28 +6,33 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vissim2gmns.func_lib.create_lane_geometries &mdash; vissim2gmns</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+  <title>vissim2gmns.create_lane_geometries &mdash; vissim2gmns</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link id="pygments_dark_css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css" href="../../_static/pygments_dark.css?v=c309799c" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/docs.css?v=5f04eb30" />
+      <link rel="stylesheet" type="text/css" href="../../_static/docs-content.css?v=2cdd4b0d" />
 
   
-    <link rel="shortcut icon" href="../../_static/vissim2gmns.ico"/>
+    <link rel="shortcut icon" href="../../_static/vissim2gmns-icon.png"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=674ce552"></script>
+      <script src="../../_static/documentation_options.js?v=72d88caf"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script defer="defer" src="../../_static/docs-navigation.js?v=9e15adf2"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="vissim2gmns.func_lib.point_on_wkt_line_by_distance" href="vissim2gmns.func_lib.point_on_wkt_line_by_distance.html" />
-    <link rel="prev" title="vissim2gmns.func_lib.cvt_vissim_to_wgs1984" href="vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html" /> 
+    <link rel="search" title="Search" href="../../search.html" /> 
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
+   
+  <a class="docs-skip-link" href="#main-content">Skip to content</a>
+
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
@@ -37,7 +42,7 @@
           
           <a href="../../index.html" class="icon icon-home">
             vissim2gmns
-              <img src="../../_static/vissim2gmns.ico" class="logo" alt="Logo"/>
+              <img src="../../_static/vissim2gmns-icon.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
@@ -47,31 +52,14 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">vissim2gmns Navigation</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Overview</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../api_reference.html">API Reference</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../api_reference.html#vissim2gmns-class">VISSIM2GMNS Class</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../api_reference.html#function-library">Function Library</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.vissim_inpx.html">vissim2gmns.func_lib.vissim_inpx</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.vissim_fzp.html">vissim2gmns.func_lib.vissim_fzp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.vissim_fhz.html">vissim2gmns.func_lib.vissim_fhz</a></li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html">vissim2gmns.func_lib.cvt_vissim_to_wgs1984</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">vissim2gmns.func_lib.create_lane_geometries</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#vissim2gmns.func_lib.create_lane_geometries"><code class="docutils literal notranslate"><span class="pre">create_lane_geometries()</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="vissim2gmns.func_lib.point_on_wkt_line_by_distance.html">vissim2gmns.func_lib.point_on_wkt_line_by_distance</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../inpx_gmns_mapping.html">INPX to GMNS field mapping</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../support.html">Support and citation</a></li>
 </ul>
 
         </div>
@@ -79,81 +67,103 @@
     </nav>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">vissim2gmns</a>
+  <button class="docs-menu-toggle" type="button" data-toggle="wy-nav-top"
+          aria-controls="docs-sidebar" aria-expanded="false"
+          aria-label="Toggle documentation navigation">
+    <span class="fa fa-bars" aria-hidden="true"></span>
+  </button>
+  <a href="../../index.html">vissim2gmns</a>
+
       </nav>
 
       <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
+  
+    
+    <div class="rst-content">
+      <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../api_reference.html">API Reference</a></li>
-      <li class="breadcrumb-item active">vissim2gmns.func_lib.create_lane_geometries</li>
+      <li class="breadcrumb-item active">vissim2gmns.create_lane_geometries</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../../_sources/pages/api/vissim2gmns.func_lib.create_lane_geometries.rst.txt" rel="nofollow"> View page source</a>
       </li>
   </ul>
   <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="vissim2gmns-func-lib-create-lane-geometries">
-<h1>vissim2gmns.func_lib.create_lane_geometries<a class="headerlink" href="#vissim2gmns-func-lib-create-lane-geometries" title="Link to this heading"></a></h1>
-<dl class="py function">
-<dt class="sig sig-object py" id="vissim2gmns.func_lib.create_lane_geometries">
-<span class="sig-prename descclassname"><span class="pre">vissim2gmns.func_lib.</span></span><span class="sig-name descname"><span class="pre">create_lane_geometries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">LineString</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_lanes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lane_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/vissim2gmns/func_lib/cvt_inpx.html#create_lane_geometries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vissim2gmns.func_lib.create_lane_geometries" title="Link to this definition"></a></dt>
-<dd><p>Create lane centerline geometries from a link geometry.</p>
+      <main id="main-content" tabindex="-1"
+            class="document docs-page-with-outline"
+            itemscope itemtype="https://schema.org/Article">
+        <div class="docs-page-content" itemprop="articleBody">
+          
+  <section id="vissim2gmns-create-lane-geometries">
+<h1>vissim2gmns.create_lane_geometries<a class="headerlink" href="#vissim2gmns-create-lane-geometries" title="Link to this heading"></a></h1>
+<span id="vissim2gmns.func_lib.create_lane_geometries"></span><dl class="py function">
+<dt class="sig sig-object py" id="vissim2gmns.create_lane_geometries">
+<span class="sig-prename descclassname"><span class="pre">vissim2gmns.</span></span><span class="sig-name descname"><span class="pre">create_lane_geometries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link_geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">LineString</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_lanes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lane_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/vissim2gmns/func_lib/cvt_inpx.html#create_lane_geometries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vissim2gmns.create_lane_geometries" title="Link to this definition"></a></dt>
+<dd><p>Derive lane centerlines from a WGS 84 link centerline.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>link_geometry</strong> – A Shapely LineString or an iterable of (x, y) coordinate pairs.</p></li>
-<li><p><strong>num_lanes</strong> (<em>int</em>) – Number of lanes to generate.</p></li>
-<li><p><strong>lane_width</strong> (<em>float</em><em> | </em><em>list</em><em>[</em><em>float</em><em>]</em>) – Lane width in meters. A single value is applied to
-every lane. A list must have the same length as <code class="docutils literal notranslate"><span class="pre">num_lanes</span></code> and is interpreted
-from rightmost lane to leftmost lane.</p></li>
+<li><p><strong>link_geometry</strong> – A Shapely <code class="docutils literal notranslate"><span class="pre">LineString</span></code> or a sequence of at least two
+<code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code> pairs in WGS 84. The coordinate order
+defines the direction of travel. Parse WKT text with
+<code class="docutils literal notranslate"><span class="pre">shapely.wkt.loads()</span></code> to obtain a <code class="docutils literal notranslate"><span class="pre">LineString</span></code>.</p></li>
+<li><p><strong>num_lanes</strong> – Number of lanes to generate, at least one.</p></li>
+<li><p><strong>lane_width</strong> – Positive width in meters. A scalar or one-element list
+applies to every lane. For individual widths, supply one per
+lane from right to left in the direction of travel. If a nonempty
+list has a different length, the function logs a warning and uses
+its first width for all lanes.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A dictionary of WGS 84 <code class="docutils literal notranslate"><span class="pre">LineString</span></code> objects keyed by lane number.
+Lane 1 is the leftmost lane in the direction of travel. Sort the
+keys to iterate from left to right.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
-<ul class="simple">
-<li><dl class="simple">
-<dt>The lane geometries are generated by offsetting the link geometry.</dt><dd><p>The leftmost index starts from 1, and the lane index increases from leftmost to rightmost lane (VISSIM Lane ordering).</p>
+<p>The link is projected to a local metric coordinate system for the
+lane offsets. The resulting centerlines are transformed back to WGS 84.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – The lane count is below one or a lane width in use is
+    zero or negative.</p>
 </dd>
 </dl>
-</li>
-</ul>
 <p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">shapely.geometry</span> <span class="kn">import</span> <span class="n">LineString</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">link_geom</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">lane_geoms</span> <span class="o">=</span> <span class="n">create_lane_geometries</span><span class="p">(</span><span class="n">link_geom</span><span class="p">,</span> <span class="n">num_lanes</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">lane_width</span><span class="o">=</span><span class="mf">3.5</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">lane_geom</span> <span class="ow">in</span> <span class="n">lane_geoms</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Lane </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">lane_geom</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="gp">... </span><span class="n">Lane</span> <span class="mi">1</span><span class="p">:</span> <span class="n">LINESTRING</span> <span class="p">(</span><span class="mi">0</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">100</span> <span class="mf">3.5</span><span class="p">)</span>
-<span class="gp">... </span><span class="n">Lane</span> <span class="mi">2</span><span class="p">:</span> <span class="n">LINESTRING</span> <span class="p">(</span><span class="mi">0</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span> <span class="mi">0</span><span class="p">)</span>
-<span class="gp">... </span><span class="n">Lane</span> <span class="mi">3</span><span class="p">:</span> <span class="n">LINESTRING</span> <span class="p">(</span><span class="mi">0</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="mi">100</span> <span class="o">-</span><span class="mf">3.5</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vissim2gmns</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_lane_geometries</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">centerline</span> <span class="o">=</span> <span class="p">[(</span><span class="o">-</span><span class="mf">111.935</span><span class="p">,</span> <span class="mf">33.421</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">111.934</span><span class="p">,</span> <span class="mf">33.421</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lanes</span> <span class="o">=</span> <span class="n">create_lane_geometries</span><span class="p">(</span><span class="n">centerline</span><span class="p">,</span> <span class="n">num_lanes</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">lane_width</span><span class="o">=</span><span class="p">[</span><span class="mf">3.25</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mf">3.75</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">lanes</span><span class="p">)</span>
+<span class="go">[1, 2, 3]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lanes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">geom_type</span>
+<span class="go">&#39;LineString&#39;</span>
 </pre></div>
 </div>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Lane geometries ordered from rightmost to leftmost relative to the link direction.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>list[LineString]</p>
-</dd>
-</dl>
 </dd></dl>
 
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="vissim2gmns.func_lib.cvt_vissim_to_wgs1984.html" class="btn btn-neutral float-left" title="vissim2gmns.func_lib.cvt_vissim_to_wgs1984" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="vissim2gmns.func_lib.point_on_wkt_line_by_distance.html" class="btn btn-neutral float-right" title="vissim2gmns.func_lib.point_on_wkt_line_by_distance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
+        </div>
+        
+          <aside class="docs-page-outline">
+            <nav aria-label="On this page">
+              <p class="docs-outline-title">On this page</p>
+              <ul>
+<li><a class="reference internal" href="#">vissim2gmns.create_lane_geometries</a><ul>
+<li><a class="reference internal" href="#vissim2gmns.create_lane_geometries"><code class="docutils literal notranslate"><span class="pre">create_lane_geometries()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+          </aside>
+        
+        
+      </main>
+      <footer>
 
   <hr/>
 
@@ -167,7 +177,9 @@ from rightmost lane to leftmost lane.</p></li>
    
 
 </footer>
-        </div>
+    </div>
+  
+
       </div>
     </section>
   </div>

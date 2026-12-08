@@ -1,0 +1,5 @@
+# Read the Docs installs vissim2gmns separately through .readthedocs.yaml.
+sphinx
+sphinx-rtd-theme
+myst-parser
+sphinx-copybutton

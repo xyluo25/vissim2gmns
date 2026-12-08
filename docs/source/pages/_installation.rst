@@ -1,23 +1,30 @@
-============
 Installation
 ============
 
-You can install the latest stable release of the package at `PyPI`_ using `pip`_:
+vissim2gmns requires Python 3.10 or newer.
 
-.. code-block:: python
-    :linenos:
+Install from source
+-------------------
 
-    pip install vissim2gmns
+The examples in this guide use the API from the current source tree.
+Download or clone the `project repository`_ and run the following command
+from the root of the checkout.
 
-By running the command above, the vissim2gmns package along with required dependency packages
-(`pandas`_, `pyufunc`_, `geopandas`_, `shapely`_, `xmltodict`_, `loguru`_) will be installed to your computer.
+.. code-block:: console
 
+   python -m pip install .
 
-.. _`PyPI`: https://pypi.org/project/osm2gmns
-.. _`pip`: https://packaging.python.org/key_projects/#pip
-.. _`pyufunc`: https://github.com/xyluo25/pyufunc
-.. _`pandas`: https://pandas.pydata.org/
-.. _`geopandas`: https://geopandas.org/en/stable/
-.. _`shapely`: https://shapely.readthedocs.io/en/latest/index.html
-.. _`xmltodict`: https://github.com/martinblech/xmltodict
-.. _`loguru`: https://github.com/Delgan/loguru
+Then follow the :doc:`quick start <quick_start>` to export the sample network.
+
+Published releases
+------------------
+
+To install a published release, use the `vissim2gmns package on PyPI`_.
+Use the examples on the PyPI release page when working with an older release.
+
+.. code-block:: console
+
+   python -m pip install vissim2gmns
+
+.. _project repository: https://github.com/xyluo25/vissim2gmns
+.. _vissim2gmns package on PyPI: https://pypi.org/project/vissim2gmns/

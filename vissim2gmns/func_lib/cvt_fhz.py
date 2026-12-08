@@ -26,28 +26,33 @@ def remove_stripe_values(value):
     return value
 
 
-def vissim_fhz(path_vissim_fhz: str, output_dir: str = "") -> pd.DataFrame:
+def vissim_fhz(
+    filename_fhz: str | Path, output_dir: str | Path | None = None
+) -> pd.DataFrame:
     """Convert vissim fhz file to pandas dataframe.
 
     Args:
-        path_vissim_fhz (str): the path to the vissim fhz file.
-        output_dir (str): the directory to save the output file. Defaults to "".
+        filename_fhz (str): the path to the vissim fhz file.
+        output_dir: Destination for the CSV. Defaults to the ``output``
+            subfolder of the FHZ file's directory. Pass an empty string for an
+            in-memory conversion.
 
     Example:
         >>> import vissim2gmns as vg
-        >>> path_vissim_fhz = "./vissim_data/xl_002_001.fhz"
+        >>> filename_fhz = "./vissim_data/xl_002_001.fhz"
         >>> output_dir = "./output"
-        >>> # get the fhz data as a pandas dataframe without saving to file.
-        >>> df_fhz = vg.vissim_fhz(path_vissim_fhz)
+        >>> # Save CSV in the output subfolder of the FHZ directory.
+        >>> df_fhz = vg.vissim_fhz(filename_fhz)
         >>>
         >>> # get the fhz data as a pandas dataframe and save to csv file in the output_dir.
-        >>> df_fhz = vg.vissim_fhz(path_vissim_fhz, output_dir=output_dir)
+        >>> df_fhz = vg.vissim_fhz(filename_fhz, output_dir=output_dir)
 
     Returns:
         pd.DataFrame: converted pandas dataframe.
     """
 
-    with open(path_vissim_fhz, 'rb') as f:
+    source = Path(filename_fhz)
+    with source.open("rb") as f:
         df_fhz = pd.DataFrame(f.readlines())
 
     # Retrieve the VISSIM running date from a specific row.
@@ -75,16 +80,18 @@ def vissim_fhz(path_vissim_fhz: str, output_dir: str = "") -> pd.DataFrame:
     fhz_data["datetime"] = pd.to_datetime(
         fhz_date.split("Name")[0].split("Date:")[1].lstrip()) + pd.to_timedelta(fhz_data[time_col], unit="s")
 
-    # Save to csv file if output_dir is provided
+    if output_dir is None:
+        output_dir = source.parent / "output"
     if output_dir:
-        output_fhz_csv = pd.DataFrame(fhz_data)
-        output_fhz_csv.to_csv(f"{output_dir}/{Path(path_vissim_fhz).stem}_fhz.csv", index=False)
+        output_dir = Path(output_dir)
+        output_dir.mkdir(parents=True, exist_ok=True)
+        fhz_data.to_csv(output_dir / f"{source.stem}_fhz.csv", index=False)
         logger.info(f"Successfully save fhz file to csv: {output_dir}\n")
 
     return fhz_data
 
 
 if __name__ == "__main__":
-    path_vissim_fhz = r"C:\Users\xyluo25\anaconda3_workspace\001_GitHub\vissim2gmns\datasets\aveiro_port_net\Aveiro_Port_Train_Network_25_03_2026_001.fhz"
+    filename_fhz = r"\datasets\aveiro_port_net\Aveiro_Port_Train_Network_25_03_2026_001.fhz"
     output_dir = "./"
-    df_fhz = vissim_fhz(path_vissim_fhz, output_dir=output_dir)
+    df_fhz = vissim_fhz(filename_fhz, output_dir=output_dir)
